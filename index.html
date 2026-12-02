@@ -3,29 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Do domínio de dados à Context Layer</title>
+<title>Do domínio de dados à Camada de Contexto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:opsz,ital,wght@7..72,0,400;7..72,0,500;7..72,1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ink: #0a1628;
-    --ink-soft: #1c2d45;
-    --mist: #eef3f7;
-    --paper: #f7fafc;
-    --line: rgba(10, 22, 40, 0.12);
-    --muted: #5a6b7d;
-    --accent: #0f766e;
-    --accent-deep: #0b4f4a;
-    --accent-soft: #d7f0ec;
-    --warn: #b45309;
-    --warn-soft: #fff1df;
+    /* Paleta alinhada ao Apps Script Roadmap QFD */
+    --ink: #0f172a;
+    --ink-soft: #1e293b;
+    --mist: #f8fafc;
+    --paper: #ffffff;
+    --line: rgba(15, 23, 42, 0.12);
+    --muted: #64748b;
+    --accent: #0284c7;
+    --accent-deep: #0369a1;
+    --accent-soft: #e0f2fe;
+    --accent-2: #db2777;
+    --accent-2-soft: #fce7f3;
+    --ok: #059669;
+    --ok-soft: #d1fae5;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
     --rose: #be185d;
-    --layer: #13315c;
-    --shadow: 0 18px 50px rgba(10, 22, 40, 0.12);
+    --layer: #0c4a6e;
+    --header: #0f172a;
+    --shadow: 0 18px 50px rgba(2, 6, 23, 0.12);
     --radius: 18px;
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --font-body: "Literata", Georgia, serif;
+    --font-display: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -35,9 +41,9 @@
     margin: 0;
     color: var(--ink);
     background:
-      radial-gradient(1200px 700px at 85% -10%, rgba(15, 118, 110, 0.18), transparent 55%),
-      radial-gradient(900px 600px at -10% 20%, rgba(190, 24, 93, 0.08), transparent 50%),
-      linear-gradient(180deg, #f4f8fb 0%, var(--mist) 45%, #e8eef4 100%);
+      radial-gradient(1200px 600px at 8% -12%, #bae6fd88, transparent 50%),
+      radial-gradient(800px 480px at 92% 0%, #fbcfe888, transparent 45%),
+      #f8fafc;
     font-family: var(--font-body);
     overflow: hidden;
   }
@@ -57,9 +63,15 @@
     padding: 14px 28px;
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(10px);
-    background: rgba(247, 250, 252, 0.72);
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom-color: rgba(148, 163, 184, 0.25);
     z-index: 20;
   }
+  .topbar .brand-mark { color: #fff; }
+  .topbar .brand-sub { color: #94a3b8; }
+  .topbar .crumb { color: #94a3b8; }
+  .topbar .crumb:hover { background: rgba(14, 165, 233, 0.15); color: #e0f2fe; }
+  .topbar .crumb.current { color: #0f172a; background: #e0f2fe; }
   .brand {
     display: flex;
     align-items: baseline;
@@ -154,10 +166,10 @@
     border-radius: 40% 60% 55% 45%;
     background:
       conic-gradient(from 210deg at 50% 50%,
-        rgba(15, 118, 110, 0.35),
-        rgba(19, 49, 92, 0.22),
-        rgba(190, 24, 93, 0.12),
-        rgba(15, 118, 110, 0.28));
+        rgba(14, 165, 233, 0.45),
+        rgba(2, 132, 199, 0.28),
+        rgba(219, 39, 119, 0.18),
+        rgba(14, 165, 233, 0.35));
     filter: blur(2px);
     animation: drift 14s ease-in-out infinite alternate;
     z-index: -1;
@@ -223,12 +235,12 @@
     transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, box-shadow 0.25s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary {
-    background: var(--ink);
+  .btn-principal {
+    background: linear-gradient(90deg, #0284c7, #0891b2);
     color: #fff;
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 28px rgba(2, 132, 199, 0.28);
   }
-  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-principal:hover { filter: brightness(1.05); }
   .btn-ghost {
     background: rgba(255,255,255,0.65);
     color: var(--ink);
@@ -298,7 +310,7 @@
   .dive:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow);
-    border-color: rgba(15, 118, 110, 0.35);
+    border-color: rgba(2, 132, 199, 0.4);
   }
   .dive-tag {
     font-family: var(--font-display);
@@ -378,7 +390,7 @@
   .h-domain { background: var(--ink); color: #fff; }
   .h-subs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .h-sub { background: #dce7f2; color: var(--ink); }
-  .h-ctx { background: var(--accent); color: #fff; }
+  .h-ctx { background: linear-gradient(90deg, #0284c7, #db2777); color: #fff; }
   .h-domain strong, .h-sub strong, .h-ctx strong {
     display: block;
     font-family: var(--font-display);
@@ -398,8 +410,8 @@
     animation: rise 0.55s var(--ease) both;
   }
   .layer.accent {
-    border-color: rgba(15, 118, 110, 0.35);
-    background: linear-gradient(180deg, rgba(215, 240, 236, 0.85), rgba(255,255,255,0.9));
+    border-color: rgba(2, 132, 199, 0.35);
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0.9), rgba(255,255,255,0.95));
   }
   .layer-head {
     display: flex;
@@ -414,10 +426,10 @@
     letter-spacing: 0.04em;
     padding: 4px 8px;
     border-radius: 999px;
-    background: var(--ink);
+    background: #0f172a;
     color: #fff;
   }
-  .layer.accent .pill { background: var(--accent-deep); }
+  .layer.accent .pill { background: linear-gradient(90deg, #0284c7, #0891b2); }
   .layer-title {
     font-family: var(--font-display);
     font-weight: 700;
@@ -456,7 +468,7 @@
     gap: 12px;
   }
   .stat {
-    background: var(--ink);
+    background: linear-gradient(145deg, #0f172a, #0c4a6e);
     color: #fff;
     border-radius: 16px;
     padding: 18px;
@@ -481,8 +493,8 @@
   .fail {
     border-radius: 12px;
     padding: 12px;
-    background: #fff5f7;
-    border: 1px solid rgba(190, 24, 93, 0.15);
+    background: #fdf2f8;
+    border: 1px solid rgba(219, 39, 119, 0.18);
   }
   .fail strong {
     display: block;
@@ -528,14 +540,20 @@
     align-items: center;
     gap: 12px;
     padding: 12px 28px;
-    border-top: 1px solid var(--line);
-    background: rgba(247, 250, 252, 0.85);
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.96);
     backdrop-filter: blur(8px);
     font-family: var(--font-display);
     font-size: 0.8rem;
-    color: var(--muted);
+    color: #94a3b8;
   }
   .footer-actions { display: flex; gap: 8px; }
+  .footer-bar .btn-ghost {
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    border-color: rgba(148,163,184,0.35);
+  }
+  .footer-bar .hint { color: #94a3b8; }
   .hint { opacity: 0.8; }
 
   @media (max-width: 820px) {
@@ -552,7 +570,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">Context Layer</div>
+        <div class="brand-mark">Camada de Contexto</div>
         <div class="brand-sub" id="sceneLabel">Apresentação didática</div>
       </div>
       <nav class="crumbs" id="crumbs" aria-label="Navegação recursiva"></nav>
@@ -561,10 +579,10 @@
     <main class="stage" id="stage"></main>
 
     <footer class="footer-bar">
-      <div class="hint">Esc · voltar · ← → navegar irmãos · clique para mergulhar</div>
+      <div class="hint">Esc · voltar · ← → navegar entre tópicos · clique para mergulhar</div>
       <div class="footer-actions">
         <button class="btn btn-ghost" id="btnBack" type="button">Voltar</button>
-        <button class="btn btn-primary" id="btnHome" type="button">Início</button>
+        <button class="btn btn-principal" id="btnHome" type="button">Início</button>
       </div>
     </footer>
   </div>
@@ -577,19 +595,19 @@
 const TREE = {
   id: "home",
   label: "Início",
-  title: "Do domínio de dados à Context Layer",
+  title: "Do domínio de dados à Camada de Contexto",
   render: renderHome,
   children: [
     {
       id: "vocab",
       label: "Vocabulário",
       tag: "C1",
-      blurb: "Domínio ≠ subdomínio ≠ contexto LLM. Programa e custo por decisão.",
+      blurb: "Domínio ≠ subdomínio ≠ contexto para o LLM. Programa e custo por decisão.",
       title: "Vocabulário, governança e programa",
       render: renderVocabHub,
       children: [
         { id: "vocab-concepts", label: "3 conceitos", title: "Três conceitos que se confundem", render: renderVocabConcepts },
-        { id: "vocab-hierarchy", label: "Hierarquia", title: "Da fronteira ao recorte do LLM", render: renderVocabHierarchy },
+        { id: "vocab-hierarchy", label: "Hierarquia", title: "Da fronteira ao recorte para o LLM", render: renderVocabHierarchy },
         { id: "vocab-gov", label: "Gestões", title: "Gestões transversais", render: renderVocabGov },
         { id: "vocab-program", label: "Programa", title: "Pessoas, processos, tecnologia", render: renderVocabProgram },
         { id: "vocab-pilot", label: "Piloto 90 dias", title: "Piloto e assertividade", render: renderVocabPilot },
@@ -599,27 +617,27 @@ const TREE = {
       id: "arch",
       label: "Arquitetura",
       tag: "C3",
-      blurb: "SoTs, vista lógica L0–L4, ID 360, Conecta e entrega do contexto.",
+      blurb: "Fontes de Verdade, vista lógica L0–L4, ID 360, Conecta e entrega do contexto.",
       title: "Arquitetura refinada — Semântica e Contexto",
       render: renderArchHub,
       children: [
-        { id: "arch-sot", label: "Mapa SoT", title: "Fontes de verdade", render: renderArchSot },
+        { id: "arch-sot", label: "Mapa das Fontes", title: "Fontes de Verdade", render: renderArchSot },
         { id: "arch-layers", label: "Vista L0–L4", title: "Vista lógica refinada", render: renderArchLayers },
         { id: "arch-delivery", label: "Entrega", title: "Como disponibilizar o contexto", render: renderArchDelivery },
-        { id: "arch-id360", label: "ID 360 × MDM", title: "Identidade PF vs mestres financeiros", render: renderArchId360 },
-        { id: "arch-flow", label: "Fluxo E2E", title: "Ponta a ponta com discover", render: renderArchFlow },
+        { id: "arch-id360", label: "ID 360 × MDM", title: "Identidade pessoa física vs mestres financeiros", render: renderArchId360 },
+        { id: "arch-flow", label: "Fluxo ponta a ponta", title: "Ponta a ponta com descoberta", render: renderArchFlow },
       ],
     },
     {
       id: "links",
       label: "Vínculos",
       tag: "Novo",
-      blurb: "Indicar e descobrir ativos por domain_id e use_case_id.",
-      title: "Vínculos de domínio e caso de uso",
+      blurb: "Indicar e descobrir Ativos de Dados por domínio e caso de uso.",
+      title: "Vínculos de domínio e caso de uso nos Ativos de Dados",
       render: renderLinksHub,
       children: [
-        { id: "links-model", label: "Modelo", title: "AssetRef + DomainLink + UseCaseLink", render: renderLinksModel },
-        { id: "links-flow", label: "Discover → L3", title: "Fluxo de descoberta à montagem", render: renderLinksFlow },
+        { id: "links-model", label: "Modelo", title: "Referência do Ativo de Dados e seus vínculos", render: renderLinksModel },
+        { id: "links-flow", label: "Descoberta → L3", title: "Fluxo de descoberta à montagem", render: renderLinksFlow },
         { id: "links-api", label: "APIs / MCP", title: "Contratos de vínculo e descoberta", render: renderLinksApi },
         { id: "links-mvp", label: "MVP", title: "Governança e escopo Consumidores", render: renderLinksMvp },
       ],
@@ -628,13 +646,13 @@ const TREE = {
       id: "contracts",
       label: "Contratos",
       tag: "C4",
-      blurb: "Context Layer ↔ SoTs, ordem de resolução e context_payload.",
-      title: "Contratos Context Layer ↔ SoTs",
+      blurb: "Camada de Contexto ↔ Fontes de Verdade, ordem de resolução e carga de contexto.",
+      title: "Contratos Camada de Contexto ↔ Fontes de Verdade",
       render: renderContractsHub,
       children: [
         { id: "contracts-envelope", label: "Envelope", title: "Envelope comum do ativo", render: renderContractsEnvelope },
         { id: "contracts-order", label: "Ordem", title: "Ordem de resolução do montador", render: renderContractsOrder },
-        { id: "contracts-payload", label: "Payload", title: "context_payload", render: renderContractsPayload },
+        { id: "contracts-carga", label: "Carga", title: "Carga de contexto", render: renderContractsPayload },
         { id: "contracts-fail", label: "Falhas", title: "Códigos de falha", render: renderContractsFail },
       ],
     },
@@ -698,14 +716,14 @@ function diveCards(node) {
 function renderHome(node) {
   return `
   <div class="shell hero">
-    <div class="kicker">Consolidado · C1 + C3 + Vínculos + C4</div>
-    <h1>Do domínio de dados à <span class="accent">Context Layer</span></h1>
-    <p class="lede">Uma jornada didática: o que é domínio, como a arquitetura se organiza, como vincular ativos e quais contratos alimentam o montador de contexto.</p>
+    <div class="kicker">Consolidado · Vocabulário · Arquitetura · Vínculos · Contratos</div>
+    <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
+    <p class="lede">Uma jornada didática: o que é domínio, como a arquitetura se organiza, como vincular Ativos de Dados e quais contratos alimentam o montador de contexto.</p>
     <div class="cta-row">
-      <button class="btn btn-primary" data-dive="vocab" type="button">Começar pelo vocabulário</button>
+      <button class="btn btn-principal" data-dive="vocab" type="button">Começar pelo vocabulário</button>
       <button class="btn btn-ghost" data-dive="arch" type="button">Ver arquitetura L0–L4</button>
     </div>
-    <div class="principle"><strong>Princípio:</strong> SoTs = significado · ID 360 = quem é o PF · L2 calcula · L3 monta (após discover) · Conecta executa. “Contexto” na descoberta = caso de uso / template — não tag irmã de domínio.</div>
+    <div class="principle"><strong>Princípio:</strong> Fontes de Verdade = significado · ID 360 = quem é a pessoa física · L2 calcula · L3 monta (após a descoberta) · Conecta executa. Na descoberta, “contexto” = caso de uso / modelo — não é uma tag irmã de domínio.</div>
     <div style="margin-top:28px">${diveCards(node)}</div>
   </div>`;
 }
@@ -718,7 +736,7 @@ function renderVocabHub(node) {
       <h2>${node.title}</h2>
       <p class="section-desc">Clarificar conceitos, governar com gestões transversais e medir custo por decisão correta. Mergulhe em cada bloco.</p>
     </div>
-    <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde bounded context (DDD) com engenharia de contexto de LLMs.</div>
+    <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde contexto delimitado (DDD) com engenharia de contexto de LLMs.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -735,15 +753,15 @@ function renderVocabConcepts() {
         <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo</th></tr></thead>
         <tbody>
           <tr><td><strong>Domínio de dados</strong></td><td>Área dona de dados, regras e vocabulário</td><td>Finanças / Controladoria</td></tr>
-          <tr><td><strong>Subdomínio / data product</strong></td><td>Parte coesa do domínio, com modelo próprio</td><td>Contas a receber, Contas a pagar</td></tr>
-          <tr><td><strong>Contexto (LLM)</strong></td><td>Recorte montado para uma tarefa do modelo</td><td>Títulos do cliente X + definição + pergunta</td></tr>
+          <tr><td><strong>Subdomínio / produto de dados</strong></td><td>Parte coesa do domínio, com modelo próprio</td><td>Contas a receber, Contas a pagar</td></tr>
+          <tr><td><strong>Contexto (para o LLM)</strong></td><td>Recorte montado para uma tarefa do modelo</td><td>Títulos do cliente X + definição + pergunta</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout neutral">Na descoberta de ativos, “contexto” operacionaliza-se como <strong>caso de uso / template</strong>. O payload L3 continua efêmero.</div>
+    <div class="callout neutral">Na descoberta de Ativos de Dados, “contexto” operacionaliza-se como <strong>caso de uso / modelo</strong>. A carga da camada L3 continua efêmera.</div>
     <div class="two">
       <div class="panel"><strong style="font-family:var(--font-display)">Risco de inadimplência</strong><p style="color:var(--muted);margin:8px 0 0">Domínio Controladoria · Sub CR · Contexto = títulos + definição + pergunta. Sem definição governada, o modelo inventa o critério.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Fluxo de caixa</strong><p style="color:var(--muted);margin:8px 0 0">Mesma empresa = cliente em CR e fornecedor em CP. Bounded contexts diferentes, mestres compartilhados.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Fluxo de caixa</strong><p style="color:var(--muted);margin:8px 0 0">Mesma empresa = cliente em CR e fornecedor em CP. contexto delimitados diferentes, mestres compartilhados.</p></div>
     </div>
   </div>`;
 }
@@ -754,7 +772,7 @@ function renderVocabHierarchy() {
     <div class="section-head">
       <div class="kicker">Vocabulário</div>
       <h2>Hierarquia</h2>
-      <p class="section-desc">Do ownership estável ao recorte efêmero que o modelo recebe.</p>
+      <p class="section-desc">Do titularidade estável ao recorte efêmero que o modelo recebe.</p>
     </div>
     <div class="hierarchy">
       <div class="h-domain"><strong>Domínio · Finanças / Controladoria</strong><span>Define o vocabulário oficial (inadimplência, DSO, PDD).</span></div>
@@ -762,7 +780,7 @@ function renderVocabHierarchy() {
         <div class="h-sub"><strong>Sub · Contas a receber</strong><span>Cliente = quem me deve.</span></div>
         <div class="h-sub"><strong>Sub · Contas a pagar</strong><span>Fornecedor = a quem eu devo.</span></div>
       </div>
-      <div class="h-ctx"><strong>Contexto montado para o LLM</strong><span>Só o recorte necessário: ativos certificados + política + pergunta.</span></div>
+      <div class="h-ctx"><strong>Contexto montado para o LLM</strong><span>Só o recorte necessário: Ativos de Dados certificados + política + pergunta.</span></div>
     </div>
   </div>`;
 }
@@ -776,10 +794,10 @@ function renderVocabGov() {
     </div>
     <div class="panel">
       <table>
-        <thead><tr><th>Gestão</th><th>Domínio</th><th>Subdomínio</th><th>Contexto LLM</th></tr></thead>
+        <thead><tr><th>Gestão</th><th>Domínio</th><th>Subdomínio</th><th>Contexto para o LLM</th></tr></thead>
         <tbody>
           <tr><td><strong>Dados mestres</strong></td><td>Entidade oficial</td><td>CR e CP usam o mesmo cadastro</td><td>Parceiro certo no prompt</td></tr>
-          <tr><td><strong>KPIs</strong></td><td>Fórmula oficial</td><td>Dados para calcular</td><td>Definição governada</td></tr>
+          <tr><td><strong>indicadores</strong></td><td>Fórmula oficial</td><td>Dados para calcular</td><td>Definição governada</td></tr>
           <tr><td><strong>Metadados</strong></td><td>Vocabulário e donos</td><td>Qualidade e frescor</td><td>Descoberta e citação</td></tr>
         </tbody>
       </table>
@@ -795,9 +813,9 @@ function renderVocabProgram() {
       <h2>Programa</h2>
     </div>
     <div class="three">
-      <div class="panel"><strong style="font-family:var(--font-display)">Pessoas</strong><p style="color:var(--muted);margin:8px 0 0">Time Contexto e Semântica · data owner · stewards · donos dos agentes.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Processos</strong><p style="color:var(--muted);margin:8px 0 0">Certificação · alçada · golden set · incidente · curadoria de vínculos.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Tecnologia</strong><p style="color:var(--muted);margin:8px 0 0">Catálogo, glossário · Asset Link Index · montador · observabilidade.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Pessoas</strong><p style="color:var(--muted);margin:8px 0 0">Time Contexto e Semântica · dono dos dados · curadores · donos dos agentes.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Processos</strong><p style="color:var(--muted);margin:8px 0 0">Certificação · alçada · conjunto de referência (golden set) · incidente · curadoria de vínculos.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Tecnologia</strong><p style="color:var(--muted);margin:8px 0 0">Catálogo, glossário · Índice de Vínculos de Ativos de Dados · montador · observabilidade.</p></div>
     </div>
   </div>`;
 }
@@ -811,7 +829,7 @@ function renderVocabPilot() {
       <p class="section-desc">Custo/decisão = inferência + infra + revisão + erro esperado. Indicador: custo total ÷ decisões corretas.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>D1–30</b><span>Baseline: 1 domínio + 1 caso, medir, golden set</span></div>
+      <div class="stat"><b>D1–30</b><span>Baseline: 1 domínio + 1 caso, medir, conjunto de referência (golden set)</span></div>
       <div class="stat"><b>D31–60</b><span>Certificar + vincular ativos ao use_case + montador</span></div>
       <div class="stat"><b>D61–90</b><span>Provar custo/decisão e business case</span></div>
     </div>
@@ -819,9 +837,9 @@ function renderVocabPilot() {
       <table>
         <thead><tr><th>Indicador</th><th>Por que importa</th></tr></thead>
         <tbody>
-          <tr><td>Acurácia no golden set</td><td>Detecta regressão</td></tr>
+          <tr><td>Acurácia no conjunto de referência (golden set)</td><td>Detecta regressão</td></tr>
           <tr><td>% respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
-          <tr><td>% contexto de ativos certificados</td><td>Qualidade da entrada</td></tr>
+          <tr><td>% contexto de Ativos de Dados certificados</td><td>Qualidade da entrada</td></tr>
           <tr><td>Taxa de escalonamento humano</td><td>Custo de revisão</td></tr>
           <tr><td>Taxa de correção</td><td>Aprendizado pós-incidente</td></tr>
         </tbody>
@@ -836,9 +854,9 @@ function renderArchHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 2 · C3 vigente</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Piloto Consumidores · ~30 KPIs · batch diário · BigQuery · LLM + BI · ID 360.</p>
+      <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID 360.</p>
     </div>
-    <div class="callout info">ID 360 = identidade PF · MDM = mestres financeiros. Descoberta de ativos por domínio/caso: mergulhe em Vínculos a partir do início.</div>
+    <div class="callout info">ID 360 = identidade da pessoa física · MDM = dados mestres financeiros. Descoberta de Ativos de Dados por domínio/caso: mergulhe em Vínculos a partir do início.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -852,18 +870,18 @@ function renderArchSot() {
     </div>
     <div class="panel" style="overflow:auto">
       <table>
-        <thead><tr><th>Ativo</th><th>SoT</th><th>Governa</th><th>Na Context Layer?</th></tr></thead>
+        <thead><tr><th>Ativo</th><th>Fonte de Verdade</th><th>Governa</th><th>Na Camada de Contexto?</th></tr></thead>
         <tbody>
           <tr><td>Domínio</td><td>Gestor de Domínios</td><td>Cadastro e donos</td><td>Sim — escopo</td></tr>
           <tr><td>Termo</td><td>Glossário</td><td>Vocabulário oficial</td><td>Sim — semântica</td></tr>
-          <tr><td>KPI</td><td>Gestor de Indicadores</td><td>Fórmula, ORIGIN/CONSUMER</td><td>Sim — só certificado</td></tr>
-          <tr><td>Tabela BQ</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
-          <tr><td>Tabela desde RAW</td><td>Gestor de Tabelas</td><td>Ciclo técnico</td><td>Parcial — linhagem</td></tr>
-          <tr><td>Cliente PF</td><td>ID 360</td><td>Golden record</td><td>Sim — âncora</td></tr>
-          <tr><td>Mestres financeiros</td><td>MDM</td><td>Conta, CC, CL, PEP</td><td>Se KPI cruzar</td></tr>
+          <tr><td>indicador</td><td>Gestor de Indicadores</td><td>Fórmula, ORIGEM/CONSUMIDOR</td><td>Sim — só certificado</td></tr>
+          <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
+          <tr><td>Tabela desde bruta (RAW)</td><td>Gestor de Tabelas</td><td>Ciclo técnico</td><td>Parcial — linhagem</td></tr>
+          <tr><td>Cliente pessoa física</td><td>ID 360</td><td>Registro mestre</td><td>Sim — âncora</td></tr>
+          <tr><td>Mestres financeiros</td><td>MDM</td><td>Conta, CC, CL, PEP</td><td>Se indicador cruzar</td></tr>
           <tr><td>Interação</td><td>Conecta</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
-          <tr><td>Cálculo</td><td>Semantic Layer BQ</td><td>Implementação</td><td>Sim — evidências</td></tr>
-          <tr><td>Vínculo domínio/caso</td><td>Asset Link Index</td><td>Descoberta transversal</td><td>Sim — alimenta resolver</td></tr>
+          <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td></tr>
+          <tr><td>Vínculo domínio/caso</td><td>Índice de Vínculos de Ativos de Dados</td><td>Descoberta transversal</td><td>Sim — alimenta resolvedor</td></tr>
         </tbody>
       </table>
     </div>
@@ -876,56 +894,56 @@ function renderArchLayers() {
     <div class="section-head">
       <div class="kicker">Arquitetura</div>
       <h2>Vista lógica refinada</h2>
-      <p class="section-desc">Cinco camadas. O montador vive em L3, depois do discover.</p>
+      <p class="section-desc">Cinco camadas. O montador vive em L3, depois da descoberta.</p>
     </div>
     <div class="layers">
       <div class="layer" style="animation-delay:.05s">
         <div class="layer-head"><span class="pill">L0</span><div class="layer-title">Dados, identidade e operação</div></div>
         <div class="boxes">
-          <div class="box"><strong>BigQuery</strong><span>Foundation Consumidores, sem cálculo certificado.</span></div>
-          <div class="box"><strong>Gestor de Tabelas</strong><span>Documentação desde RAW; linhagem.</span></div>
-          <div class="box"><strong>ID 360</strong><span>Id canônico PF e aliases.</span></div>
+          <div class="box"><strong>BigQuery</strong><span>fundação Consumidores, sem cálculo certificado.</span></div>
+          <div class="box"><strong>Gestor de Tabelas</strong><span>Documentação desde bruta (RAW); linhagem.</span></div>
+          <div class="box"><strong>ID 360</strong><span>Id canônico pessoa física e apelidos.</span></div>
           <div class="box"><strong>MDM</strong><span>Conta Contábil, CC, CL, PEP.</span></div>
         </div>
       </div>
-      <div class="arrow">↓ metadados + identidade PF</div>
+      <div class="arrow">↓ metadados + identidade pessoa física</div>
       <div class="layer accent" style="animation-delay:.12s">
-        <div class="layer-head"><span class="pill">L1</span><div class="layer-title">Governança de significado (SoTs)</div></div>
+        <div class="layer-head"><span class="pill">L1</span><div class="layer-title">Governança de significado (Fontes de Verdade)</div></div>
         <div class="boxes">
-          <div class="box"><strong>Gestor de Domínios</strong><span>domain_id Consumidores.</span></div>
+          <div class="box"><strong>Gestor de Domínios</strong><span>id_do_dominio Consumidores.</span></div>
           <div class="box"><strong>Glossário</strong><span>Termos oficiais.</span></div>
-          <div class="box"><strong>Gestor de Indicadores</strong><span>KPIs certificados.</span></div>
-          <div class="box"><strong>Catálogo</strong><span>Docs BQ + Glossário.</span></div>
+          <div class="box"><strong>Gestor de Indicadores</strong><span>indicadores certificados.</span></div>
+          <div class="box"><strong>Catálogo</strong><span>Docs BigQuery + Glossário.</span></div>
         </div>
       </div>
       <div class="arrow">↓ somente certificados</div>
       <div class="layer accent" style="animation-delay:.19s">
-        <div class="layer-head"><span class="pill">L2</span><div class="layer-title">Camada Semântica de execução (BQ)</div></div>
+        <div class="layer-head"><span class="pill">L2</span><div class="layer-title">Camada Semântica de execução (BigQuery)</div></div>
         <div class="boxes">
-          <div class="box"><strong>kpi_id → artefato</strong><span>1 KPI = 1 métrica versionada.</span></div>
-          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain ID 360 · ~30 KPIs.</span></div>
-          <div class="box"><strong>Sinais</strong><span>version, freshness, id360_key.</span></div>
+          <div class="box"><strong>id_do_indicador → artefato</strong><span>1 indicador = 1 métrica versionada.</span></div>
+          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain ID 360 · ~30 indicadores.</span></div>
+          <div class="box"><strong>Sinais</strong><span>version, frescor, id360_key.</span></div>
         </div>
       </div>
       <div class="arrow">↓ ativação por tarefa</div>
       <div class="layer accent" style="animation-delay:.26s">
-        <div class="layer-head"><span class="pill">L3</span><div class="layer-title">Context Layer (orquestração)</div></div>
+        <div class="layer-head"><span class="pill">L3</span><div class="layer-title">Camada de Contexto (orquestração)</div></div>
         <div class="boxes">
-          <div class="box"><strong>Asset Link Index + Resolver</strong><span>Discover por domínio/caso → hidrata SoTs.</span></div>
-          <div class="box"><strong>Montador + Policy</strong><span>Template com entidade ID 360. Só permitido.</span></div>
+          <div class="box"><strong>Índice de Vínculos de Ativos de Dados + Resolvedor</strong><span>Descoberta por domínio/caso → hidrata Fontes de Verdade.</span></div>
+          <div class="box"><strong>Montador + Política</strong><span>Modelo com entidade ID 360. Só permitido.</span></div>
         </div>
       </div>
-      <div class="arrow">↓ runtime</div>
+      <div class="arrow">↓ execução</div>
       <div class="layer" style="animation-delay:.33s">
-        <div class="layer-head"><span class="pill">L4</span><div class="layer-title">Runtime e consumidores</div></div>
+        <div class="layer-head"><span class="pill">L4</span><div class="layer-title">Execução e consumidores</div></div>
         <div class="boxes">
-          <div class="box"><strong>Conecta</strong><span>Agentes + log de asset_refs.</span></div>
-          <div class="box"><strong>Agentes LLM</strong><span>Citam kpi_id, term_id, id360.</span></div>
+          <div class="box"><strong>Conecta</strong><span>Agentes + log de refs_dos_ativos.</span></div>
+          <div class="box"><strong>Agentes LLM</strong><span>Citam id_do_indicador, id_do_termo, id360.</span></div>
           <div class="box"><strong>BI</strong><span>Mesma L2 / ID 360.</span></div>
         </div>
       </div>
     </div>
-    <div class="callout neutral">Princípio: SoTs = significado · índice = descoberta · ID 360 = PF · L2 calcula · L3 monta · Conecta executa.</div>
+    <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID 360 = pessoa física · L2 calcula · L3 monta · Conecta executa.</div>
   </div>`;
 }
 
@@ -938,12 +956,12 @@ function renderArchDelivery() {
     </div>
     <div class="panel">
       <table>
-        <thead><tr><th>Saída</th><th>Para quê</th><th>Não use para</th></tr></thead>
+        <thead><tr><th>Canal de saída</th><th>Para quê</th><th>Não use para</th></tr></thead>
         <tbody>
-          <tr><td><strong>API / MCP</strong></td><td>Runtime: discover + payload</td><td>Docs humanas longas</td></tr>
-          <tr><td><strong>BigQuery</strong></td><td>Evidências L2</td><td>SoT de definição</td></tr>
-          <tr><td><strong>.MD</strong></td><td>Playbooks humanos</td><td>SoT operacional</td></tr>
-          <tr><td><strong>Grafo</strong></td><td>Linhagem avançada</td><td>Substituir índice no MVP</td></tr>
+          <tr><td><strong>API / MCP</strong></td><td>Execução: descoberta + carga</td><td>Documentação humana longa</td></tr>
+          <tr><td><strong>BigQuery</strong></td><td>Evidências L2</td><td>Fonte de Verdade de definição</td></tr>
+          <tr><td><strong>.MD</strong></td><td>Guias em Markdown para pessoas</td><td>Fonte de Verdade operacional</td></tr>
+          <tr><td><strong>Grafo</strong></td><td>Linhagem avançada</td><td>Substituir o índice no MVP</td></tr>
         </tbody>
       </table>
     </div>
@@ -961,15 +979,15 @@ function renderArchId360() {
       <table>
         <thead><tr><th></th><th>ID 360</th><th>MDM (atual)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Objeto</strong></td><td>Cliente / PF</td><td>Conta Contábil, CC, CL, PEP</td></tr>
+          <tr><td><strong>Objeto</strong></td><td>Cliente / pessoa física</td><td>Conta Contábil, CC, CL, PEP</td></tr>
           <tr><td><strong>Pergunta</strong></td><td>Quem é este consumidor no grupo?</td><td>Qual estrutura contábil/gerencial?</td></tr>
-          <tr><td><strong>Piloto</strong></td><td>Âncora padrão de entidade</td><td>Opcional, se KPI cruzar finanças</td></tr>
+          <tr><td><strong>Piloto</strong></td><td>Âncora padrão de entidade</td><td>Opcional, se indicador cruzar finanças</td></tr>
         </tbody>
       </table>
     </div>
     <div class="two">
-      <div class="panel"><strong style="font-family:var(--font-display)">Conecta é</strong><p style="color:var(--muted);margin:8px 0 0">Provisionamento, histórico, telemetria; sessão ↔ template_id / use_case.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Conecta não é</strong><p style="color:var(--muted);margin:8px 0 0">SoT de KPI/termo/identidade; não calcula indicador ad hoc.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Conecta é</strong><p style="color:var(--muted);margin:8px 0 0">Provisionamento, histórico, telemetria; sessão ↔ id_do_modelo / use_case.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Conecta não é</strong><p style="color:var(--muted);margin:8px 0 0">Fonte de Verdade de indicador/termo/identidade; não calcula indicador ad hoc.</p></div>
     </div>
   </div>`;
 }
@@ -983,14 +1001,14 @@ function renderArchFlow() {
     </div>
     <div class="panel">
       <ol class="flow">
-        <li><div><strong>Domínio</strong> — Gestor de Domínios → domain_id</div></li>
-        <li><div><strong>Caso de uso</strong> — UseCase + vínculos → use_case_id + AssetRef[]</div></li>
-        <li><div><strong>Termos / KPIs</strong> — Glossário + Gestor → ids certificados</div></li>
-        <li><div><strong>Identidade PF</strong> — ID 360 → id canônico</div></li>
-        <li><div><strong>ORIGIN</strong> — Catálogo (+ GT) → metadados</div></li>
-        <li><div><strong>Cálculo</strong> — L2 BQ → evidências grain ID 360</div></li>
-        <li><div><strong>Montagem</strong> — L3 → context_payload</div></li>
-        <li><div><strong>Runtime</strong> — Conecta + LLM → resposta + log</div></li>
+        <li><div><strong>Domínio</strong> — Gestor de Domínios → id_do_dominio</div></li>
+        <li><div><strong>Caso de uso</strong> — CasoDeUso + vínculos → id_do_caso_de_uso + ReferenciasDeAtivoDeDados[]</div></li>
+        <li><div><strong>Termos / indicadores</strong> — Glossário + Gestor → ids certificados</div></li>
+        <li><div><strong>Identidade pessoa física</strong> — ID 360 → id canônico</div></li>
+        <li><div><strong>ORIGEM</strong> — Catálogo (+ GT) → metadados</div></li>
+        <li><div><strong>Cálculo</strong> — L2 BigQuery → evidências granularidade ID 360</div></li>
+        <li><div><strong>Montagem</strong> — L3 → carga_de_contexto</div></li>
+        <li><div><strong>Execução</strong> — Conecta + LLM → resposta + log</div></li>
       </ol>
     </div>
   </div>`;
@@ -1002,12 +1020,12 @@ function renderLinksHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 3 · Vínculos</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um ativo pertence — sem tag livre “contexto”.</p>
+      <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um Ativo de Dados pertence — sem tag livre chamada apenas “contexto”.</p>
     </div>
-    <div class="callout info">Domínio = AssetDomainLink → domain_id. “Tag contexto” = AssetUseCaseLink → use_case_id / template_id. O payload L3 continua efêmero.</div>
+    <div class="callout info">Domínio = Vínculo Ativo de Dados↔Domínio → id_do_dominio. “Tag contexto” = Vínculo Ativo de Dados↔Caso de uso → id_do_caso_de_uso / id_do_modelo. A carga da camada L3 continua efêmera.</div>
     <div class="two" style="margin-bottom:8px">
-      <div class="panel"><strong style="font-family:var(--font-display)">Indicar</strong><p style="color:var(--muted);margin:8px 0 0">Steward associa ativo a domain_id (primary/secondary) e use_case_id (required/supporting).</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Descobrir</strong><p style="color:var(--muted);margin:8px 0 0">GET /discover → candidatos certificados para o resolver L3.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Indicar</strong><p style="color:var(--muted);margin:8px 0 0">Curador associa o Ativo de Dados a id_do_dominio (principal/secundário) e id_do_caso_de_uso (obrigatório/de apoio).</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Descobrir</strong><p style="color:var(--muted);margin:8px 0 0">GET /descobrir → candidatos certificados para o resolvedor da camada L3.</p></div>
     </div>
     ${diveCards(node)}
   </div>`;
@@ -1021,24 +1039,24 @@ function renderLinksModel() {
       <h2>Modelo lógico</h2>
     </div>
     <div class="layer accent">
-      <div class="layer-head"><span class="pill">A</span><div class="layer-title">AssetRef</div></div>
+      <div class="layer-head"><span class="pill">A</span><div class="layer-title">Referência do Ativo de Dados</div></div>
       <div class="boxes">
-        <div class="box"><strong>Identidade</strong><span>asset_type · asset_id · source_system · source_ref · status</span></div>
-        <div class="box"><strong>Metadados</strong><span>name · owner? · updated_at · certified_bool</span></div>
+        <div class="box"><strong>Identidade</strong><span>tipo_do_ativo · id_do_ativo · source_system · source_ref · status</span></div>
+        <div class="box"><strong>Metadados</strong><span>nome · dono? · atualizado_em · certificado</span></div>
       </div>
     </div>
     <div class="arrow">↓</div>
     <div class="two">
-      <div class="layer accent"><div class="layer-head"><span class="pill">B</span><div class="layer-title">AssetDomainLink</div></div><p style="margin:0;color:var(--muted)">domain_id · role primary|secondary · linked_by/at · status</p></div>
-      <div class="layer"><div class="layer-head"><span class="pill">C</span><div class="layer-title">AssetUseCaseLink</div></div><p style="margin:0;color:var(--muted)">use_case_id · template_id? · relevance required|supporting</p></div>
+      <div class="layer accent"><div class="layer-head"><span class="pill">B</span><div class="layer-title">Vínculo Ativo de Dados↔Domínio</div></div><p style="margin:0;color:var(--muted)">id_do_dominio · papel principal|secundário · vinculado_por/em · status</p></div>
+      <div class="layer"><div class="layer-head"><span class="pill">C</span><div class="layer-title">Vínculo Ativo de Dados↔Caso de uso</div></div><p style="margin:0;color:var(--muted)">id_do_caso_de_uso · id_do_modelo? · relevância obrigatório|de apoio</p></div>
     </div>
     <div class="panel">
       <table>
         <thead><tr><th>Entidade</th><th>Campos</th><th>Dono</th></tr></thead>
         <tbody>
-          <tr><td>Domain</td><td>domain_id, name, owner, status</td><td>Gestor de Domínios</td></tr>
-          <tr><td>UseCase</td><td>use_case_id, name, domain_id, example_question</td><td>Time Contexto e Semântica</td></tr>
-          <tr><td>ContextTemplate</td><td>template_id, use_case_id, blocks[], alçada</td><td>Context Layer</td></tr>
+          <tr><td>Domain</td><td>id_do_dominio, name, owner, status</td><td>Gestor de Domínios</td></tr>
+          <tr><td>CasoDeUso</td><td>id_do_caso_de_uso, name, id_do_dominio, example_question</td><td>Time Contexto e Semântica</td></tr>
+          <tr><td>ContextModelo</td><td>id_do_modelo, id_do_caso_de_uso, blocks[], alçada</td><td>Camada de Contexto</td></tr>
         </tbody>
       </table>
     </div>
@@ -1050,26 +1068,26 @@ function renderLinksFlow() {
   <div class="shell stack">
     <div class="section-head">
       <div class="kicker">Vínculos</div>
-      <h2>Discover → montagem</h2>
+      <h2>Descoberta → montagem</h2>
     </div>
     <div class="panel">
       <ol class="flow">
-        <li><div>domain_id + use_case_id (ou template_id)</div></li>
-        <li><div>Index.search → AssetRef[] certificados</div></li>
-        <li><div>Resolver hidrata SoTs (envelope comum)</div></li>
-        <li><div>Montador + policy → context_payload</div></li>
-        <li><div>Conecta registra asset_refs</div></li>
+        <li><div>id_do_dominio + id_do_caso_de_uso (ou id_do_modelo)</div></li>
+        <li><div>Indice.buscar → ReferenciasDeAtivoDeDados[] certificados</div></li>
+        <li><div>Resolvedor hidrata Fontes de Verdade (envelope comum)</div></li>
+        <li><div>Montador + política → carga_de_contexto</div></li>
+        <li><div>Conecta registra refs_dos_ativos</div></li>
       </ol>
     </div>
     <div class="panel" style="overflow:auto">
       <strong style="font-family:var(--font-display)">Exemplo · risco_credito_pf</strong>
       <table style="margin-top:10px">
-        <thead><tr><th>Ativo</th><th>domain_id</th><th>use_case_id</th><th>relevance</th></tr></thead>
+        <thead><tr><th>Ativo</th><th>id_do_dominio</th><th>id_do_caso_de_uso</th><th>relevância</th></tr></thead>
         <tbody>
-          <tr><td>kpi:inadimplencia_30d</td><td>consumidores</td><td>risco_credito_pf</td><td>required</td></tr>
-          <tr><td>term:inadimplencia</td><td>consumidores</td><td>risco_credito_pf</td><td>required</td></tr>
-          <tr><td>table:bq.curated.titulos_abertos</td><td>consumidores</td><td>risco_credito_pf</td><td>supporting</td></tr>
-          <tr><td>dashboard:risco_carteira_pf</td><td>consumidores</td><td>risco_credito_pf</td><td>supporting</td></tr>
+          <tr><td>indicador:inadimplencia_30d</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
+          <tr><td>termo:inadimplencia</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
+          <tr><td>tabela:bq.curated.titulos_abertos</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
+          <tr><td>painel:risco_carteira_pf</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
         </tbody>
       </table>
     </div>
@@ -1087,14 +1105,14 @@ function renderLinksApi() {
       <table>
         <thead><tr><th>Operação</th><th>In</th><th>Out</th></tr></thead>
         <tbody>
-          <tr><td><strong>PUT /links/domains</strong></td><td>asset_type, asset_id, domain_id, role</td><td>link_id</td></tr>
-          <tr><td><strong>PUT /links/use-cases</strong></td><td>asset_type, asset_id, use_case_id, relevance</td><td>link_id</td></tr>
-          <tr><td><strong>GET /discover</strong></td><td>domain_id?, use_case_id?, asset_types[], certified_only</td><td>AssetRef[] + links</td></tr>
-          <tr><td><strong>GET /assets/.../links</strong></td><td>type + id</td><td>domains[], use_cases[]</td></tr>
+          <tr><td><strong>PUT /vinculos/dominios</strong></td><td>tipo_do_ativo, id_do_ativo, id_do_dominio, role</td><td>id_do_vinculo</td></tr>
+          <tr><td><strong>PUT /vinculos/casos-de-uso</strong></td><td>tipo_do_ativo, id_do_ativo, id_do_caso_de_uso, relevância</td><td>id_do_vinculo</td></tr>
+          <tr><td><strong>GET /descobrir</strong></td><td>id_do_dominio?, id_do_caso_de_uso?, tipos_de_ativo[], somente_certificados</td><td>ReferenciasDeAtivoDeDados[] + links</td></tr>
+          <tr><td><strong>GET /ativos-de-dados/.../vinculos</strong></td><td>type + id</td><td>domains[], use_cases[]</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout info">MCP: <code>discover_assets</code> · <code>link_asset_domain</code> · <code>link_asset_use_case</code> — mesmo core da API.</div>
+    <div class="callout info">MCP (protocolo de ferramentas): <code>descobrir_ativos_de_dados</code> · <code>vincular_ativo_de_dados_dominio</code> · <code>vincular_ativo_de_dados_caso_uso</code> — mesmo core da API.</div>
   </div>`;
 }
 
@@ -1109,10 +1127,10 @@ function renderLinksMvp() {
       <div class="panel">
         <strong style="font-family:var(--font-display)">Regras</strong>
         <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55">
-          <li>1 primary domain; secondary com role</li>
-          <li>domain_id só se active no Gestor</li>
+          <li>1 domínio principal; secundário com role</li>
+          <li>id_do_dominio só se active no Gestor</li>
           <li>Proibido tag livre só “contexto”</li>
-          <li>certified_only no discover do montador</li>
+          <li>somente_certificados na descoberta do montador</li>
         </ul>
       </div>
       <div class="panel">
@@ -1121,7 +1139,7 @@ function renderLinksMvp() {
           <li>kpi, term, table, dashboard</li>
           <li>1–3 use cases do piloto</li>
           <li>file/audio/video depois</li>
-          <li>Resolver L3 consome /discover</li>
+          <li>Resolvedor L3 consome /descobrir</li>
         </ul>
       </div>
     </div>
@@ -1129,11 +1147,11 @@ function renderLinksMvp() {
       <table>
         <thead><tr><th>#</th><th>Critério de aceite</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Vincular/listar domínios de KPI/termo/tabela/dashboard</td></tr>
-          <tr><td>2</td><td>Discover por use_case_id no domínio Consumidores</td></tr>
+          <tr><td>1</td><td>Vincular/listar domínios de indicador/termo/tabela/dashboard</td></tr>
+          <tr><td>2</td><td>Descoberta por id_do_caso_de_uso no domínio Consumidores</td></tr>
           <tr><td>3</td><td>Sem campo de tag livre só “contexto”</td></tr>
-          <tr><td>4</td><td>domain_id inválido rejeitado</td></tr>
-          <tr><td>5</td><td>L3 usa /discover antes do payload no piloto</td></tr>
+          <tr><td>4</td><td>id_do_dominio inválido rejeitado</td></tr>
+          <tr><td>5</td><td>L3 usa /descobrir antes da carga no piloto</td></tr>
         </tbody>
       </table>
     </div>
@@ -1146,7 +1164,7 @@ function renderContractsHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 4 · C4</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Context Layer lê SoTs e o Asset Link Index; nunca grava definição de negócio. Escrita: log Conecta + curadoria de vínculos.</p>
+      <p class="section-desc">Camada de Contexto lê Fontes de Verdade e o Índice de Vínculos de Ativos de Dados; nunca grava definição de negócio. Escrita: log Conecta + curadoria de vínculos.</p>
     </div>
     ${diveCards(node)}
   </div>`;
@@ -1163,18 +1181,18 @@ function renderContractsEnvelope() {
       <table>
         <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Uso</th></tr></thead>
         <tbody>
-          <tr><td>asset_type</td><td>enum</td><td>sim</td><td>kpi|term|table|dashboard|…</td></tr>
-          <tr><td>asset_id</td><td>string</td><td>sim</td><td>Chave estável</td></tr>
-          <tr><td>version</td><td>string</td><td>sim*</td><td>Quando o SoT versionar</td></tr>
-          <tr><td>status</td><td>enum</td><td>sim</td><td>certified|draft|deprecated</td></tr>
-          <tr><td>domain_id</td><td>string</td><td>cond.</td><td>Isolamento / primary link</td></tr>
+          <tr><td>tipo_do_ativo</td><td>enum</td><td>sim</td><td>indicador|termo|tabela|painel|…</td></tr>
+          <tr><td>id_do_ativo</td><td>string</td><td>sim</td><td>Chave estável</td></tr>
+          <tr><td>version</td><td>string</td><td>sim*</td><td>Quando a Fonte de Verdade versionar</td></tr>
+          <tr><td>status</td><td>enum</td><td>sim</td><td>certificado|rascunho|descontinuado</td></tr>
+          <tr><td>id_do_dominio</td><td>string</td><td>cond.</td><td>Isolamento / vínculo principal</td></tr>
           <tr><td>retrieved_at</td><td>datetime</td><td>sim</td><td>Auditoria</td></tr>
-          <tr><td>source_system</td><td>string</td><td>sim</td><td>SoT ou link-index</td></tr>
+          <tr><td>source_system</td><td>string</td><td>sim</td><td>Fonte de Verdade ou índice de vínculos</td></tr>
           <tr><td>confidence</td><td>0–1</td><td>opc.</td><td>Escalonamento</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout info">Discover e links: GET /discover · PUT /links/domains · PUT /links/use-cases — antes de hidratar Glossário/Gestor/L2.</div>
+    <div class="callout info">Descoberta e vínculos: GET /descobrir · PUT /vinculos/dominios · PUT /vinculos/casos-de-uso — antes de hidratar Glossário/Gestor/L2.</div>
   </div>`;
 }
 
@@ -1188,14 +1206,14 @@ function renderContractsOrder() {
     <div class="panel">
       <ol class="flow">
         <li><div><strong>Gestor de Domínios</strong> — fixar escopo</div></li>
-        <li><div><strong>Conecta (agente)</strong> — alçada / allowlist / template</div></li>
-        <li><div><strong>GET /discover</strong> — candidatos por domínio + caso</div></li>
-        <li><div><strong>ID 360</strong> — entidade PF se a tarefa for por pessoa</div></li>
-        <li><div><strong>Gestor + Glossário</strong> — hidratar KPIs/termos</div></li>
+        <li><div><strong>Conecta (agente)</strong> — alçada / lista de permissão / template</div></li>
+        <li><div><strong>GET /descobrir</strong> — candidatos por domínio + caso</div></li>
+        <li><div><strong>ID 360</strong> — entidade pessoa física se a tarefa for por pessoa</div></li>
+        <li><div><strong>Gestor + Glossário</strong> — hidratar indicadores/termos</div></li>
         <li><div><strong>Semantic L2</strong> — evidências</div></li>
         <li><div><strong>Catálogo (+ GT)</strong> — citação / linhagem</div></li>
         <li><div><strong>MDM</strong> — se dimensões financeiras</div></li>
-        <li><div><strong>Conecta history</strong> — memória curta</div></li>
+        <li><div><strong>Conecta histórico</strong> — memória curta</div></li>
       </ol>
     </div>
   </div>`;
@@ -1206,19 +1224,19 @@ function renderContractsPayload() {
   <div class="shell stack">
     <div class="section-head">
       <div class="kicker">Contratos</div>
-      <h2>context_payload</h2>
+      <h2>Carga de contexto</h2>
     </div>
     <div class="panel">
       <table>
         <thead><tr><th>Bloco</th><th>Campos-chave</th><th>Origem</th></tr></thead>
         <tbody>
-          <tr><td>task</td><td>question, alçada, period, domain_id, use_case_id</td><td>Conecta</td></tr>
-          <tr><td>entity</td><td>id360, match_score</td><td>ID 360</td></tr>
+          <tr><td>task</td><td>question, alçada, period, id_do_dominio, id_do_caso_de_uso</td><td>Conecta</td></tr>
+          <tr><td>entity</td><td>id360, pontuacao_correspondencia</td><td>ID 360</td></tr>
           <tr><td>semantics</td><td>terms[] / kpis[] + versões</td><td>Glossário / Gestor</td></tr>
           <tr><td>evidence[]</td><td>value, as_of, bq_ref</td><td>L2</td></tr>
-          <tr><td>origins[]</td><td>table_ref, freshness</td><td>Catálogo/GT</td></tr>
-          <tr><td>links</td><td>AssetRef[] do discover</td><td>Asset Link Index</td></tr>
-          <tr><td>policy / audit</td><td>escalate_if, context_id</td><td>L3</td></tr>
+          <tr><td>origins[]</td><td>table_ref, frescor</td><td>Catálogo/GT</td></tr>
+          <tr><td>links</td><td>ReferenciasDeAtivoDeDados[] da descoberta</td><td>Índice de Vínculos de Ativos de Dados</td></tr>
+          <tr><td>política / audit</td><td>escalar_se, context_id</td><td>L3</td></tr>
         </tbody>
       </table>
     </div>
@@ -1235,12 +1253,12 @@ function renderContractsFail() {
     <div class="fail-grid">
       <div class="fail"><strong>DOMAIN_FORBIDDEN</strong><span>Agente fora do domínio.</span></div>
       <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>ID 360 sem match.</span></div>
-      <div class="fail"><strong>KPI_NOT_CERTIFIED</strong><span>Draft/deprecado.</span></div>
+      <div class="fail"><strong>indicador_NOT_CERTIFIED</strong><span>Rascunho/descontinuado.</span></div>
       <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
-      <div class="fail"><strong>EVIDENCE_STALE</strong><span>Freshness acima do SLA.</span></div>
+      <div class="fail"><strong>EVIDENCE_STALE</strong><span>Freshness acima do acordo de nível de serviço.</span></div>
       <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Catálogo × GT divergentes.</span></div>
-      <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Discover sem ativos certified.</span></div>
-      <div class="fail"><strong>DOMAIN_LINK_INVALID</strong><span>domain_id inexistente ou inativo.</span></div>
+      <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Descoberta sem Ativos de Dados certificados.</span></div>
+      <div class="fail"><strong>DOMAIN_LINK_INVALID</strong><span>id_do_dominio inexistente ou inativo.</span></div>
     </div>
   </div>`;
 }
