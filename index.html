@@ -1335,6 +1335,7 @@ const TREE = {
       title: "Decisões e piloto: do conceito à execução",
       render: renderDecideHub,
       children: [
+        { id: "dec-roteiro", label: "Roteiro de discussão", tag: "5 donos", blurb: "Cada pergunta crítica do caso da loja tem um dono ou vários? Pergunte ao comitê.", title: "Roteiro de discussão: o teste dos 5 donos", render: renderRoteiro, mount: mountRoteiro },
         { id: "dec-decisions", label: "Decisões em aberto", tag: "Decidir", blurb: "Escopo, frescor do estoque, definição de “disponível”, privacidade e tecnologia.", title: "Decisões para o piloto", render: renderDecisions },
         { id: "pilot-plan", label: "Plano de 90 dias", tag: "Gates", blurb: "Três fases com entregas e um gate de decisão ao fim de cada uma.", title: "Plano do piloto em 90 dias", render: renderPilotPlan },
         { id: "pilot-experiment", label: "Experimento com e sem", tag: "Provar", blurb: "Mesmas perguntas, com e sem a Camada de Contexto — e como medir a diferença.", title: "Experimento: com e sem Camada de Contexto", render: renderPilotExperiment },
@@ -1357,13 +1358,13 @@ const PATHS = {};
 const TRACKS = {
   exec: {
     label: "Trilha executiva",
-    meta: "7 telas · termina em decisões",
-    ids: ["home", "vocab-case", "vocab-usecase", "arch-montador", "arch-simulador", "dec-decisions", "pilot-plan", "pilot-experiment"],
+    meta: "8 telas · termina em decisões",
+    ids: ["home", "vocab-case", "vocab-usecase", "arch-montador", "arch-simulador", "dec-roteiro", "dec-decisions", "pilot-plan", "pilot-experiment"],
   },
   business: {
     label: "Trilha negócio e produto",
-    meta: "10 telas · conceitos e prioridades",
-    ids: ["home", "vocab-case", "vocab-concepts", "vocab-hierarchy", "vocab-usecase", "vocab-gc", "vocab-program", "pilot-select", "pilot-readiness", "pilot-plan", "dec-decisions"],
+    meta: "11 telas · conceitos e prioridades",
+    ids: ["home", "vocab-case", "vocab-concepts", "vocab-hierarchy", "vocab-usecase", "vocab-gc", "vocab-program", "pilot-select", "pilot-readiness", "pilot-plan", "dec-roteiro", "dec-decisions"],
   },
   tech: {
     label: "Trilha técnica",
@@ -1721,6 +1722,7 @@ function renderVocabGc() {
         </tbody>
       </table>
     </div>
+    <div class="callout neutral"><strong>Conhecimento que ninguém escreveu:</strong> a GC também captura o conhecimento tácito: a exceção que um gestor aprovou e nunca revogou, a regra informal que o atendente aplica sem que ninguém pergunte por quê. Se não for capturado, qualificado e dado a um dono, ele vira o precedente esquecido que três times aplicam de três jeitos. No caso da loja, é a etapa “colher” do D1–30.</div>
   </div>`;
 }
 
@@ -1764,12 +1766,106 @@ function renderDecideHub(node) {
     </div>
     <div class="callout info"><strong>Quem decide:</strong> o time multidisciplinar, endereçado pela Curadoria de Engenharia Semântica. Esta página organiza as decisões, as opções e uma recomendação para cada uma — o time confirma ou ajusta.</div>
     <div class="three">
-      <div class="gate"><b>Gate 1 · D30</b><span>Ativos avaliados, definição de “disponível” e SLA de frescor acordados, baseline medido.</span></div>
+      <div class="gate"><b>Gate 1 · D30</b><span>Ativos avaliados, definição de “disponível”, dono da definição e SLA de frescor acordados, baseline medido.</span></div>
       <div class="gate"><b>Gate 2 · D60</b><span>Ativos certificados e vinculados; montador responde ao conjunto de referência.</span></div>
-      <div class="gate"><b>Gate 3 · D90</b><span>Resultado do experimento com e sem contexto: escalar, ajustar ou parar.</span></div>
+      <div class="gate"><b>Gate 3 · D90</b><span>Resultado do experimento com e sem contexto, responsável pela manutenção nomeado: escalar, ajustar ou parar.</span></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">POR QUE GOVERNAR UMA VEZ</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Cada assistente que cria o seu próprio contexto repete definições que outro projeto já resolveu, e dois assistentes podem responder diferente à mesma pergunta. O ganho aparece quando o próximo caso reaproveita termos, mestres e regras já certificados. É o que o piloto precisa provar.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">POR QUE AGORA</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">A Gartner prevê que mais de 40% dos projetos de IA agêntica serão cancelados até o fim de 2027, por custo, valor pouco claro ou controle de risco inadequado (Gartner, 25/06/2025). Valor claro e risco controlado são exatamente o que o plano de 90 dias mede.</p>
+      </div>
     </div>
     ${diveCards(node)}
   </div>`;
+}
+
+const OWN_QUESTIONS = [
+  { id: "q1", q: "Qual é o identificador confiável do produto e da loja?", caso: "O mesmo produto pode ter SKU, EAN e nome diferentes em estoque, catálogo e e-commerce.", dec: "Decisão nº 4" },
+  { id: "q2", q: "Qual definição de “disponível” vale, e quem decidiu?", caso: "Físico, físico menos reservado ou incluindo em trânsito: cada área pode contar de um jeito.", dec: "Decisões nº 3 e nº 9" },
+  { id: "q3", q: "A informação de estoque ainda é confiável agora?", caso: "Depende do acordo de frescor e de como o estoque chega até a camada.", dec: "Decisão nº 2" },
+  { id: "q4", q: "O que essa informação autoriza, e para quem?", caso: "Quais lojas podem ser indicadas e quem pode consultar, em modo de somente leitura.", dec: "Decisões nº 1 e nº 9" },
+  { id: "q5", q: "O que a rede aprendeu da última vez que isso deu errado?", caso: "Respostas erradas viram registro e correção, ou se perdem na conversa?", dec: "Decisão nº 10" },
+];
+const OWN_KEY = "cl-owners-v1";
+const OWN_CYCLE = ["", "sim", "parcial", "nao"];
+const OWN_LABEL = { "": "?", sim: "Um dono", parcial: "Vários donos", nao: "Sem dono" };
+function ownLoad() {
+  try { return JSON.parse(localStorage.getItem(OWN_KEY)) || {}; } catch (_) { return {}; }
+}
+
+function renderRoteiro() {
+  const st = ownLoad();
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Roteiro de discussão</div>
+      <h2>O teste dos 5 donos</h2>
+      <p class="section-desc">Uma camada de contexto só é governada se cada pergunta crítica tem um dono, não cinco. Use esta lista na conversa com o comitê: clique para marcar quem responde hoje. As respostas ficam salvas neste navegador.</p>
+    </div>
+    <div class="panel tbl-wrap">
+      <table>
+        <thead><tr><th>Pergunta</th><th>No caso da loja</th><th style="text-align:center">Hoje tem…</th><th>Vira</th></tr></thead>
+        <tbody>
+          ${OWN_QUESTIONS.map(o => `
+          <tr>
+            <td><strong>${o.q}</strong></td>
+            <td style="color:var(--muted)">${o.caso}</td>
+            <td class="cell"><button class="rd-cell" type="button" data-q="${o.id}" data-v="${st[o.id] || ""}">${OWN_LABEL[st[o.id] || ""]}</button></td>
+            <td>${o.dec}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info" id="ownVerdict"></div>
+    <div class="panel">
+      <div class="dive-tag">PERGUNTAS PARA O COMITÊ</div>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
+        <li>Hoje existe mais de uma definição de “disponível” em uso, em áreas ou canais diferentes? Quem as mantém?</li>
+        <li>Quantas iniciativas ou assistentes de IA já usam definições próprias de produto, loja ou estoque? Um levantamento leve, não um inventário completo.</li>
+        <li>Quem hoje resolve, na prática, quando duas fontes discordam?</li>
+        <li>Existe alguma exceção ou regra informal de loja que só algumas pessoas conhecem?</li>
+        <li>Quem manterá o contexto certificado depois do piloto?</li>
+      </ul>
+    </div>
+    <div><button class="btn btn-ghost" id="ownReset" type="button">Limpar marcações</button></div>
+  </div>`;
+}
+
+function mountRoteiro(root) {
+  function refresh() {
+    const st = ownLoad();
+    const vals = OWN_QUESTIONS.map(o => st[o.id] || "");
+    const answered = vals.filter(Boolean).length;
+    const ones = vals.filter(v => v === "sim").length;
+    const open = OWN_QUESTIONS.filter(o => st[o.id] === "parcial" || st[o.id] === "nao").map(o => o.dec);
+    const v = root.querySelector("#ownVerdict");
+    if (answered < OWN_QUESTIONS.length) v.innerHTML = "<strong>" + ones + " de 5 com um dono.</strong> Faltam " + (OWN_QUESTIONS.length - answered) + " perguntas a marcar.";
+    else if (open.length) v.innerHTML = "<strong>" + ones + " de 5 com um dono.</strong> As demais viram decisões a fechar antes do D31: " + open.join("; ") + ".";
+    else v.innerHTML = "<strong>5 de 5 com um dono.</strong> Confirme se o dono está nomeado e se tem mandato, não apenas se é conhecido.";
+  }
+  root.querySelectorAll(".rd-cell").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const st = ownLoad();
+      const key = btn.dataset.q;
+      const next = OWN_CYCLE[(OWN_CYCLE.indexOf(st[key] || "") + 1) % OWN_CYCLE.length];
+      if (next) st[key] = next; else delete st[key];
+      try { localStorage.setItem(OWN_KEY, JSON.stringify(st)); } catch (_) {}
+      btn.dataset.v = next;
+      btn.textContent = OWN_LABEL[next];
+      refresh();
+    });
+  });
+  root.querySelector("#ownReset").addEventListener("click", () => {
+    try { localStorage.removeItem(OWN_KEY); } catch (_) {}
+    root.querySelectorAll(".rd-cell").forEach(b => { b.dataset.v = ""; b.textContent = "?"; });
+    refresh();
+  });
+  refresh();
 }
 
 function renderDecisions() {
@@ -1790,11 +1886,23 @@ function renderDecisions() {
           <tr><td>4</td><td><strong>Identidade do produto</strong></td><td>Mestre existente (MDM ou cadastro) · novo mestre</td><td>Reaproveitar o mestre existente; sinônimos e variações no Glossário; produto ambíguo vira pergunta ao atendente</td><td class="status-open">Aberta</td></tr>
           <tr><td>5</td><td><strong>“Mais próxima”</strong></td><td>Distância em linha reta · tempo de deslocamento</td><td>Linha reta no piloto, a partir da loja do atendente</td><td class="status-open">Aberta</td></tr>
           <tr><td>6</td><td><strong>Registro e privacidade (LGPD)</strong></td><td>Guardar a carga completa · guardar só referências e hash · não guardar</td><td>Referências e hash para auditoria; carga completa apenas em amostra com retenção curta. O caso básico não usa dado pessoal do cliente</td><td class="status-open">Aberta</td></tr>
-          <tr><td>7</td><td><strong>Tecnologia do montador</strong></td><td>Construir · adotar plataforma de mercado · híbrido</td><td>Construir o mínimo para o piloto, reaproveitando Conecta GB e o Índice de Vínculos; reavaliar construir × comprar no D61–90 com dados reais</td><td class="status-open">Aberta</td></tr>
+          <tr><td>7</td><td><strong>Tecnologia do montador</strong></td><td>Construir · adotar plataforma de mercado · híbrido</td><td>Construir o mínimo para o piloto, reaproveitando Conecta GB e o Índice de Vínculos; reavaliar construir × comprar no D61–90 com dados reais, pelos critérios abaixo</td><td class="status-open">Aberta</td></tr>
           <tr><td>8</td><td><strong>Metas e critério de parada</strong></td><td>Metas fixas agora · calibradas após o baseline</td><td>Calibrar no Gate 1 e congelar; parar se não houver ganho sobre o controle ou se o frescor for inviável</td><td class="status-open">Aberta</td></tr>
-          <tr><td>9</td><td><strong>Governança da decisão</strong></td><td>—</td><td>Time multidisciplinar, endereçado pela Curadoria de Engenharia Semântica</td><td class="status-ok">Definida</td></tr>
+          <tr><td>9</td><td><strong>Dono da definição e árbitro de conflitos</strong></td><td>Uma área de negócio dona de cada termo · comitê arbitra caso a caso · Curadoria arbitra</td><td>Nomear um dono para cada termo (começando por “disponível”) e um árbitro para quando duas fontes certificadas divergirem. O time multidisciplinar arbitra e a Curadoria registra a decisão</td><td class="status-open">Aberta</td></tr>
+          <tr><td>10</td><td><strong>Manutenção depois do D90</strong></td><td>O time do piloto continua · o dono do domínio assume · a Curadoria assume</td><td>Nomear, antes do Gate 3, quem revalida e mantém o contexto certificado, com capacidade reservada. Sem isso, o que foi certificado envelhece sem ninguém olhar</td><td class="status-open">Aberta</td></tr>
+          <tr><td>11</td><td><strong>Validade e escopo da certificação</strong></td><td>Validade por prazo · validade por evento (mudança de processo ou regra) · ambos</td><td>Ambos, com a periodicidade definida no Gate 1. No piloto, ativos com escopo local (Consumidores); só viram corporativos depois de revisados</td><td class="status-open">Aberta</td></tr>
+          <tr><td>12</td><td><strong>Governança da decisão</strong></td><td>—</td><td>Time multidisciplinar, endereçado pela Curadoria de Engenharia Semântica</td><td class="status-ok">Definida</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="panel">
+      <div class="dive-tag">CRITÉRIOS PARA CONSTRUIR × COMPRAR (DECISÃO Nº 7)</div>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
+        <li><strong style="color:var(--ink)">Definição antes da compra:</strong> o que é contexto, quem é dono de cada definição e o que a camada deve cobrir ficam definidos pela empresa, não pelo material de um fornecedor.</li>
+        <li><strong style="color:var(--ink)">Capacidade, não só plataforma:</strong> uma ferramenta é comprada e entregue; o contexto precisa de dono, rotina e mandato contínuos. Quem vai operar entra no custo.</li>
+        <li><strong style="color:var(--ink)">Portabilidade:</strong> o envelope, a carga e os códigos de falha devem ser abertos. Pergunta de teste: se esta ferramenta ou este modelo for trocado, o contexto certificado precisa ser reconstruído?</li>
+        <li><strong style="color:var(--ink)">Reaproveitamento:</strong> a opção usa o que já existe (Glossário, Gestor de Indicadores, MDM, ID Único, Conecta GB) em vez de duplicá-lo?</li>
+      </ul>
     </div>
     <div class="callout warn"><strong>A decisão nº 2 pode mudar o desenho.</strong> Se o estoque precisar ser consultado ao vivo, o montador chama a API do sistema de estoque no momento da tarefa (em vez de ler só o BigQuery em lote). O restante da arquitetura não muda.</div>
   </div>`;
@@ -1806,20 +1914,54 @@ function renderPilotPlan() {
     <div class="section-head">
       <div class="kicker">Ato 5 · Piloto</div>
       <h2>Plano do piloto em 90 dias</h2>
-      <p class="section-desc">Um domínio (Consumidores), um caso de uso (produto não encontrado na loja). Cada fase termina em um gate de decisão.</p>
+      <p class="section-desc">Um domínio (Consumidores), um caso de uso (produto não encontrado na loja). Sete etapas em três fases, cada fase termina em um gate de decisão.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>D1–30</b><span>Baseline e prontidão: mapear os ativos, definir “disponível” e o SLA de frescor, montar o conjunto de referência e medir o processo atual.</span></div>
-      <div class="stat"><b>D31–60</b><span>Certificar e vincular os ativos ao caso; montador mínimo respondendo ao conjunto de referência.</span></div>
-      <div class="stat"><b>D61–90</b><span>Experimento com e sem Camada de Contexto em lojas piloto; custo por decisão correta e decisão de escalar.</span></div>
+      <div class="stat"><b>D1–30 · Avaliar, priorizar, colher</b><span>Prontidão dos ativos, “disponível” e SLA de frescor definidos, conhecimento dos atendentes colhido, conjunto de referência montado, baseline do processo atual.</span></div>
+      <div class="stat"><b>D31–60 · Traduzir, governar, expor</b><span>Ativos certificados (com escopo e validade) e vinculados ao caso; montador mínimo respondendo ao conjunto de referência.</span></div>
+      <div class="stat"><b>D61–90 · Provar · e melhorar sem prazo</b><span>Experimento com e sem Camada de Contexto em lojas piloto; custo por decisão correta; passagem para a melhoria contínua.</span></div>
     </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">AS SETE ETAPAS NO CASO DA LOJA</div>
+      <table>
+        <thead><tr><th>Etapa</th><th>O que acontece no caso da loja</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Avaliar</strong></td><td>Checklist de prontidão: cada ativo existe, tem dono, é certificado, está vinculado e tem frescor adequado?</td></tr>
+          <tr><td><strong>2 · Priorizar</strong></td><td>Confirmar o caso e o que fica de fora; fechar as decisões de escopo, frescor, definição e identidade do produto.</td></tr>
+          <tr><td><strong>3 · Colher</strong></td><td>Levantar conhecimento que não está escrito e documentos de política (veja abaixo).</td></tr>
+          <tr><td><strong>4 · Traduzir</strong></td><td>Termos, mestres e regras viram componentes da carga: identificar onde estão, traduzir o papel de cada fonte e recompor.</td></tr>
+          <tr><td><strong>5 · Governar</strong></td><td>Dono e árbitro da definição nomeados; certificação com escopo e validade.</td></tr>
+          <tr><td><strong>6 · Expor</strong></td><td>Descoberta e montador entregam a carga ao agente (API ou MCP), com fonte citada.</td></tr>
+          <tr><td><strong>7 · Melhorar</strong></td><td>Revalidar, tratar falhas e medir reuso. Não tem data de término.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">COLHER ANTES DE CONSTRUIR</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Parte do contexto não está em nenhum sistema: está na prática dos atendentes e nas exceções que ninguém registrou. No D1–30, entrevistar e observar atendentes das lojas piloto para saber como resolvem o problema hoje e que regras informais usam.</p>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5"><strong style="color:var(--ink)">Resultado:</strong> perguntas reais para o conjunto de referência, candidatos a termos e regras para certificar e as exceções que a política precisa tratar.</p>
+      </div>
+      <div class="panel tbl-wrap">
+        <div class="dive-tag" style="margin-bottom:8px">TRÊS FRENTES, TRÊS RESPONSÁVEIS</div>
+        <table>
+          <thead><tr><th>Frente</th><th>Responsável</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Estratégia</strong> · modelo operacional entre domínios</td><td>A nomear</td></tr>
+            <tr><td><strong>Habilitação</strong> · entrega do domínio atual</td><td>Time do piloto</td></tr>
+            <tr><td><strong>Melhoria contínua</strong> · manter o domínio depois da entrega</td><td>A nomear (decisão nº 10)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout warn">O risco típico não é o lançamento, é o que vem depois: o time entrega, passa para o próximo domínio e o contexto certificado envelhece sem dono. Por isso a melhoria contínua precisa de responsável nomeado antes do Gate 3.</div>
     <div class="panel tbl-wrap">
       <table>
         <thead><tr><th>Gate</th><th>Perguntas que ele responde</th><th>Evidência exigida</th></tr></thead>
         <tbody>
-          <tr><td><strong>Gate 1 · D30</strong></td><td>Os ativos existem e são utilizáveis? O frescor é viável?</td><td>Checklist de prontidão preenchido; SLA de frescor acordado; conjunto de referência aprovado; baseline do processo atual</td></tr>
-          <tr><td><strong>Gate 2 · D60</strong></td><td>O montador entrega a carga certa, só com ativos certificados?</td><td>Ativos certificados e vinculados; respostas do conjunto de referência com fonte citada; falhas tratadas</td></tr>
-          <tr><td><strong>Gate 3 · D90</strong></td><td>A Camada de Contexto melhora a decisão do atendente a um custo aceitável?</td><td>Resultado do experimento com e sem contexto; custo por decisão correta; recomendação: escalar, ajustar ou parar</td></tr>
+          <tr><td><strong>Gate 1 · D30</strong></td><td>Os ativos existem e são utilizáveis? O frescor é viável? Quem é dono da definição?</td><td>Checklist de prontidão preenchido; SLA de frescor acordado; dono e árbitro da definição nomeados; conjunto de referência aprovado; baseline do processo atual</td></tr>
+          <tr><td><strong>Gate 2 · D60</strong></td><td>O montador entrega a carga certa, só com ativos certificados e vigentes?</td><td>Ativos certificados, com escopo e validade, e vinculados; respostas do conjunto de referência com fonte citada; falhas tratadas</td></tr>
+          <tr><td><strong>Gate 3 · D90</strong></td><td>A Camada de Contexto melhora a decisão do atendente a um custo aceitável, e alguém vai mantê-la?</td><td>Resultado do experimento com e sem contexto; custo por decisão correta; responsável pela melhoria contínua nomeado; recomendação: escalar, ajustar ou parar</td></tr>
         </tbody>
       </table>
     </div>
@@ -1829,8 +1971,8 @@ function renderPilotPlan() {
         <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">(inferência, que depende dos tokens consumidos, + infraestrutura + revisão humana + custo esperado do erro) ÷ número de decisões corretas.</p>
       </div>
       <div class="panel">
-        <div class="dive-tag">SE O PILOTO FOR BEM</div>
-        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Novos casos de uso reaproveitam Produto, Loja, Glossário e o montador. O ato “Próximos casos de uso” mostra como priorizá-los.</p>
+        <div class="dive-tag">A PROVA DE QUE ESCALA</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Não basta o primeiro caso funcionar. O sinal é o <strong>segundo caso custar uma fração do primeiro</strong>, porque termos, mestres e regras já estão governados. Veja “Próximos casos de uso”.</p>
       </div>
     </div>
   </div>`;
@@ -1850,6 +1992,7 @@ function renderPilotExperiment() {
     </div>
     <div class="panel tbl-wrap">
       <div class="dive-tag" style="margin-bottom:8px">CONJUNTO DE REFERÊNCIA (GOLDEN SET) · TIPOS DE PERGUNTA</div>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem;line-height:1.5">As perguntas reais vêm das entrevistas e da observação de atendentes no D1–30; os exemplos abaixo mostram os tipos.</p>
       <table>
         <thead><tr><th>Tipo</th><th>Exemplo</th><th>Resposta correta</th></tr></thead>
         <tbody>
@@ -1872,6 +2015,7 @@ function renderPilotExperiment() {
           <tr><td>% de respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
           <tr><td>Respostas inventadas em casos sem dado</td><td>Mede se o contexto evita alucinação</td></tr>
           <tr><td>Idade do estoque citado × acordo de frescor</td><td>Risco de indicar loja sem o produto</td></tr>
+          <tr><td>Esforço do 2º caso ÷ esforço do 1º (reuso)</td><td>Mostra se governar uma vez compensa: medido quando o segundo caso entrar, não no D90</td></tr>
           <tr><td>Tokens consumidos por resposta correta</td><td>Mede quanto custa o agente buscar e reconciliar dados dispersos, em comparação com receber a carga pronta</td></tr>
           <tr><td>% de contexto montado só com ativos certificados</td><td>Qualidade da entrada</td></tr>
           <tr><td>Taxa de escalonamento para humano</td><td>Custo de revisão</td></tr>
@@ -2024,6 +2168,10 @@ function renderPilotSelect() {
       <div class="meter" style="margin-top:12px"><i id="selMeter"></i></div>
       <p id="selTxt" style="margin:10px 0 0;color:var(--ink-soft)"></p>
     </div>
+    <div class="panel">
+      <div class="dive-tag">A PROVA DE QUE ESCALA: O 2º CASO CUSTA UMA FRAÇÃO DO 1º</div>
+      <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Registre o esforço do caso da loja por tipo de trabalho: certificar termos e mestres, vincular ativos, ajustar o montador, tratar falhas. Quando o próximo caso entrar, meça o mesmo. A razão entre os dois mostra quanto do contexto foi reaproveitado. Não há meta prévia: o primeiro caso é a linha de base.</p>
+    </div>
     <div class="callout neutral">A nota é a média simples dos cinco critérios: 4 ou mais = alta, de 3 a menos de 4 = média, abaixo de 3 = baixa. É uma proposta de corte; o time pode ajustar pesos e limites.</div>
   </div>`;
 }
@@ -2060,24 +2208,32 @@ function renderArchSot(node) {
       <div class="kicker">Arquitetura</div>
       <h2>Mapa de fontes de verdade</h2>
     </div>
-    <div class="panel" style="overflow:auto">
+    <div class="panel tbl-wrap">
       <table>
-        <thead><tr><th>Ativo de Dados (Asset)</th><th>Fonte de Verdade</th><th>Governa</th><th>Na Camada de Contexto?</th></tr></thead>
+        <thead><tr><th>Ativo de Dados (Asset)</th><th>Fonte de Verdade</th><th>Governa</th><th>Na Camada de Contexto?</th><th>Papel no contexto</th></tr></thead>
         <tbody>
-          <tr><td>Domínio</td><td>Gestor de Domínios</td><td>Jornada/produto, tagueamento, DD + Curador</td><td>Sim — escopo e ownership</td></tr>
-          <tr><td>Termo</td><td>Glossário</td><td>Vocabulário oficial</td><td>Sim — semântica</td></tr>
-          <tr><td>Indicador</td><td>Gestor de Indicadores</td><td>Conceito, fórmula, origens, consumidores, histórico</td><td>Sim — só homologado</td></tr>
-          <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
-          <tr><td>Tabela (metadados)</td><td>Gestor de Tabelas</td><td>Metadados técnicos e funcionais; linhagem desde RAW</td><td>Sim — documentação e citação</td></tr>
-          <tr><td>Consumidor PF</td><td>ID Único</td><td>Chave única, matching/deduplicação e visão unificada entre canais</td><td>Sim — âncora de entidade</td></tr>
-          <tr><td>Dados mestres</td><td>MDM (TIBCO EBX)</td><td>Golden Record; unicidade e consumo oficial</td><td>Sim — quando a tarefa usa mestres</td></tr>
-          <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
-          <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td></tr>
-          <tr><td>Vínculo domínio/caso</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td><td>Descoberta transversal</td><td>Sim — alimenta resolvedor</td></tr>
-          <tr><td>Produto e Loja (caso da loja)</td><td>Mestre de Produto e de Loja (MDM ou cadastro — a confirmar)</td><td>Identidade e localização</td><td>Sim — entidades do caso</td></tr>
-          <tr><td>Estoque por loja (caso da loja)</td><td>Sistema de estoque / BigQuery</td><td>Quantidade e data da informação</td><td>Sim — evidência</td></tr>
+          <tr><td>Domínio</td><td>Gestor de Domínios</td><td>Jornada/produto, tagueamento, DD + Curador</td><td>Sim — escopo e ownership</td><td>Responsabilidade (dono e curador)</td></tr>
+          <tr><td>Termo</td><td>Glossário</td><td>Vocabulário oficial</td><td>Sim — semântica</td><td>Significado</td></tr>
+          <tr><td>Indicador</td><td>Gestor de Indicadores</td><td>Conceito, fórmula, origens, consumidores, histórico</td><td>Sim — só homologado</td><td>Significado e regra de cálculo</td></tr>
+          <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td><td>Conhecimento técnico (descoberta)</td></tr>
+          <tr><td>Tabela (metadados)</td><td>Gestor de Tabelas</td><td>Metadados técnicos e funcionais; linhagem desde RAW</td><td>Sim — documentação e citação</td><td>Conhecimento técnico e linhagem</td></tr>
+          <tr><td>Consumidor PF</td><td>ID Único</td><td>Chave única, matching/deduplicação e visão unificada entre canais</td><td>Sim — âncora de entidade</td><td>Identidade</td></tr>
+          <tr><td>Dados mestres</td><td>MDM (TIBCO EBX)</td><td>Golden Record; unicidade e consumo oficial</td><td>Sim — quando a tarefa usa mestres</td><td>Identidade e dado mestre</td></tr>
+          <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td><td>Memória</td></tr>
+          <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td><td>Evidência</td></tr>
+          <tr><td>Vínculo domínio/caso</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td><td>Descoberta transversal</td><td>Sim — alimenta resolvedor</td><td>Relações</td></tr>
+          <tr><td>Produto e Loja (caso da loja)</td><td>Mestre de Produto e de Loja (MDM ou cadastro — a confirmar)</td><td>Identidade e localização</td><td>Sim — entidades do caso</td><td>Identidade e dado mestre</td></tr>
+          <tr><td>Estoque por loja (caso da loja)</td><td>Sistema de estoque / BigQuery</td><td>Quantidade e data da informação</td><td>Sim — evidência</td><td>Evidência e estado (frescor)</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="panel">
+      <div class="dive-tag">COMO A CAMADA NASCE DO QUE JÁ TEMOS</div>
+      <div class="three" style="margin-top:12px">
+        <div class="box"><strong>1 · Identificar</strong><span>Onde cada pedaço de contexto está hoje: um termo no Glossário, uma política, uma exceção que só um responsável conhece.</span></div>
+        <div class="box"><strong>2 · Traduzir</strong><span>O que cada fonte faz pelo contexto: significado, identidade, regra, responsabilidade ou memória.</span></div>
+        <div class="box"><strong>3 · Recompor</strong><span>Reunir esses papéis em componentes reutilizáveis — a carga de contexto — em vez de reconstruí-los a cada caso de uso.</span></div>
+      </div>
     </div>
     <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SoT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Mergulhe nos produtos abaixo.</div>
     ${diveCards(node)}
@@ -2379,7 +2535,7 @@ function renderArchSimulador() {
     <div class="section-head">
       <div class="kicker">Arquitetura · L3 · Interativo</div>
       <h2>Simulador: monte a carga de contexto do caso da loja</h2>
-      <p class="section-desc">Atendente da Loja A pergunta: “Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?”. Escolha quais ativos entram e o frescor do estoque.</p>
+      <p class="section-desc">Atendente da Loja A pergunta: “Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?”. Escolha quais ativos entram, o frescor do estoque e a validade da certificação do termo “Disponibilidade”.</p>
     </div>
     <div class="sim">
       <div class="sim-col">
@@ -2390,12 +2546,20 @@ function renderArchSimulador() {
           </div>
           <p style="margin:10px 0 0;color:var(--muted);font-size:.8rem">Acordo de frescor usado na simulação (hipótese): ${SIM_SLA_MIN} min.</p>
         </div>
+        <div class="panel">
+          <div class="dive-tag">CERTIFICAÇÃO DO TERMO “DISPONIBILIDADE”</div>
+          <div class="seg" id="simCert" style="margin-top:10px">
+            <button type="button" data-cert="ok" class="on">Vigente</button>
+            <button type="button" data-cert="expired">Vencida</button>
+          </div>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:.8rem">A certificação tem validade. Vencida, o termo sai da carga até ser revalidado.</p>
+        </div>
         <div class="panel" style="display:grid;gap:8px">
           <div class="dive-tag">ATIVOS VINCULADOS AO CASO</div>
           ${SIM_ASSETS.map(a => `
           <label class="asset-row" id="row-${a.id}">
             <input type="checkbox" data-asset="${a.id}" ${a.id === "ruptura" ? "" : "checked"} />
-            <span><strong>${a.name}</strong><small>${a.src}</small></span>
+            <span><strong>${a.name}</strong><small>${a.src} · escopo local</small></span>
             <span style="display:grid;gap:4px;justify-items:end">
               <span class="badge ${a.status === "certificado" ? "ok" : "draft"}">${a.status}</span>
               <span class="badge ${a.req ? "req" : "opt"}">${a.req ? "obrigatório" : "apoio"}</span>
@@ -2410,7 +2574,7 @@ function renderArchSimulador() {
         </div>
         <ul class="sim-notes" id="simNotes"></ul>
         <pre class="code" id="simPayload" aria-label="Carga de contexto simulada"></pre>
-        <p style="margin:0;color:var(--muted);font-size:.76rem">Dados, nomes e definições fictícios, só para ilustrar o mecanismo. A definição real de “disponível” é a decisão nº 3.</p>
+        <p style="margin:0;color:var(--muted);font-size:.76rem">Dados, nomes e definições fictícios, só para ilustrar o mecanismo. A definição real de “disponível” é a decisão nº 3, e quem a arbitra é a nº 9.</p>
       </div>
     </div>
   </div>`;
@@ -2418,6 +2582,7 @@ function renderArchSimulador() {
 
 function mountSimulador(root) {
   let fresh = SIM_FRESH[0];
+  let certExpired = false;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   function highlight(json) {
     return esc(json).replace(/("(?:\\.|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?)/g, m => {
@@ -2429,14 +2594,16 @@ function mountSimulador(root) {
   function update() {
     const on = {};
     root.querySelectorAll("input[data-asset]").forEach(i => { on[i.dataset.asset] = i.checked; });
-    const included = SIM_ASSETS.filter(a => on[a.id] && a.status === "certificado");
+    const termoExpired = certExpired && on.termo;
+    const termoOk = on.termo && !termoExpired;
+    const included = SIM_ASSETS.filter(a => on[a.id] && a.status === "certificado" && !(a.id === "termo" && termoExpired));
     const blocked = SIM_ASSETS.filter(a => on[a.id] && a.status !== "certificado");
     const missing = SIM_ASSETS.filter(a => a.req && !on[a.id]);
     const stale = on.estoque && fresh.mins > SIM_SLA_MIN;
     SIM_ASSETS.forEach(a => {
       const row = root.querySelector("#row-" + a.id);
       row.classList.toggle("off", !on[a.id]);
-      row.classList.toggle("blocked", !!(on[a.id] && a.status !== "certificado"));
+      row.classList.toggle("blocked", !!(on[a.id] && (a.status !== "certificado" || (a.id === "termo" && termoExpired))));
     });
 
     const notes = [];
@@ -2445,6 +2612,7 @@ function mountSimulador(root) {
     if (!on.produto) notes.push("<code>ENTITY_UNRESOLVED</code> — sem o mestre de Produto, não dá para identificar o item pedido.");
     if (!on.loja) notes.push("Sem o mestre de Loja, não há como localizar as lojas nem a loja de origem.");
     if (!on.estoque) notes.push("Sem o estoque por loja, não há evidência de disponibilidade.");
+    if (termoExpired) notes.push("<code>CERTIFICATION_EXPIRED</code> — a certificação do termo “Disponibilidade” venceu; ele foi excluído da carga até a revalidação.");
     if (!on.termo) notes.push("Sem o termo “Disponibilidade”, o agente pode contar unidades reservadas como disponíveis.");
     if (!on.distancia) notes.push("Sem a distância, não é possível ordenar por proximidade.");
     if (!on.politica) notes.push("Sem a regra de exibição, o agente pode indicar lojas que a rede não quer expor.");
@@ -2463,7 +2631,7 @@ function mountSimulador(root) {
       answer = "O produto está em 3 lojas: Loja B (4 un.), Loja C (2 un.) e Loja D (1 un.). Não consigo dizer qual é a mais próxima.";
     } else {
       answer = "Sim, em 3 lojas. A mais próxima é a Loja B (1,2 km, 4 un., atualizado " + fresh.text + "). Depois, Loja C (3,4 km, 2 un.) e Loja D (5,0 km, 1 un.).";
-      if (!on.termo) { status = "Resposta com ressalva"; cls = "warn"; answer += " Atenção: “disponível” pode incluir unidades reservadas."; }
+      if (!termoOk) { status = "Resposta com ressalva"; cls = "warn"; answer += " Atenção: “disponível” pode incluir unidades reservadas."; }
     }
     const badge = root.querySelector("#simStatus");
     badge.className = "badge " + cls;
@@ -2480,7 +2648,7 @@ function mountSimulador(root) {
         loja_origem: has("loja") ? "Loja A" : null,
         alcada: "atendente_loja",
       },
-      semantics: has("termo") ? { termos: [{ id: "disponibilidade", status: "certificado" }] } : null,
+      semantics: has("termo") ? { termos: [{ id: "disponibilidade", status: "certificado", escopo: "local", valido_ate: "vigente" }] } : null,
       entity: has("produto") ? { produto: { sku: "SKU-0000", nome: "Hidratante X 200 ml", proveniencia: { fonte: "mestre_produto", regra_de_composicao: "credibilidade_da_origem, depois recencia" } } } : null,
       origins: has("estoque") ? [{ table_ref: "estoque_por_loja", frescor: fresh.text }] : [],
       evidence: has("estoque") ? [
@@ -2490,7 +2658,7 @@ function mountSimulador(root) {
       ] : [],
       politica: { escalar_se: ["EVIDENCE_STALE", "ENTITY_UNRESOLVED"], exibicao_de_lojas: has("politica") ? "regra_certificada" : null },
       links: included.map(a => a.tipo + ":" + a.id),
-      audit: { excluidos: blocked.map(a => a.id), retrieved_at: "2026-01-01T10:00:00-03:00" },
+      audit: { excluidos: blocked.map(a => a.id).concat(termoExpired ? ["termo"] : []), retrieved_at: "2026-01-01T10:00:00-03:00" },
     };
     root.querySelector("#simPayload").innerHTML = highlight(JSON.stringify(payload, null, 2));
   }
@@ -2498,6 +2666,11 @@ function mountSimulador(root) {
   root.querySelectorAll("#simFresh button").forEach(b => b.addEventListener("click", () => {
     fresh = SIM_FRESH.find(f => f.id === b.dataset.fresh);
     root.querySelectorAll("#simFresh button").forEach(x => x.classList.toggle("on", x === b));
+    update();
+  }));
+  root.querySelectorAll("#simCert button").forEach(b => b.addEventListener("click", () => {
+    certExpired = b.dataset.cert === "expired";
+    root.querySelectorAll("#simCert button").forEach(x => x.classList.toggle("on", x === b));
     update();
   }));
   update();
@@ -2778,7 +2951,10 @@ function renderContractsEnvelope() {
           <tr><td>tipo_do_ativo</td><td>enum</td><td>sim</td><td>indicador|termo|tabela|painel|…</td></tr>
           <tr><td>id_do_ativo</td><td>string</td><td>sim</td><td>Chave estável</td></tr>
           <tr><td>version</td><td>string</td><td>sim*</td><td>Quando a Fonte de Verdade versionar</td></tr>
-          <tr><td>status</td><td>enum</td><td>sim</td><td>certificado|rascunho|descontinuado</td></tr>
+          <tr><td>status</td><td>enum</td><td>sim</td><td>Status de validação: certificado|rascunho|descontinuado</td></tr>
+          <tr><td>escopo</td><td>enum</td><td>sim</td><td>Onde pode ser reutilizado: local|corporativo</td></tr>
+          <tr><td>acesso</td><td>enum</td><td>sim</td><td>Quem pode abrir: restrito_por_papel|restrito_por_grupo|aberto</td></tr>
+          <tr><td>valido_ate</td><td>datetime</td><td>sim</td><td>Validade da certificação; vencida, volta para revalidação</td></tr>
           <tr><td>id_do_dominio</td><td>string</td><td>cond.</td><td>Isolamento / vínculo principal</td></tr>
           <tr><td>retrieved_at</td><td>datetime</td><td>sim</td><td>Auditoria</td></tr>
           <tr><td>source_system</td><td>string</td><td>sim</td><td>Fonte de Verdade ou índice de vínculos</td></tr>
@@ -2786,6 +2962,19 @@ function renderContractsEnvelope() {
         </tbody>
       </table>
     </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">CERTIFICAÇÃO EM TRÊS DIMENSÕES</div>
+      <table>
+        <thead><tr><th>Dimensão</th><th>O que responde</th><th>Valores típicos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Status de validação</strong></td><td>Até onde foi revisado, e por quem?</td><td>rascunho · certificado · descontinuado</td></tr>
+          <tr><td><strong>Escopo</strong></td><td>Onde está autorizado a ser reutilizado?</td><td>local · corporativo</td></tr>
+          <tr><td><strong>Acesso</strong></td><td>Quem pode, de fato, consumir?</td><td>restrito por papel · restrito por grupo · aberto</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5">Um único campo de status não carrega as três informações. Uma regra pode estar certificada, ser local (só Consumidores) e restrita ao grupo de lojas. A certificação também <strong>vence</strong>: o ativo volta para revalidação em vez de ser refeito. No piloto, os ativos nascem com escopo <em>local</em>.</p>
+    </div>
+    <div class="callout neutral"><strong>Portabilidade:</strong> o envelope, a carga e os códigos de falha são o contrato. Eles não dependem de uma ferramenta nem de um modelo de linguagem: se a plataforma que monta a carga mudar, o contexto certificado continua valendo e não precisa ser reconstruído.</div>
     <div class="callout info">Descoberta e vínculos: GET /descobrir · PUT /vinculos/dominios · PUT /vinculos/casos-de-uso — antes de hidratar Glossário/Gestor/L2.</div>
   </div>`;
 }
@@ -2849,6 +3038,26 @@ function renderContractsPayload() {
   "politica": { "escalar_se": ["EVIDENCE_STALE", "ENTITY_UNRESOLVED"] }
 }</pre>
     </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">LISTA DE VERIFICAÇÃO · A CARGA COBRE OS DEZ COMPONENTES DO CONTEXTO?</div>
+      <table>
+        <thead><tr><th>Componente</th><th>No caso da loja</th><th>Na nossa carga</th><th>No piloto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Entradas</strong></td><td>A pergunta do atendente</td><td>task.question</td><td>Coberto</td></tr>
+          <tr><td><strong>1 · Dados mestres</strong></td><td>Produto e Loja</td><td>entity</td><td>Coberto (fonte a confirmar)</td></tr>
+          <tr><td><strong>2 · Ativos de conhecimento</strong></td><td>Políticas e regras escritas (ex.: o que a rede permite informar sobre outras lojas)</td><td>links, política</td><td>Parcial</td></tr>
+          <tr><td><strong>3 · Processo e procedimento</strong></td><td>O que o atendente faz depois da resposta</td><td>—</td><td>Fora do piloto (somente consulta)</td></tr>
+          <tr><td><strong>4 · Instruções e diretrizes</strong></td><td>Como o agente responde: ressalvar, escalar, pedir esclarecimento</td><td>politica.escalar_se</td><td>Parcial</td></tr>
+          <tr><td><strong>5 · Significado</strong></td><td>Termo “Disponibilidade”</td><td>semantics</td><td>Coberto</td></tr>
+          <tr><td><strong>6 · Relações e topologia</strong></td><td>Loja ↔ produto ↔ estoque ↔ distância</td><td>links (vínculos)</td><td>Parcial (sem grafo no MVP)</td></tr>
+          <tr><td><strong>7 · Governança e identidade</strong></td><td>Alçada, certificação, proveniência</td><td>política, proveniencia, audit</td><td>Coberto</td></tr>
+          <tr><td><strong>8 · Memória</strong></td><td>O que se aprendeu em respostas anteriores</td><td>Histórico do Conecta GB</td><td>Parcial</td></tr>
+          <tr><td><strong>9 · Ferramentas e APIs</strong></td><td>Descoberta de ativos e consulta de estoque</td><td>GET /descobrir, ferramentas MCP</td><td>Coberto</td></tr>
+          <tr><td><strong>10 · Ambiente e estado</strong></td><td>Loja de origem, canal, momento da informação</td><td>task.loja_origem, as_of</td><td>Parcial (canal a decidir)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5">Uma carga que cobre só alguns componentes falha em produção por motivos que parecem desconexos. A lista serve para o time conferir o que falta e decidir o que fica de fora de propósito.</p>
+    </div>
   </div>`;
 }
 
@@ -2866,7 +3075,9 @@ function renderContractsFail() {
       <div class="fail"><strong>INDICATOR_NOT_CERTIFIED</strong><span>Indicador em rascunho ou descontinuado.</span></div>
       <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
       <div class="fail"><strong>EVIDENCE_STALE</strong><span>Frescor acima do acordo de nível de serviço: responder com ressalva ou escalar.</span></div>
-      <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Catálogo × GT divergentes.</span></div>
+      <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Fontes certificadas divergentes (ex.: Catálogo × GT): o árbitro da definição decide.</span></div>
+      <div class="fail"><strong>CERTIFICATION_EXPIRED</strong><span>Certificação vencida: revalidar antes de usar.</span></div>
+      <div class="fail"><strong>SCOPE_NOT_AUTHORIZED</strong><span>Ativo de escopo local usado fora do seu domínio.</span></div>
       <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Descoberta sem Ativos de Dados (Assets) certificados.</span></div>
       <div class="fail"><strong>DOMAIN_LINK_INVALID</strong><span>id_do_dominio inexistente ou inativo.</span></div>
     </div>
@@ -2892,6 +3103,8 @@ const GLOSSARY = [
   ["LLM", "Modelo de linguagem: o modelo de IA que gera a resposta a partir da pergunta e da carga de contexto."],
   ["MCP", "Model Context Protocol: padrão pelo qual agentes chamam ferramentas, como a descoberta de ativos."],
   ["MDM", "Gestão de dados mestres: cadastros oficiais e únicos (ex.: Produto, Loja), com unicidade e qualidade."],
+  ["Árbitro da definição", "Quem decide qual definição vale quando duas fontes certificadas divergem, e responde por essa decisão."],
+  ["Certificação (status, escopo, acesso)", "Três dimensões: até onde foi revisado (status), onde pode ser reutilizado (local ou corporativo) e quem pode consumir (acesso). Tem validade e volta para revalidação."],
   ["Proveniência", "Rastro de onde veio cada informação e como o registro foi composto (origem, recência e regras). Permite explicar e auditar o dado."],
   ["SoT (Fonte de Verdade)", "Sistema que é a referência oficial de um tipo de ativo (Glossário, Gestor de Indicadores, MDM, ID Único…)."],
   ["Vínculo", "Associação governada entre um ativo e um domínio ou caso de uso. É persistente e alimenta a descoberta."],
