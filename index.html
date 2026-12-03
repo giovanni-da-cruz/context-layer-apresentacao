@@ -623,6 +623,140 @@
     letter-spacing: 0.02em;
   }
 
+  .montador-board {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(700px 280px at 12% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
+      radial-gradient(520px 240px at 88% 10%, rgba(219, 39, 119, 0.1), transparent 50%),
+      var(--surface);
+    padding: 18px;
+    overflow: hidden;
+  }
+  .montador-split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .montador-col {
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+  }
+  .montador-col.persist {
+    border-color: rgba(5, 150, 105, 0.28);
+  }
+  .montador-col.ephemeral {
+    border-color: rgba(2, 132, 199, 0.35);
+    background: var(--layer-accent-bg);
+    animation: pulseSoft 3.2s ease-in-out infinite;
+  }
+  @keyframes pulseSoft {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.08); }
+  }
+  .montador-col .label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .montador-col.persist .label { color: var(--ok); }
+  .montador-col.ephemeral .label { color: var(--accent-deep); }
+  .montador-col ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .montador-mid {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    min-width: 72px;
+  }
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pipe-step {
+    position: relative;
+    border-radius: 14px;
+    padding: 12px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    min-height: 112px;
+    animation: rise 0.55s var(--ease) both;
+  }
+  .pipe-step:nth-child(1) { animation-delay: 0.04s; }
+  .pipe-step:nth-child(2) { animation-delay: 0.1s; }
+  .pipe-step:nth-child(3) { animation-delay: 0.16s; }
+  .pipe-step:nth-child(4) { animation-delay: 0.22s; }
+  .pipe-step:nth-child(5) { animation-delay: 0.28s; }
+  .pipe-step:nth-child(6) { animation-delay: 0.34s; }
+  .pipe-step .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7, #0891b2);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .pipe-step strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .pipe-step p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .payload-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+  .payload-chip {
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: linear-gradient(145deg, #0f172a, #0c4a6e);
+    color: #e2e8f0;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    animation: rise 0.5s var(--ease) both;
+  }
+  .payload-chip span {
+    display: block;
+    margin-top: 4px;
+    font-weight: 500;
+    font-size: 0.72rem;
+    opacity: 0.75;
+    letter-spacing: 0;
+  }
+
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -817,10 +951,15 @@
     .topbar { padding: 12px 16px; flex-direction: column; align-items: flex-start; }
     .topbar-right { width: 100%; justify-content: space-between; }
     .crumbs { max-width: 100%; justify-content: flex-start; }
-    .h-subs, .two, .three, .four, .stats, .gc-steps { grid-template-columns: 1fr; }
+    .h-subs, .two, .three, .four, .stats, .gc-steps, .pipeline, .montador-split { grid-template-columns: 1fr; }
+    .montador-mid { min-height: 28px; transform: rotate(90deg); }
     .scene { padding: 20px 16px 32px; }
     .footer-bar { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
     h1 { max-width: 100%; }
+  }
+
+  @media (max-width: 1100px) and (min-width: 821px) {
+    .pipeline { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -893,6 +1032,7 @@ const TREE = {
       render: renderArchHub,
       children: [
         { id: "arch-layers", label: "Camadas L0–L4", tag: "Espinha", blurb: "Espinha da arquitetura: do dado bruto à execução nos agentes.", title: "Camadas L0–L4", render: renderArchLayers },
+        { id: "arch-montador", label: "Montador L3", tag: "Efêmero", blurb: "Como a carga de contexto nasce na hora da tarefa — e some depois.", title: "Como o montador L3 trabalha", render: renderArchMontador },
         {
           id: "arch-sot",
           label: "Mapa das Fontes (SOT)",
@@ -1292,7 +1432,7 @@ function renderArchHub(node) {
       <h2>${node.title}</h2>
       <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID Único.</p>
     </div>
-    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores, MDM e ID Único. ID Único = visão unificada do consumidor PF. Descoberta: Vínculos.</div>
+    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Depois, o <strong>Montador L3</strong> mostra como a carga efêmera nasce por tarefa. O <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores, MDM e ID Único. Descoberta: Vínculos.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -1470,7 +1610,104 @@ function renderArchLayers() {
         </div>
       </div>
     </div>
+    <div class="callout info">Quer ver o L3 em ação? Abra <strong>Montador L3</strong> — a carga nasce na hora da tarefa e não vira produto cadastrado.</div>
     <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID Único = consumidor PF unificado · L2 calcula · L3 monta · Conecta GB executa.</div>
+  </div>`;
+}
+
+function renderArchMontador() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura · L3</div>
+      <h2>Como o montador L3 trabalha</h2>
+      <p class="section-desc">O contexto não fica “estoque” no catálogo. Ele é um prato montado agora: nasce do caso de uso, usa ativos certificados e some depois da execução — restando só o log.</p>
+    </div>
+
+    <div class="montador-board">
+      <div class="montador-split">
+        <div class="montador-col persist">
+          <div class="label">Persiste</div>
+          <ul>
+            <li>Caso de uso e política</li>
+            <li>Vínculos ativo ↔ domínio/caso</li>
+            <li>SoTs certificadas (indicador, termo, MDM, ID Único…)</li>
+          </ul>
+        </div>
+        <div class="montador-mid">monta →</div>
+        <div class="montador-col ephemeral">
+          <div class="label">Efêmero</div>
+          <ul>
+            <li>Carga de contexto da tarefa</li>
+            <li>Recorte para aquele cliente/período/pergunta</li>
+            <li>Payload enviado ao LLM/BI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline" aria-label="Pipeline do montador">
+      <div class="pipe-step">
+        <div class="n">1</div>
+        <strong>Pedido</strong>
+        <p>Conecta GB: pergunta + caso de uso + alçada + domínio.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">2</div>
+        <strong>Descobrir</strong>
+        <p>GET /descobrir ou MCP — só ativos certificados do caso.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">3</div>
+        <strong>Hidratar</strong>
+        <p>Resolvedor lê SoTs: Glossário, Indicadores, ID Único, L2, MDM…</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">4</div>
+        <strong>Montar</strong>
+        <p>Política + envelope → carga_de_contexto com citação e versão.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">5</div>
+        <strong>Entregar</strong>
+        <p>API/MCP → LLM ou BI com o recorte da tarefa.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">6</div>
+        <strong>Registrar</strong>
+        <p>Log + context_id no Conecta GB. A carga não vira SOT.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="dive-tag" style="margin-bottom:8px">O QUE VAI NA CARGA</div>
+      <div class="payload-strip">
+        <div class="payload-chip" style="animation-delay:.05s">task<span>pergunta · caso · alçada</span></div>
+        <div class="payload-chip" style="animation-delay:.1s">entity<span>id_unico</span></div>
+        <div class="payload-chip" style="animation-delay:.15s">semantics<span>termos · KPIs</span></div>
+        <div class="payload-chip" style="animation-delay:.2s">evidence<span>valores L2</span></div>
+        <div class="payload-chip" style="animation-delay:.25s">origins<span>tabelas · frescor</span></div>
+        <div class="payload-chip" style="animation-delay:.3s">audit<span>context_id</span></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">TECNOLOGIAS DO PILOTO</div>
+        <div class="boxes" style="margin-top:12px">
+          <div class="box"><strong>Montador</strong><span>Serviço/API (ex.: Cloud Run) orquestrando a resolução.</span></div>
+          <div class="box"><strong>Descoberta</strong><span>API REST + tools MCP do Índice de Vínculos.</span></div>
+          <div class="box"><strong>Evidências</strong><span>BigQuery / camada semântica L2.</span></div>
+          <div class="box"><strong>Execução</strong><span>Conecta GB + LLM; log da sessão.</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">ANALOGIA</div>
+        <p style="margin:12px 0 0;color:var(--muted);line-height:1.5"><strong style="color:var(--ink)">Caso de uso</strong> = receita · <strong style="color:var(--ink)">Vínculos</strong> = despensa etiquetada · <strong style="color:var(--ink)">L3</strong> = prato montado agora · <strong style="color:var(--ink)">L4</strong> = servir ao LLM. Não arquivamos o prato como produto; arquivamos a receita e os ingredientes certificados.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">L3 <strong>lê</strong> Fontes de Verdade e o Índice — <strong>não grava</strong> definição de negócio. Escrita permitida: telemetria no Conecta GB e curadoria de vínculos.</div>
   </div>`;
 }
 
@@ -1785,6 +2022,7 @@ function renderContractsPayload() {
     <div class="section-head">
       <div class="kicker">Contratos</div>
       <h2>Carga de contexto</h2>
+      <p class="section-desc">Detalhe do payload. A narrativa visual do ciclo efêmero está em Arquitetura → <strong>Montador L3</strong>.</p>
     </div>
     <div class="panel">
       <table>
