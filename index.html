@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Qualidade Federada · Missão, visão e produtos</title>
+<title>Do domínio de dados à Camada de Contexto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -235,12 +235,12 @@
     transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, box-shadow 0.25s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary {
+  .btn-principal {
     background: linear-gradient(90deg, #0284c7, #0891b2);
     color: #fff;
     box-shadow: 0 10px 28px rgba(2, 132, 199, 0.28);
   }
-  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-principal:hover { filter: brightness(1.05); }
   .btn-ghost {
     background: rgba(255,255,255,0.65);
     color: var(--ink);
@@ -570,8 +570,8 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">Qualidade Federada</div>
-        <div class="brand-sub" id="sceneLabel">CoE Dados e IA · gb.tech_</div>
+        <div class="brand-mark">Camada de Contexto</div>
+        <div class="brand-sub" id="sceneLabel">Apresentação didática</div>
       </div>
       <nav class="crumbs" id="crumbs" aria-label="Navegação recursiva"></nav>
     </header>
@@ -582,96 +582,101 @@
       <div class="hint">Esc · voltar · ← → navegar entre tópicos · clique para mergulhar</div>
       <div class="footer-actions">
         <button class="btn btn-ghost" id="btnBack" type="button">Voltar</button>
-        <button class="btn btn-primary" id="btnHome" type="button">Início</button>
+        <button class="btn btn-principal" id="btnHome" type="button">Início</button>
       </div>
     </footer>
   </div>
 
 <script>
 /**
- * Navegação recursiva a partir do deck Qualidade Federada
-
+ * Navegação recursiva: cada nó pode ter filhos.
+ * Empilha o caminho (path) e renderiza a cena atual.
  */
 const TREE = {
   id: "home",
   label: "Início",
-  title: "Qualidade Federada",
+  title: "Do domínio de dados à Camada de Contexto",
   render: renderHome,
   children: [
     {
-      id: "why",
-      label: "Por que federar",
-      tag: "Dores",
-      blurb: "Confiança no dado como gargalo — três dores e o outcome.",
-      title: "Por que federar qualidade?",
-      render: renderWhy,
-    },
-    {
-      id: "what",
-      label: "O que é",
-      tag: "Modelo",
-      blurb: "Responsabilidade nos domínios; padrões e plataforma no CoE.",
-      title: "O que é Qualidade Federada",
-      render: renderWhat,
-    },
-    {
-      id: "mission",
-      label: "Missão e visão",
-      tag: "Direção",
-      blurb: "Evoluir mestres e indicadores com unicidade e confiança.",
-      title: "Missão e Visão",
-      render: renderMission,
-    },
-    {
-      id: "products",
-      label: "Produtos",
-      tag: "Portfólio",
-      blurb: "MDM, Gestor de Domínios e Gestor de Indicadores.",
-      title: "Produtos da federação",
-      render: renderProductsHub,
+      id: "vocab",
+      label: "Vocabulário",
+      tag: "C1",
+      blurb: "Domínio ≠ subdomínio ≠ contexto para o LLM. Programa e custo por decisão.",
+      title: "Vocabulário, governança e programa",
+      render: renderVocabHub,
       children: [
-        {
-          id: "mdm",
-          label: "MDM",
-          tag: "Mestres",
-          blurb: "TIBCO EBX — fonte única na origem e Golden Record.",
-          title: "MDM · Fonte única na origem",
-          render: renderMdm,
-        },
-        {
-          id: "domains",
-          label: "Gestor de Domínios",
-          tag: "Estrutura",
-          blurb: "Tagueamento, ownership e documentação por jornada/produto.",
-          title: "Gestor de Domínios · Estrutura da federação",
-          render: renderDomains,
-        },
-        {
-          id: "indicators",
-          label: "Gestor de Indicadores",
-          tag: "KPIs",
-          blurb: "Catálogo único, aprovação e histórico imutável do indicador.",
-          title: "Gestor de Indicadores · Estrutura da federação",
-          render: renderIndicators,
-        },
+        { id: "vocab-concepts", label: "3 conceitos", title: "Três conceitos que se confundem", render: renderVocabConcepts },
+        { id: "vocab-hierarchy", label: "Hierarquia", title: "Da fronteira ao recorte para o LLM", render: renderVocabHierarchy },
+        { id: "vocab-gov", label: "Gestões", title: "Gestões transversais", render: renderVocabGov },
+        { id: "vocab-program", label: "Programa", title: "Pessoas, processos, tecnologia", render: renderVocabProgram },
+        { id: "vocab-pilot", label: "Piloto 90 dias", title: "Piloto e assertividade", render: renderVocabPilot },
       ],
     },
     {
-      id: "flow",
-      label: "Fluxo ponta a ponta",
-      tag: "Conexão",
-      blurb: "Domínios → MDM → Indicadores, até o consumo com confiança.",
-      title: "Como tudo se conecta",
-      render: renderFlow,
+      id: "arch",
+      label: "Arquitetura",
+      tag: "C3",
+      blurb: "Fontes de Verdade, Domínios, Indicadores, MDM, vista L0–L4 e Conecta GB.",
+      title: "Arquitetura — Semântica e Contexto",
+      render: renderArchHub,
+      children: [
+        { id: "arch-sot", label: "Mapa das Fontes (SOT)", title: "Fontes de Verdade", render: renderArchSot },
+        { id: "arch-domains", label: "Gestor de Domínios", title: "Domínio de Dados e estrutura da federação", render: renderArchDomains },
+        { id: "arch-indicators", label: "Gestor de Indicadores", title: "Verdade única do indicador", render: renderArchIndicators },
+        { id: "arch-mdm", label: "MDM / Dados mestres", title: "MDM · Fonte única na origem", render: renderArchMdm },
+        { id: "arch-layers", label: "Vista L0–L4", title: "Vista lógica refinada", render: renderArchLayers },
+        { id: "arch-delivery", label: "Entrega", title: "Como disponibilizar o contexto", render: renderArchDelivery },
+        { id: "arch-id360", label: "ID 360 × MDM", title: "Identidade pessoa física vs mestres", render: renderArchId360 },
+        { id: "arch-flow", label: "Fluxo ponta a ponta", title: "Ponta a ponta com descoberta", render: renderArchFlow },
+      ],
+    },
+    {
+      id: "links",
+      label: "Vínculos",
+      tag: "Novo",
+      blurb: "Indicar e descobrir Ativos de Dados (Assets) por domínio e caso de uso.",
+      title: "Vínculos de domínio e caso de uso nos Ativos de Dados (Assets)",
+      render: renderLinksHub,
+      children: [
+        { id: "links-model", label: "Modelo", title: "Referência do Ativo de Dados (Asset) e seus vínculos", render: renderLinksModel },
+        { id: "links-flow", label: "Descoberta → L3", title: "Fluxo de descoberta à montagem", render: renderLinksFlow },
+        { id: "links-api", label: "APIs / MCP", title: "Contratos de vínculo e descoberta", render: renderLinksApi },
+        { id: "links-mvp", label: "MVP", title: "Governança e escopo Consumidores", render: renderLinksMvp },
+      ],
+    },
+    {
+      id: "contracts",
+      label: "Contratos",
+      tag: "C4",
+      blurb: "Camada de Contexto ↔ Fontes de Verdade, ordem de resolução e carga de contexto.",
+      title: "Contratos Camada de Contexto ↔ Fontes de Verdade",
+      render: renderContractsHub,
+      children: [
+        { id: "contracts-envelope", label: "Envelope", title: "Envelope comum do ativo", render: renderContractsEnvelope },
+        { id: "contracts-order", label: "Ordem", title: "Ordem de resolução do montador", render: renderContractsOrder },
+        { id: "contracts-carga", label: "Carga", title: "Carga de contexto", render: renderContractsPayload },
+        { id: "contracts-fail", label: "Falhas", title: "Códigos de falha", render: renderContractsFail },
+      ],
     },
   ],
 };
 
 let path = [TREE];
+
 function current() { return path[path.length - 1]; }
 function findChild(node, id) { return (node.children || []).find(c => c.id === id); }
-function goHome() { path = [TREE]; paint("back"); }
-function goBack() { if (path.length > 1) { path.pop(); paint("back"); } }
+
+function goHome() {
+  path = [TREE];
+  paint("back");
+}
+function goBack() {
+  if (path.length > 1) {
+    path.pop();
+    paint("back");
+  }
+}
 function dive(id) {
   const child = findChild(current(), id);
   if (!child) return;
@@ -694,6 +699,12 @@ function sibling(delta) {
   paint(delta > 0 ? "forward" : "back");
 }
 
+function el(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+
 function diveCards(node) {
   if (!node.children?.length) return "";
   return `<div class="dive-grid">${node.children.map(c => `
@@ -708,147 +719,186 @@ function diveCards(node) {
 function renderHome(node) {
   return `
   <div class="shell hero">
-    <div class="kicker">CoE Dados e IA · Qualidade Federada</div>
-    <h1>Qualidade <span class="accent">Federada</span></h1>
-    <p class="lede">Missão, visão e produtos que sustentam uma verdade única — dados mestres e indicadores confiáveis, governados e acessíveis.</p>
+    <div class="kicker">Consolidado · Vocabulário · Arquitetura · Vínculos · Contratos</div>
+    <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
+    <p class="lede">Uma jornada didática: o que é domínio, como a arquitetura se organiza, como vincular Ativos de Dados (Assets) e quais contratos alimentam o montador de contexto.</p>
     <div class="cta-row">
-      <button class="btn btn-primary" data-dive="why" type="button">Começar pelas dores</button>
-      <button class="btn btn-ghost" data-dive="products" type="button">Ver produtos</button>
+      <button class="btn btn-principal" data-dive="vocab" type="button">Começar pelo vocabulário</button>
+      <button class="btn btn-ghost" data-dive="arch" type="button">Ver arquitetura L0–L4</button>
     </div>
-    <div class="principle"><strong>Princípio:</strong> responsabilidade compartilhada nos domínios de negócio; padrões e plataforma no CoE; automação em escala. gb.tech_ · Grupo Boticário.</div>
+    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID 360 ancora PF · L2 calcula · L3 monta (após a descoberta) · Conecta GB executa. Na descoberta, “contexto” = caso de uso / modelo — não é uma tag irmã de domínio.</div>
     <div style="margin-top:28px">${diveCards(node)}</div>
   </div>`;
 }
 
-function renderWhy() {
+function renderVocabHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Problema</div>
-      <h2>Por que federar qualidade?</h2>
-      <p class="section-desc">Confiança no dado segue como principal gargalo operacional e analítico.</p>
+      <div class="kicker">Parte 1 · C1</div>
+      <h2>${node.title}</h2>
+      <p class="section-desc">Clarificar conceitos, governar com gestões transversais e medir custo por decisão correta. Mergulhe em cada bloco.</p>
     </div>
-    <div class="three">
-      <div class="panel">
-        <div class="dive-tag">DOR 01</div>
-        <strong style="font-family:var(--font-display);display:block;margin:8px 0 6px">Dados fracionados</strong>
-        <p style="margin:0;color:var(--muted)">Inconsistência e duplicidade nas bases.</p>
-      </div>
-      <div class="panel">
-        <div class="dive-tag">DOR 02</div>
-        <strong style="font-family:var(--font-display);display:block;margin:8px 0 6px">Conflito de regras</strong>
-        <p style="margin:0;color:var(--muted)">Definições divergentes sem base oficial.</p>
-      </div>
-      <div class="panel">
-        <div class="dive-tag">DOR 03</div>
-        <strong style="font-family:var(--font-display);display:block;margin:8px 0 6px">Vácuo de gestão</strong>
-        <p style="margin:0;color:var(--muted)">Ausência de dono e impacto de mudança.</p>
-      </div>
-    </div>
-    <div class="callout warn">
-      <strong>Outcome — baixa confiança no dado.</strong>
-      Sem uma fonte única da verdade (SOT), cada área decide com a sua versão do dado, indicadores divergem e travam o negócio, e falhas sobem sem dono nem alerta — elevando risco operacional e onerando a confiança na decisão.
-    </div>
-  </div>`;
-}
-
-function renderWhat() {
-  return `
-  <div class="shell stack">
-    <div class="section-head">
-      <div class="kicker">Modelo</div>
-      <h2>O que é Qualidade Federada</h2>
-      <p class="section-desc">Responsabilidade compartilhada nos domínios, padrões e plataforma no CoE, automação em escala.</p>
-    </div>
-    <div class="two">
-      <div class="panel" style="background:linear-gradient(160deg,#0f172a,#0c4a6e);color:#fff;border:0">
-        <div class="dive-tag" style="color:#7dd3fc">CENTRALIZADO (CoE)</div>
-        <strong style="font-family:var(--font-display);display:block;margin:10px 0 8px;font-size:1.1rem">Produtos e padrões</strong>
-        <p style="margin:0 0 10px;opacity:.9">Gestor de Indicadores e MDM</p>
-        <strong style="font-family:var(--font-display);display:block;margin:10px 0 8px;font-size:1.1rem">Plataforma e escala</strong>
-        <p style="margin:0;opacity:.9">Ferramentas habilitadoras</p>
-      </div>
-      <div class="panel" style="background:linear-gradient(160deg,#0369a1,#db2777);color:#fff;border:0">
-        <div class="dive-tag" style="color:#fce7f3">FEDERADO (domínios)</div>
-        <strong style="font-family:var(--font-display);display:block;margin:10px 0 8px;font-size:1.1rem">Autonomia guiada</strong>
-        <p style="margin:0 0 10px;opacity:.9">Governança na ponta</p>
-        <strong style="font-family:var(--font-display);display:block;margin:10px 0 8px;font-size:1.1rem">Execução diária</strong>
-        <p style="margin:0;opacity:.9">Donos e regras locais</p>
-      </div>
-    </div>
-    <div class="callout info">Qualidade Federada equilibra o CoE (padrões + plataforma) com os <strong>Domínios de Negócio</strong> (ownership e execução).</div>
-  </div>`;
-}
-
-function renderMission() {
-  return `
-  <div class="shell stack">
-    <div class="section-head">
-      <div class="kicker">Direção</div>
-      <h2>Missão e Visão</h2>
-    </div>
-    <div class="two">
-      <div class="panel">
-        <div class="dive-tag">MISSÃO</div>
-        <p style="margin:10px 0 0;line-height:1.5">Evoluir a qualidade de dados mestres e indicadores de forma escalada e federada, com unicidade, ownership e confiança ponta a ponta.</p>
-      </div>
-      <div class="panel">
-        <div class="dive-tag">VISÃO</div>
-        <p style="margin:10px 0 0;line-height:1.5">Toda decisão do Grupo Boticário apoiada em uma verdade única — dados mestres e indicadores confiáveis, governados e acessíveis.</p>
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderProductsHub(node) {
-  return `
-  <div class="shell stack">
-    <div class="section-head">
-      <div class="kicker">Portfólio</div>
-      <h2>Produtos da federação</h2>
-      <p class="section-desc">Três pilares que materializam a Qualidade Federada — sem duplicar o Ativo de Dados (Asset) fisicamente onde a organização por domínio basta.</p>
-    </div>
+    <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde contexto delimitado (DDD) com engenharia de contexto de LLMs.</div>
     ${diveCards(node)}
   </div>`;
 }
 
-function renderMdm() {
+function renderVocabConcepts() {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Produto · MDM</div>
-      <h2>MDM · Fonte única na origem</h2>
-      <p class="section-desc">TIBCO EBX como guardião dos dados mestres — unicidade, qualidade e consumo oficial.</p>
+      <div class="kicker">Vocabulário</div>
+      <h2>Três conceitos que se confundem</h2>
     </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Domínio de dados</strong></td><td>Jornada de negócio ou produto com ownership claro (DD + Curador); organiza o patrimônio sem duplicar o Ativo de Dados (Asset)</td><td>Consumidores / Finanças</td></tr>
+          <tr><td><strong>Subdomínio / produto de dados</strong></td><td>Parte coesa do domínio, com modelo próprio (neste ciclo o Gestor de Domínios opera sem subdomínio)</td><td>Contas a receber, Contas a pagar</td></tr>
+          <tr><td><strong>Contexto (para o LLM)</strong></td><td>Recorte montado para uma tarefa do modelo a partir de Fontes de Verdade (SOT) certificadas</td><td>Títulos do cliente X + definição + pergunta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout neutral">Na descoberta de Ativos de Dados (Assets), “contexto” operacionaliza-se como <strong>caso de uso / modelo</strong>. A carga da camada L3 continua efêmera. O Domínio de Dados (via Gestor de Domínios) é a âncora de ownership — não uma tag livre.</div>
     <div class="two">
-      <div class="panel">
-        <div class="dive-tag">O QUE É</div>
-        <p style="margin:10px 0 0;color:var(--muted)">Plataforma de gestão de dados mestres que cria, revisa e aprova o dado na origem, gerando o Golden Record (registro mestre) para todo o grupo.</p>
-      </div>
-      <div class="panel">
-        <div class="dive-tag">PROBLEMA QUE RESOLVE</div>
-        <p style="margin:10px 0 0;color:var(--muted)">Duplicidade, mutabilidade na cadeia e dúvida sobre qual versão é confiável.</p>
-      </div>
-    </div>
-    <div class="section-head" style="margin-bottom:8px"><h2 style="font-size:1.35rem">Como funciona</h2></div>
-    <div class="three">
-      <div class="panel"><strong style="font-family:var(--font-display)">Centralizador</strong><p style="margin:8px 0 0;color:var(--muted)">O dado nasce no EBX (rigor/compliance).</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Consolidador</strong><p style="margin:8px 0 0;color:var(--muted)">Nasce na ponta; o EBX limpa e unifica.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Match &amp; Merge</strong><p style="margin:8px 0 0;color:var(--muted)">Previne duplicatas e envia casos suspeitos à curadoria.</p></div>
-    </div>
-    <div class="callout info">
-      <strong>Valor:</strong> SOT (fonte única da verdade) dos mestres · menos erro operacional · decisões e sistemas consumindo a mesma verdade.
+      <div class="panel"><strong style="font-family:var(--font-display)">Risco de inadimplência</strong><p style="color:var(--muted);margin:8px 0 0">Domínio Controladoria · Sub CR · Contexto = títulos + definição + pergunta. Sem definição governada, o modelo inventa o critério.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Fluxo de caixa</strong><p style="color:var(--muted);margin:8px 0 0">Mesma empresa = cliente em CR e fornecedor em CP. contexto delimitados diferentes, mestres compartilhados.</p></div>
     </div>
   </div>`;
 }
 
-function renderDomains() {
+function renderVocabHierarchy() {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Produto · Domínios</div>
+      <div class="kicker">Vocabulário</div>
+      <h2>Hierarquia</h2>
+      <p class="section-desc">Da titularidade estável ao recorte efêmero que o modelo recebe.</p>
+    </div>
+    <div class="hierarchy">
+      <div class="h-domain"><strong>Domínio · Finanças / Controladoria</strong><span>Define o vocabulário oficial (inadimplência, DSO, PDD).</span></div>
+      <div class="h-subs">
+        <div class="h-sub"><strong>Sub · Contas a receber</strong><span>Cliente = quem me deve.</span></div>
+        <div class="h-sub"><strong>Sub · Contas a pagar</strong><span>Fornecedor = a quem eu devo.</span></div>
+      </div>
+      <div class="h-ctx"><strong>Contexto montado para o LLM</strong><span>Só o recorte necessário: Ativos de Dados (Assets) certificados + política + pergunta.</span></div>
+    </div>
+  </div>`;
+}
+
+function renderVocabGov() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário</div>
+      <h2>Gestões transversais</h2>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Gestão</th><th>Domínio</th><th>Subdomínio</th><th>Contexto para o LLM</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dados mestres (MDM)</strong></td><td>Golden Record na origem (EBX)</td><td>CR e CP consomem a mesma verdade</td><td>Entidade certa no prompt</td></tr>
+          <tr><td><strong>Indicadores</strong></td><td>Fórmula e homologação oficiais</td><td>Origens e consumidores rastreados</td><td>Definição governada no contexto</td></tr>
+          <tr><td><strong>Metadados / Domínios</strong></td><td>Vocabulário, donos e tagueamento</td><td>Documentação padrão por jornada</td><td>Descoberta e citação confiável</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderVocabProgram() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário</div>
+      <h2>Programa</h2>
+    </div>
+    <div class="three">
+      <div class="panel"><strong style="font-family:var(--font-display)">Pessoas</strong><p style="color:var(--muted);margin:8px 0 0">Time Contexto e Semântica · dono dos dados · curadores · donos dos agentes.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Processos</strong><p style="color:var(--muted);margin:8px 0 0">Certificação · alçada · conjunto de referência (golden set) · incidente · curadoria de vínculos.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Tecnologia</strong><p style="color:var(--muted);margin:8px 0 0">Catálogo, glossário · Índice de Vínculos de Ativos de Dados (Assets) · montador · observabilidade.</p></div>
+    </div>
+  </div>`;
+}
+
+function renderVocabPilot() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário</div>
+      <h2>Piloto e assertividade</h2>
+      <p class="section-desc">Custo/decisão = inferência + infra + revisão + erro esperado. Indicador: custo total ÷ decisões corretas.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>D1–30</b><span>Baseline: 1 domínio + 1 caso, medir, conjunto de referência (golden set)</span></div>
+      <div class="stat"><b>D31–60</b><span>Certificar + vincular ativos ao use_case + montador</span></div>
+      <div class="stat"><b>D61–90</b><span>Provar custo/decisão e business case</span></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Indicador</th><th>Por que importa</th></tr></thead>
+        <tbody>
+          <tr><td>Acurácia no conjunto de referência (golden set)</td><td>Detecta regressão</td></tr>
+          <tr><td>% respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
+          <tr><td>% contexto de Ativos de Dados (Assets) certificados</td><td>Qualidade da entrada</td></tr>
+          <tr><td>Taxa de escalonamento humano</td><td>Custo de revisão</td></tr>
+          <tr><td>Taxa de correção</td><td>Aprendizado pós-incidente</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderArchHub(node) {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Parte 2 · C3 vigente</div>
+      <h2>${node.title}</h2>
+      <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID 360.</p>
+    </div>
+    <div class="callout info">ID 360 = identidade da pessoa física · MDM = dados mestres financeiros. Descoberta de Ativos de Dados (Assets) por domínio/caso: mergulhe em Vínculos a partir do início.</div>
+    ${diveCards(node)}
+  </div>`;
+}
+
+function renderArchSot() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura</div>
+      <h2>Mapa de fontes de verdade</h2>
+    </div>
+    <div class="panel" style="overflow:auto">
+      <table>
+        <thead><tr><th>Ativo de Dados (Asset)</th><th>Fonte de Verdade</th><th>Governa</th><th>Na Camada de Contexto?</th></tr></thead>
+        <tbody>
+          <tr><td>Domínio</td><td>Gestor de Domínios</td><td>Jornada/produto, tagueamento, DD + Curador</td><td>Sim — escopo e ownership</td></tr>
+          <tr><td>Termo</td><td>Glossário</td><td>Vocabulário oficial</td><td>Sim — semântica</td></tr>
+          <tr><td>Indicador</td><td>Gestor de Indicadores</td><td>Conceito, fórmula, origens, consumidores, histórico</td><td>Sim — só homologado</td></tr>
+          <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
+          <tr><td>Tabela desde bruta (RAW)</td><td>Gestor de Tabelas</td><td>Ciclo técnico</td><td>Parcial — linhagem</td></tr>
+          <tr><td>Cliente pessoa física</td><td>ID 360</td><td>Registro mestre</td><td>Sim — âncora</td></tr>
+          <tr><td>Dados mestres</td><td>MDM (TIBCO EBX)</td><td>Golden Record; unicidade e consumo oficial</td><td>Sim — quando a tarefa usa mestres</td></tr>
+          <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
+          <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td></tr>
+          <tr><td>Vínculo domínio/caso</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td><td>Descoberta transversal</td><td>Sim — alimenta resolvedor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SOT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Detalhe de cada produto nos tópicos a seguir.</div>
+  </div>`;
+}
+
+function renderArchDomains() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura · Conceito aprimorado</div>
       <h2>Gestor de Domínios · Estrutura da federação</h2>
-      <p class="section-desc">Organizar o patrimônio de dados por jornada/produto, com ownership claro e menos complexidade.</p>
+      <p class="section-desc">Organizar o patrimônio de dados por jornada/produto, com ownership claro e menos complexidade — base para o escopo da Camada de Contexto.</p>
     </div>
     <div class="two">
       <div class="panel">
@@ -857,28 +907,28 @@ function renderDomains() {
       </div>
       <div class="panel">
         <div class="dive-tag">PROBLEMA QUE RESOLVE</div>
-        <p style="margin:10px 0 0;color:var(--muted)">Dado sem contexto, sem dono e com sobreposição entre iniciativas/domínios.</p>
+        <p style="margin:10px 0 0;color:var(--muted)">Dado sem contexto, sem dono e com sobreposição entre iniciativas/domínios — o que quebra descoberta e isolamento no montador L3.</p>
       </div>
     </div>
     <div class="panel">
       <div class="dive-tag">COMO FUNCIONA</div>
       <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
         <li><strong style="color:var(--ink)">Domínio:</strong> jornada de negócio ou produto (sem subdomínio neste ciclo).</li>
-        <li><strong style="color:var(--ink)">Tagueamento:</strong> tag principal + secundárias na documentação.</li>
+        <li><strong style="color:var(--ink)">Tagueamento:</strong> tag principal + secundárias na documentação do ativo.</li>
         <li><strong style="color:var(--ink)">Ownership:</strong> DD (estratégia/estrutura) + Curador (regra de negócio).</li>
         <li><strong style="color:var(--ink)">Ciclo de vida:</strong> sanitização, privacidade, criticidade e não-duplicidade.</li>
       </ul>
     </div>
-    <div class="callout info"><strong>Valor:</strong> fluidez da informação · menos dívida técnica · autonomia federada com governança.</div>
+    <div class="callout info"><strong>Na Camada de Contexto:</strong> o <code>id_do_dominio</code> vem daqui. Valor da federação: fluidez da informação, menos dívida técnica e autonomia com governança.</div>
   </div>`;
 }
 
-function renderIndicators() {
+function renderArchIndicators() {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Produto · Indicadores</div>
-      <h2>Gestor de Indicadores · Estrutura da federação</h2>
+      <div class="kicker">Arquitetura · Conceito aprimorado</div>
+      <h2>Gestor de Indicadores · Verdade única do KPI</h2>
       <p class="section-desc">Portal corporativo para cadastrar, consultar, alterar e homologar indicadores — com histórico, donos e conexões com Catálogo e Validador.</p>
     </div>
     <div class="two">
@@ -888,46 +938,428 @@ function renderIndicators() {
       </div>
       <div class="panel">
         <div class="dive-tag">PROBLEMA QUE RESOLVE</div>
-        <p style="margin:10px 0 0;color:var(--muted)">Mesmo KPI com regras diferentes, mudanças sem rastreio e decisão baseada em número não oficial.</p>
+        <p style="margin:10px 0 0;color:var(--muted)">Mesmo KPI com regras diferentes, mudanças sem rastreio e decisão (ou prompt) baseada em número não oficial.</p>
       </div>
     </div>
     <div class="panel">
       <div class="dive-tag">COMO FUNCIONA</div>
       <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
-        <li><strong style="color:var(--ink)">Catálogo único do indicador:</strong> conceito, fórmula, origens e consumidores.</li>
+        <li><strong style="color:var(--ink)">Catálogo único:</strong> conceito, fórmula, origens e consumidores.</li>
         <li><strong style="color:var(--ink)">Ownership e aprovação:</strong> governança federada por domínio.</li>
-        <li><strong style="color:var(--ink)">Histórico imutável:</strong> rastreio de quem, o quê, quando e por quê.</li>
-        <li><strong style="color:var(--ink)">Notificação e sinergia:</strong> alertas aos interessados e integração ao gb dados.</li>
+        <li><strong style="color:var(--ink)">Histórico imutável:</strong> quem, o quê, quando e por quê.</li>
+        <li><strong style="color:var(--ink)">Notificação e sinergia:</strong> alertas e integração ao gb dados.</li>
       </ul>
     </div>
-    <div class="callout info"><strong>Valor:</strong> harmonização · assertividade na decisão · fim das múltiplas verdades do indicador.</div>
+    <div class="callout info"><strong>Na Camada de Contexto:</strong> só indicador homologado/certificado entra no montador. Valor: harmonização, assertividade e fim das múltiplas verdades do indicador.</div>
   </div>`;
 }
 
-function renderFlow() {
+function renderArchMdm() {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Conexão</div>
-      <h2>Como tudo se conecta</h2>
-      <p class="section-desc">Da organização do domínio ao consumo autônomo com confiança plena.</p>
+      <div class="kicker">Arquitetura · Conceito aprimorado</div>
+      <h2>MDM · Fonte única na origem</h2>
+      <p class="section-desc">TIBCO EBX como guardião dos dados mestres — unicidade, qualidade e consumo oficial (Golden Record).</p>
     </div>
-    <div class="panel">
-      <ol class="flow">
-        <li><div><strong>1 · Domínios</strong> — organiza e define donos (Gestor de Domínios).</div></li>
-        <li><div><strong>2 · MDM (EBX)</strong> — garante o mestre na origem (Golden Record).</div></li>
-        <li><div><strong>3 · Indicadores</strong> — verdade única no negócio (Gestor de Indicadores).</div></li>
-      </ol>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">O QUE É</div>
+        <p style="margin:10px 0 0;color:var(--muted)">Plataforma de gestão de dados mestres que cria, revisa e aprova o dado na origem, gerando o Golden Record para todo o grupo.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">PROBLEMA QUE RESOLVE</div>
+        <p style="margin:10px 0 0;color:var(--muted)">Duplicidade, mutabilidade na cadeia e dúvida sobre qual versão é confiável — risco direto no contexto montado para o LLM.</p>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>Domínios</b><span>Estrutura e ownership da federação</span></div>
-      <div class="stat"><b>MDM</b><span>SOT dos dados mestres na origem</span></div>
-      <div class="stat"><b>Indicadores</b><span>SOT do KPI homologado</span></div>
+    <div class="three">
+      <div class="panel"><strong style="font-family:var(--font-display)">Centralizador</strong><p style="margin:8px 0 0;color:var(--muted)">O dado nasce no EBX (rigor/compliance).</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Consolidador</strong><p style="margin:8px 0 0;color:var(--muted)">Nasce na ponta; o EBX limpa e unifica.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Match &amp; Merge</strong><p style="margin:8px 0 0;color:var(--muted)">Previne duplicatas e envia casos suspeitos à curadoria.</p></div>
     </div>
-    <div class="callout neutral">Fluxo didático: Domínios organizam · MDM unifica mestres · Indicadores homologam a verdade de negócio.</div>
+    <div class="callout info"><strong>Na Camada de Contexto:</strong> MDM é SOT dos mestres (ex.: Conta Contábil, CC, CL, PEP). ID 360 cobre identidade de cliente PF — papéis complementares. Valor: menos erro operacional e a mesma verdade nos sistemas e no prompt.</div>
   </div>`;
 }
 
+function renderArchLayers() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura</div>
+      <h2>Vista lógica refinada</h2>
+      <p class="section-desc">Cinco camadas. O montador vive em L3, depois da descoberta.</p>
+    </div>
+    <div class="layers">
+      <div class="layer" style="animation-delay:.05s">
+        <div class="layer-head"><span class="pill">L0</span><div class="layer-title">Dados, identidade e operação</div></div>
+        <div class="boxes">
+          <div class="box"><strong>BigQuery</strong><span>fundação Consumidores, sem cálculo certificado.</span></div>
+          <div class="box"><strong>Gestor de Tabelas</strong><span>Documentação desde bruta (RAW); linhagem.</span></div>
+          <div class="box"><strong>ID 360</strong><span>Id canônico pessoa física e apelidos.</span></div>
+          <div class="box"><strong>MDM (EBX)</strong><span>Golden Record dos mestres; Conta, CC, CL, PEP.</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ metadados + identidade pessoa física</div>
+      <div class="layer accent" style="animation-delay:.12s">
+        <div class="layer-head"><span class="pill">L1</span><div class="layer-title">Governança de significado (Fontes de Verdade)</div></div>
+        <div class="boxes">
+          <div class="box"><strong>Gestor de Domínios</strong><span>Jornada/produto · DD + Curador · id_do_dominio.</span></div>
+          <div class="box"><strong>Glossário</strong><span>Termos oficiais.</span></div>
+          <div class="box"><strong>Gestor de Indicadores</strong><span>KPI homologado · fórmula · histórico.</span></div>
+          <div class="box"><strong>Catálogo</strong><span>Docs BigQuery + Glossário.</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ somente certificados</div>
+      <div class="layer accent" style="animation-delay:.19s">
+        <div class="layer-head"><span class="pill">L2</span><div class="layer-title">Camada Semântica de execução (BigQuery)</div></div>
+        <div class="boxes">
+          <div class="box"><strong>id_do_indicador → artefato</strong><span>1 indicador = 1 métrica versionada.</span></div>
+          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain ID 360 · ~30 indicadores.</span></div>
+          <div class="box"><strong>Sinais</strong><span>version, frescor, id360_key.</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ ativação por tarefa</div>
+      <div class="layer accent" style="animation-delay:.26s">
+        <div class="layer-head"><span class="pill">L3</span><div class="layer-title">Camada de Contexto (orquestração)</div></div>
+        <div class="boxes">
+          <div class="box"><strong>Índice de Vínculos de Ativos de Dados (Assets) + Resolvedor</strong><span>Descoberta por domínio/caso → hidrata Fontes de Verdade.</span></div>
+          <div class="box"><strong>Montador + Política</strong><span>Modelo com entidade ID 360. Só permitido.</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ execução</div>
+      <div class="layer" style="animation-delay:.33s">
+        <div class="layer-head"><span class="pill">L4</span><div class="layer-title">Execução e consumidores</div></div>
+        <div class="boxes">
+          <div class="box"><strong>Conecta GB</strong><span>Agentes + log de refs_dos_ativos.</span></div>
+          <div class="box"><strong>Agentes LLM</strong><span>Citam id_do_indicador, id_do_termo, id360.</span></div>
+          <div class="box"><strong>BI</strong><span>Mesma L2 / ID 360.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID 360 = pessoa física · L2 calcula · L3 monta · Conecta GB executa.</div>
+  </div>`;
+}
+
+function renderArchDelivery() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura</div>
+      <h2>Como disponibilizar o contexto</h2>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Canal de saída</th><th>Para quê</th><th>Não use para</th></tr></thead>
+        <tbody>
+          <tr><td><strong>API / MCP</strong></td><td>Execução: descoberta + carga</td><td>Documentação humana longa</td></tr>
+          <tr><td><strong>BigQuery</strong></td><td>Evidências L2</td><td>Fonte de Verdade de definição</td></tr>
+          <tr><td><strong>.MD</strong></td><td>Guias em Markdown para pessoas</td><td>Fonte de Verdade operacional</td></tr>
+          <tr><td><strong>Grafo</strong></td><td>Linhagem avançada</td><td>Substituir o índice no MVP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderArchId360() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura</div>
+      <h2>ID 360 × MDM</h2>
+      <p class="section-desc">Dois papéis de identidade/mestre: consumidor PF versus estruturas mestres governadas no EBX.</p>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th></th><th>ID 360</th><th>MDM (EBX)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Objeto</strong></td><td>Cliente / pessoa física</td><td>Dados mestres (ex.: Conta Contábil, CC, CL, PEP)</td></tr>
+          <tr><td><strong>Pergunta</strong></td><td>Quem é este consumidor no grupo?</td><td>Qual é a versão oficial e única do mestre?</td></tr>
+          <tr><td><strong>Mecanismo</strong></td><td>Id canônico e resolução de apelidos</td><td>Centralizador / Consolidador / Match &amp; Merge</td></tr>
+          <tr><td><strong>No piloto</strong></td><td>Âncora padrão de entidade no contexto</td><td>Entra quando o indicador/tarefa cruza mestres</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel"><strong style="font-family:var(--font-display)">Conecta GB é</strong><p style="color:var(--muted);margin:8px 0 0">Provisionamento, histórico, telemetria; sessão ↔ id_do_modelo / caso de uso.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Conecta GB não é</strong><p style="color:var(--muted);margin:8px 0 0">Fonte de Verdade de indicador, termo, domínio ou mestre; não calcula indicador ad hoc.</p></div>
+    </div>
+  </div>`;
+}
+
+function renderArchFlow() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura</div>
+      <h2>Fluxo ponta a ponta</h2>
+    </div>
+    <div class="panel">
+      <ol class="flow">
+        <li><div><strong>Domínio</strong> — Gestor de Domínios (ownership DD + Curador) → id_do_dominio</div></li>
+        <li><div><strong>Caso de uso</strong> — CasoDeUso + vínculos → id_do_caso_de_uso + ReferenciasDeAtivoDeDados[]</div></li>
+        <li><div><strong>Termos / indicadores</strong> — Glossário + Gestor de Indicadores (homologados) → ids certificados</div></li>
+        <li><div><strong>Identidade / mestres</strong> — ID 360 (PF) e MDM/EBX (Golden Record) quando aplicável</div></li>
+        <li><div><strong>ORIGEM</strong> — Catálogo (+ GT) → metadados</div></li>
+        <li><div><strong>Cálculo</strong> — L2 BigQuery → evidências granularidade ID 360</div></li>
+        <li><div><strong>Montagem</strong> — L3 → carga_de_contexto</div></li>
+        <li><div><strong>Execução</strong> — Conecta GB + LLM → resposta + log</div></li>
+      </ol>
+    </div>
+  </div>`;
+}
+
+function renderLinksHub(node) {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Parte 3 · Vínculos</div>
+      <h2>${node.title}</h2>
+      <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um Ativo de Dados (Asset) pertence — sem tag livre chamada apenas “contexto”.</p>
+    </div>
+    <div class="callout info">Domínio = Vínculo Ativo de Dados (Asset)↔Domínio → id_do_dominio. “Tag contexto” = Vínculo Ativo de Dados (Asset)↔Caso de uso → id_do_caso_de_uso / id_do_modelo. A carga da camada L3 continua efêmera.</div>
+    <div class="two" style="margin-bottom:8px">
+      <div class="panel"><strong style="font-family:var(--font-display)">Indicar</strong><p style="color:var(--muted);margin:8px 0 0">Curador associa o Ativo de Dados (Asset) a id_do_dominio (principal/secundário) e id_do_caso_de_uso (obrigatório/de apoio).</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Descobrir</strong><p style="color:var(--muted);margin:8px 0 0">GET /descobrir → candidatos certificados para o resolvedor da camada L3.</p></div>
+    </div>
+    ${diveCards(node)}
+  </div>`;
+}
+
+function renderLinksModel() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vínculos</div>
+      <h2>Modelo lógico</h2>
+    </div>
+    <div class="layer accent">
+      <div class="layer-head"><span class="pill">A</span><div class="layer-title">Referência do Ativo de Dados (Asset)</div></div>
+      <div class="boxes">
+        <div class="box"><strong>Identidade</strong><span>tipo_do_ativo · id_do_ativo · source_system · source_ref · status</span></div>
+        <div class="box"><strong>Metadados</strong><span>nome · dono? · atualizado_em · certificado</span></div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="two">
+      <div class="layer accent"><div class="layer-head"><span class="pill">B</span><div class="layer-title">Vínculo Ativo de Dados (Asset)↔Domínio</div></div><p style="margin:0;color:var(--muted)">id_do_dominio · papel principal|secundário · vinculado_por/em · status</p></div>
+      <div class="layer"><div class="layer-head"><span class="pill">C</span><div class="layer-title">Vínculo Ativo de Dados (Asset)↔Caso de uso</div></div><p style="margin:0;color:var(--muted)">id_do_caso_de_uso · id_do_modelo? · relevância obrigatório|de apoio</p></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Entidade</th><th>Campos</th><th>Dono</th></tr></thead>
+        <tbody>
+          <tr><td>Domain</td><td>id_do_dominio, name, owner, status</td><td>Gestor de Domínios</td></tr>
+          <tr><td>CasoDeUso</td><td>id_do_caso_de_uso, name, id_do_dominio, example_question</td><td>Time Contexto e Semântica</td></tr>
+          <tr><td>ContextModelo</td><td>id_do_modelo, id_do_caso_de_uso, blocks[], alçada</td><td>Camada de Contexto</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderLinksFlow() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vínculos</div>
+      <h2>Descoberta → montagem</h2>
+    </div>
+    <div class="panel">
+      <ol class="flow">
+        <li><div>id_do_dominio + id_do_caso_de_uso (ou id_do_modelo)</div></li>
+        <li><div>Indice.buscar → ReferenciasDeAtivoDeDados[] certificados</div></li>
+        <li><div>Resolvedor hidrata Fontes de Verdade (envelope comum)</div></li>
+        <li><div>Montador + política → carga_de_contexto</div></li>
+        <li><div>Conecta GB registra refs_dos_ativos</div></li>
+      </ol>
+    </div>
+    <div class="panel" style="overflow:auto">
+      <strong style="font-family:var(--font-display)">Exemplo · risco_credito_pf</strong>
+      <table style="margin-top:10px">
+        <thead><tr><th>Ativo de Dados (Asset)</th><th>id_do_dominio</th><th>id_do_caso_de_uso</th><th>relevância</th></tr></thead>
+        <tbody>
+          <tr><td>indicador:inadimplencia_30d</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
+          <tr><td>termo:inadimplencia</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
+          <tr><td>tabela:bq.curated.titulos_abertos</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
+          <tr><td>painel:risco_carteira_pf</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderLinksApi() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vínculos</div>
+      <h2>APIs e MCP</h2>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Operação</th><th>In</th><th>Out</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PUT /vinculos/dominios</strong></td><td>tipo_do_ativo, id_do_ativo, id_do_dominio, role</td><td>id_do_vinculo</td></tr>
+          <tr><td><strong>PUT /vinculos/casos-de-uso</strong></td><td>tipo_do_ativo, id_do_ativo, id_do_caso_de_uso, relevância</td><td>id_do_vinculo</td></tr>
+          <tr><td><strong>GET /descobrir</strong></td><td>id_do_dominio?, id_do_caso_de_uso?, tipos_de_ativo[], somente_certificados</td><td>ReferenciasDeAtivoDeDados[] + links</td></tr>
+          <tr><td><strong>GET /ativos-de-dados/.../vinculos</strong></td><td>type + id</td><td>domains[], use_cases[]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">MCP (protocolo de ferramentas): <code>descobrir_ativos_de_dados</code> · <code>vincular_ativo_de_dados_dominio</code> · <code>vincular_ativo_de_dados_caso_uso</code> — mesmo core da API.</div>
+  </div>`;
+}
+
+function renderLinksMvp() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vínculos</div>
+      <h2>Governança e MVP</h2>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <strong style="font-family:var(--font-display)">Regras</strong>
+        <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55">
+          <li>1 domínio principal; secundário com role</li>
+          <li>id_do_dominio só se active no Gestor</li>
+          <li>Proibido tag livre só “contexto”</li>
+          <li>somente_certificados na descoberta do montador</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <strong style="font-family:var(--font-display)">MVP Consumidores</strong>
+        <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55">
+          <li>kpi, term, table, dashboard</li>
+          <li>1–3 use cases do piloto</li>
+          <li>file/audio/video depois</li>
+          <li>Resolvedor L3 consome /descobrir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>#</th><th>Critério de aceite</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Vincular/listar domínios de indicador/termo/tabela/dashboard</td></tr>
+          <tr><td>2</td><td>Descoberta por id_do_caso_de_uso no domínio Consumidores</td></tr>
+          <tr><td>3</td><td>Sem campo de tag livre só “contexto”</td></tr>
+          <tr><td>4</td><td>id_do_dominio inválido rejeitado</td></tr>
+          <tr><td>5</td><td>L3 usa /descobrir antes da carga no piloto</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderContractsHub(node) {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Parte 4 · C4</div>
+      <h2>${node.title}</h2>
+      <p class="section-desc">Camada de Contexto lê Fontes de Verdade e o Índice de Vínculos de Ativos de Dados (Assets); nunca grava definição de negócio. Escrita: log Conecta GB + curadoria de vínculos.</p>
+    </div>
+    ${diveCards(node)}
+  </div>`;
+}
+
+function renderContractsEnvelope() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Contratos</div>
+      <h2>Envelope comum</h2>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td>tipo_do_ativo</td><td>enum</td><td>sim</td><td>indicador|termo|tabela|painel|…</td></tr>
+          <tr><td>id_do_ativo</td><td>string</td><td>sim</td><td>Chave estável</td></tr>
+          <tr><td>version</td><td>string</td><td>sim*</td><td>Quando a Fonte de Verdade versionar</td></tr>
+          <tr><td>status</td><td>enum</td><td>sim</td><td>certificado|rascunho|descontinuado</td></tr>
+          <tr><td>id_do_dominio</td><td>string</td><td>cond.</td><td>Isolamento / vínculo principal</td></tr>
+          <tr><td>retrieved_at</td><td>datetime</td><td>sim</td><td>Auditoria</td></tr>
+          <tr><td>source_system</td><td>string</td><td>sim</td><td>Fonte de Verdade ou índice de vínculos</td></tr>
+          <tr><td>confidence</td><td>0–1</td><td>opc.</td><td>Escalonamento</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">Descoberta e vínculos: GET /descobrir · PUT /vinculos/dominios · PUT /vinculos/casos-de-uso — antes de hidratar Glossário/Gestor/L2.</div>
+  </div>`;
+}
+
+function renderContractsOrder() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Contratos</div>
+      <h2>Ordem de resolução</h2>
+    </div>
+    <div class="panel">
+      <ol class="flow">
+        <li><div><strong>Gestor de Domínios</strong> — fixar escopo</div></li>
+        <li><div><strong>Conecta GB (agente)</strong> — alçada / lista de permissão / template</div></li>
+        <li><div><strong>GET /descobrir</strong> — candidatos por domínio + caso</div></li>
+        <li><div><strong>ID 360</strong> — entidade pessoa física se a tarefa for por pessoa</div></li>
+        <li><div><strong>Gestor + Glossário</strong> — hidratar indicadores/termos</div></li>
+        <li><div><strong>Semantic L2</strong> — evidências</div></li>
+        <li><div><strong>Catálogo (+ GT)</strong> — citação / linhagem</div></li>
+        <li><div><strong>MDM</strong> — se dimensões financeiras</div></li>
+        <li><div><strong>Conecta GB histórico</strong> — memória curta</div></li>
+      </ol>
+    </div>
+  </div>`;
+}
+
+function renderContractsPayload() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Contratos</div>
+      <h2>Carga de contexto</h2>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Bloco</th><th>Campos-chave</th><th>Origem</th></tr></thead>
+        <tbody>
+          <tr><td>task</td><td>question, alçada, period, id_do_dominio, id_do_caso_de_uso</td><td>Conecta GB</td></tr>
+          <tr><td>entity</td><td>id360, pontuacao_correspondencia</td><td>ID 360</td></tr>
+          <tr><td>semantics</td><td>terms[] / kpis[] + versões</td><td>Glossário / Gestor</td></tr>
+          <tr><td>evidence[]</td><td>value, as_of, bq_ref</td><td>L2</td></tr>
+          <tr><td>origins[]</td><td>table_ref, frescor</td><td>Catálogo/GT</td></tr>
+          <tr><td>links</td><td>ReferenciasDeAtivoDeDados[] da descoberta</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td></tr>
+          <tr><td>política / audit</td><td>escalar_se, context_id</td><td>L3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderContractsFail() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Contratos</div>
+      <h2>Códigos de falha</h2>
+    </div>
+    <div class="fail-grid">
+      <div class="fail"><strong>DOMAIN_FORBIDDEN</strong><span>Agente fora do domínio.</span></div>
+      <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>ID 360 sem match.</span></div>
+      <div class="fail"><strong>indicador_NOT_CERTIFIED</strong><span>Rascunho/descontinuado.</span></div>
+      <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
+      <div class="fail"><strong>EVIDENCE_STALE</strong><span>Freshness acima do acordo de nível de serviço.</span></div>
+      <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Catálogo × GT divergentes.</span></div>
+      <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Descoberta sem Ativos de Dados (Assets) certificados.</span></div>
+      <div class="fail"><strong>DOMAIN_LINK_INVALID</strong><span>id_do_dominio inexistente ou inativo.</span></div>
+    </div>
+  </div>`;
+}
+
+/* Renderer */
+let animLock = false;
 function paint(direction = "forward") {
   const stage = document.getElementById("stage");
   const crumbs = document.getElementById("crumbs");
@@ -935,6 +1367,7 @@ function paint(direction = "forward") {
   const node = current();
 
   label.textContent = node.title || node.label;
+
   crumbs.innerHTML = path.map((n, i) => {
     const isLast = i === path.length - 1;
     return `${i ? '<span class="crumb-sep">/</span>' : ""}
@@ -945,12 +1378,14 @@ function paint(direction = "forward") {
   const next = document.createElement("div");
   next.className = "scene";
   next.innerHTML = node.render(node);
+
   stage.appendChild(next);
   requestAnimationFrame(() => {
     if (prev) prev.classList.add(direction === "back" ? "exit-forward" : "exit-back");
     next.classList.add("active");
     setTimeout(() => prev?.remove(), 420);
   });
+
   document.getElementById("btnBack").disabled = path.length <= 1;
   bindScene(next);
 }
@@ -968,6 +1403,7 @@ document.getElementById("crumbs").addEventListener("click", (e) => {
 });
 document.getElementById("btnBack").addEventListener("click", goBack);
 document.getElementById("btnHome").addEventListener("click", goHome);
+
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") goBack();
   if (e.key === "ArrowLeft") sibling(-1);
