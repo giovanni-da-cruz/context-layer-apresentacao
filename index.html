@@ -705,11 +705,11 @@ const TREE = {
       id: "arch",
       label: "Arquitetura",
       tag: "2",
-      blurb: "Vista L0–L4 e Fontes de Verdade (SOT) que alimentam o montador.",
+      blurb: "Camadas L0–L4 e Fontes de Verdade (SOT) que alimentam o montador.",
       title: "Arquitetura — Semântica e Contexto",
       render: renderArchHub,
       children: [
-        { id: "arch-layers", label: "Vista L0–L4", tag: "Espinha", blurb: "Onde Domínios, Indicadores e MDM se encaixam na Camada de Contexto.", title: "Vista lógica refinada", render: renderArchLayers },
+        { id: "arch-layers", label: "Camadas L0–L4", tag: "Espinha", blurb: "Espinha da arquitetura: do dado bruto à execução nos agentes.", title: "Camadas L0–L4", render: renderArchLayers },
         {
           id: "arch-sot",
           label: "Mapa das Fontes (SOT)",
@@ -997,7 +997,7 @@ function renderArchHub(node) {
       <h2>${node.title}</h2>
       <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID 360.</p>
     </div>
-    <div class="callout info">Comece pela <strong>Vista L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores e MDM. ID 360 = identidade da pessoa física. Descoberta: Vínculos.</div>
+    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores e MDM. ID 360 = identidade da pessoa física. Descoberta: Vínculos.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -1017,7 +1017,7 @@ function renderArchSot(node) {
           <tr><td>Termo</td><td>Glossário</td><td>Vocabulário oficial</td><td>Sim — semântica</td></tr>
           <tr><td>Indicador</td><td>Gestor de Indicadores</td><td>Conceito, fórmula, origens, consumidores, histórico</td><td>Sim — só homologado</td></tr>
           <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
-          <tr><td>Tabela desde bruta (RAW)</td><td>Gestor de Tabelas</td><td>Ciclo técnico</td><td>Parcial — linhagem</td></tr>
+          <tr><td>Tabela (metadados)</td><td>Gestor de Tabelas</td><td>Metadados técnicos e funcionais; linhagem desde RAW</td><td>Sim — documentação e citação</td></tr>
           <tr><td>Cliente pessoa física</td><td>ID 360</td><td>Registro mestre</td><td>Sim — âncora</td></tr>
           <tr><td>Dados mestres</td><td>MDM (TIBCO EBX)</td><td>Golden Record; unicidade e consumo oficial</td><td>Sim — quando a tarefa usa mestres</td></tr>
           <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
@@ -1125,20 +1125,19 @@ function renderArchLayers() {
   <div class="shell stack">
     <div class="section-head">
       <div class="kicker">Arquitetura</div>
-      <h2>Vista lógica refinada</h2>
-      <p class="section-desc">Cinco camadas. O montador vive em L3, depois da descoberta.</p>
+      <h2>Camadas L0–L4</h2>
+      <p class="section-desc">Cinco camadas da fundação ao consumo. O montador vive em L3, depois da descoberta.</p>
     </div>
     <div class="layers">
       <div class="layer" style="animation-delay:.05s">
         <div class="layer-head"><span class="pill">L0</span><div class="layer-title">Dados, identidade e operação</div></div>
         <div class="boxes">
-          <div class="box"><strong>BigQuery</strong><span>fundação Consumidores, sem cálculo certificado.</span></div>
-          <div class="box"><strong>Gestor de Tabelas</strong><span>Documentação desde bruta (RAW); linhagem.</span></div>
+          <div class="box"><strong>BigQuery</strong><span>Fundação Consumidores, sem cálculo certificado.</span></div>
           <div class="box"><strong>ID 360</strong><span>Id canônico pessoa física e apelidos.</span></div>
           <div class="box"><strong>MDM (EBX)</strong><span>Golden Record dos mestres; Conta, CC, CL, PEP.</span></div>
         </div>
       </div>
-      <div class="arrow">↓ metadados + identidade pessoa física</div>
+      <div class="arrow">↓ metadados técnicos/funcionais + identidade pessoa física</div>
       <div class="layer accent" style="animation-delay:.12s">
         <div class="layer-head"><span class="pill">L1</span><div class="layer-title">Governança de significado (Fontes de Verdade)</div></div>
         <div class="boxes">
@@ -1146,6 +1145,7 @@ function renderArchLayers() {
           <div class="box"><strong>Glossário</strong><span>Termos oficiais.</span></div>
           <div class="box"><strong>Gestor de Indicadores</strong><span>KPI homologado · fórmula · histórico.</span></div>
           <div class="box"><strong>Catálogo</strong><span>Docs BigQuery + Glossário.</span></div>
+          <div class="box"><strong>Gestor de Tabelas</strong><span>Metadados técnicos e funcionais (negócio) das tabelas, desde a camada bruta (RAW); linhagem.</span></div>
         </div>
       </div>
       <div class="arrow">↓ somente certificados</div>
