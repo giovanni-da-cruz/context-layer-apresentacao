@@ -235,12 +235,12 @@
     transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, box-shadow 0.25s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-principal {
+  .btn-primary {
     background: linear-gradient(90deg, #0284c7, #0891b2);
     color: #fff;
     box-shadow: 0 10px 28px rgba(2, 132, 199, 0.28);
   }
-  .btn-principal:hover { filter: brightness(1.05); }
+  .btn-primary:hover { filter: brightness(1.05); }
   .btn-ghost {
     background: rgba(255,255,255,0.65);
     color: var(--ink);
@@ -598,6 +598,42 @@
   .footer-bar .hint { color: #94a3b8; }
   .hint { opacity: 0.8; }
 
+
+  .journey {
+    margin-top: 28px;
+    display: grid;
+    gap: 14px;
+  }
+  .journey-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .journey-head h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .journey-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .journey .dive-grid { margin-top: 4px; }
+  .journey .dive-tag {
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.85rem;
+  }
+
   @media (max-width: 820px) {
     .topbar { padding: 12px 16px; flex-direction: column; align-items: flex-start; }
     .crumbs { max-width: 100%; justify-content: flex-start; }
@@ -624,7 +660,7 @@
       <div class="hint">Esc · voltar · ← → navegar entre tópicos · clique para mergulhar</div>
       <div class="footer-actions">
         <button class="btn btn-ghost" id="btnBack" type="button">Voltar</button>
-        <button class="btn btn-principal" id="btnHome" type="button">Início</button>
+        <button class="btn btn-primary" id="btnHome" type="button">Início</button>
       </div>
     </footer>
   </div>
@@ -643,8 +679,8 @@ const TREE = {
     {
       id: "vocab",
       label: "Vocabulário",
-      tag: "C1",
-      blurb: "Domínio ≠ subdomínio ≠ contexto para o LLM. Programa e custo por decisão.",
+      tag: "1",
+      blurb: "Domínio, subdomínio e contexto para o LLM — a base da conversa.",
       title: "Vocabulário, governança e programa",
       render: renderVocabHub,
       children: [
@@ -658,8 +694,8 @@ const TREE = {
     {
       id: "arch",
       label: "Arquitetura",
-      tag: "C3",
-      blurb: "Fontes de Verdade, Domínios, Indicadores, MDM, vista L0–L4 e Conecta GB.",
+      tag: "2",
+      blurb: "Vista L0–L4 e Fontes de Verdade (SOT) que alimentam o montador.",
       title: "Arquitetura — Semântica e Contexto",
       render: renderArchHub,
       children: [
@@ -686,8 +722,8 @@ const TREE = {
     {
       id: "links",
       label: "Vínculos",
-      tag: "Novo",
-      blurb: "Indicar e descobrir Ativos de Dados (Assets) por domínio e caso de uso.",
+      tag: "3",
+      blurb: "Como indicar e descobrir Ativos de Dados (Assets) por domínio e caso.",
       title: "Vínculos de domínio e caso de uso nos Ativos de Dados (Assets)",
       render: renderLinksHub,
       children: [
@@ -700,8 +736,8 @@ const TREE = {
     {
       id: "contracts",
       label: "Contratos",
-      tag: "C4",
-      blurb: "Camada de Contexto ↔ Fontes de Verdade, ordem de resolução e carga de contexto.",
+      tag: "4",
+      blurb: "Ordem de resolução, carga de contexto e falhas entre a Camada e as SOTs.",
       title: "Contratos Camada de Contexto ↔ Fontes de Verdade",
       render: renderContractsHub,
       children: [
@@ -771,15 +807,20 @@ function diveCards(node) {
 function renderHome(node) {
   return `
   <div class="shell hero">
-    <div class="kicker">Consolidado · Vocabulário · Arquitetura · Vínculos · Contratos</div>
+    <div class="kicker">CoE Dados e IA · Camada de Contexto</div>
     <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
-    <p class="lede">Uma jornada didática: o que é domínio, como a arquitetura se organiza, como vincular Ativos de Dados (Assets) e quais contratos alimentam o montador de contexto.</p>
+    <p class="lede">Uma apresentação em quatro atos: entender os conceitos, ver a arquitetura, vincular ativos e fechar os contratos que alimentam o montador.</p>
     <div class="cta-row">
-      <button class="btn btn-principal" data-dive="vocab" type="button">Começar pelo vocabulário</button>
-      <button class="btn btn-ghost" data-dive="arch" type="button">Ver arquitetura L0–L4</button>
+      <button class="btn btn-primary" data-dive="vocab" type="button">Começar a jornada</button>
     </div>
-    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID 360 ancora PF · L2 calcula · L3 monta (após a descoberta) · Conecta GB executa. Na descoberta, “contexto” = caso de uso / modelo — não é uma tag irmã de domínio.</div>
-    <div style="margin-top:28px">${diveCards(node)}</div>
+    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID 360 ancora PF · L2 calcula · L3 monta · Conecta GB executa.</div>
+    <div class="journey">
+      <div class="journey-head">
+        <h2>Jornada (siga nesta ordem)</h2>
+        <p>Os cards abaixo são os quatro atos — não atalhos paralelos aos botões.</p>
+      </div>
+      ${diveCards(node)}
+    </div>
   </div>`;
 }
 
