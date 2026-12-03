@@ -1826,7 +1826,7 @@ function renderPilotPlan() {
     <div class="two">
       <div class="panel">
         <div class="dive-tag">CUSTO POR DECISÃO CORRETA</div>
-        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">(inferência + infraestrutura + revisão humana + custo esperado do erro) ÷ número de decisões corretas.</p>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">(inferência, que depende dos tokens consumidos, + infraestrutura + revisão humana + custo esperado do erro) ÷ número de decisões corretas.</p>
       </div>
       <div class="panel">
         <div class="dive-tag">SE O PILOTO FOR BEM</div>
@@ -1872,12 +1872,14 @@ function renderPilotExperiment() {
           <tr><td>% de respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
           <tr><td>Respostas inventadas em casos sem dado</td><td>Mede se o contexto evita alucinação</td></tr>
           <tr><td>Idade do estoque citado × acordo de frescor</td><td>Risco de indicar loja sem o produto</td></tr>
+          <tr><td>Tokens consumidos por resposta correta</td><td>Mede quanto custa o agente buscar e reconciliar dados dispersos, em comparação com receber a carga pronta</td></tr>
           <tr><td>% de contexto montado só com ativos certificados</td><td>Qualidade da entrada</td></tr>
           <tr><td>Taxa de escalonamento para humano</td><td>Custo de revisão</td></tr>
           <tr><td>Custo por decisão correta</td><td>Business case do piloto</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="callout neutral"><strong>Tokens:</strong> a hipótese é que, com a carga pronta, o agente gasta menos tokens do que ao buscar e reconciliar dados em vários sistemas. Não há meta prévia: o experimento mede os tokens totais (entrada e saída) por resposta correta nos dois cenários, com o mesmo modelo. A economia só entra no caso de negócio se for medida aqui.</div>
     <div class="callout info">Resultado de negócio (venda recuperada, tempo de atendimento) precisa de instrumentação nas lojas piloto. Decidir no Gate 1 se será medido no D61–90 ou apenas estimado.</div>
   </div>`;
 }
@@ -2169,8 +2171,18 @@ function renderArchMdm() {
       <div class="panel"><strong style="font-family:var(--font-display)">Consolidador</strong><p style="margin:8px 0 0;color:var(--muted)">Nasce na ponta; o EBX limpa e unifica.</p></div>
       <div class="panel"><strong style="font-family:var(--font-display)">Match &amp; Merge</strong><p style="margin:8px 0 0;color:var(--muted)">Previne duplicatas e envia casos suspeitos à curadoria.</p></div>
     </div>
+    <div class="panel">
+      <div class="dive-tag">COMO O GOLDEN RECORD É COMPOSTO</div>
+      <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Quando o mesmo dado existe em mais de um sistema, o registro oficial é composto por regras — e cada decisão fica rastreável.</p>
+      <div class="three" style="margin-top:12px">
+        <div class="box"><strong>Credibilidade da origem</strong><span>Qual sistema é a fonte mais confiável para aquele atributo.</span></div>
+        <div class="box"><strong>Recência</strong><span>Entre fontes igualmente confiáveis, vale a informação mais recente.</span></div>
+        <div class="box"><strong>Regras de qualidade</strong><span>Padronização e validações aplicadas antes de aceitar o valor.</span></div>
+      </div>
+      <p style="margin:12px 0 0;color:var(--muted);line-height:1.5"><strong style="color:var(--ink)">Rastreabilidade (proveniência):</strong> de onde veio cada informação e como o registro foi composto. Na carga de contexto, isso vira o campo <code>proveniencia</code> do mestre: o agente pode explicar de onde veio o dado, e a auditoria consegue refazer o caminho.</p>
+    </div>
     <div class="callout info"><strong>Na Camada de Contexto:</strong> MDM é SOT dos mestres (ex.: Conta Contábil, CC, CL, PEP). ID Único cobre a identidade unificada do consumidor PF — papéis complementares. Valor: menos erro operacional e a mesma verdade nos sistemas e no prompt.</div>
-    <div class="callout neutral"><strong>No caso da loja:</strong> Produto e Loja são candidatos naturais a dados mestres. Confirmar se já estão no EBX ou em outro cadastro é parte do checklist de prontidão (ato 5).</div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> Produto e Loja são candidatos naturais a dados mestres. Confirmar se já estão no EBX ou em outro cadastro é parte do checklist de prontidão (ato 5). Se o mesmo produto existir em vários sistemas, a proveniência do Golden Record mostra qual origem prevaleceu.</div>
   </div>`;
 }
 
@@ -2319,7 +2331,7 @@ function renderArchMontador() {
         <div class="payload-chip" style="animation-delay:.1s">entity<span>produto · loja de origem</span></div>
         <div class="payload-chip" style="animation-delay:.15s">semantics<span>termos · KPIs</span></div>
         <div class="payload-chip" style="animation-delay:.2s">evidence<span>estoque · distância</span></div>
-        <div class="payload-chip" style="animation-delay:.25s">origins<span>tabelas · frescor</span></div>
+        <div class="payload-chip" style="animation-delay:.25s">origins<span>tabelas · frescor · proveniência</span></div>
         <div class="payload-chip" style="animation-delay:.3s">audit<span>context_id</span></div>
       </div>
     </div>
@@ -2469,7 +2481,8 @@ function mountSimulador(root) {
         alcada: "atendente_loja",
       },
       semantics: has("termo") ? { termos: [{ id: "disponibilidade", status: "certificado" }] } : null,
-      entity: has("produto") ? { produto: { sku: "SKU-0000", nome: "Hidratante X 200 ml" } } : null,
+      entity: has("produto") ? { produto: { sku: "SKU-0000", nome: "Hidratante X 200 ml", proveniencia: { fonte: "mestre_produto", regra_de_composicao: "credibilidade_da_origem, depois recencia" } } } : null,
+      origins: has("estoque") ? [{ table_ref: "estoque_por_loja", frescor: fresh.text }] : [],
       evidence: has("estoque") ? [
         { loja: "Loja B", unidades: 4, distancia_km: has("distancia") ? 1.2 : null, as_of: fresh.text },
         { loja: "Loja C", unidades: 2, distancia_km: has("distancia") ? 3.4 : null, as_of: fresh.text },
@@ -2818,6 +2831,7 @@ function renderContractsPayload() {
           <tr><td>semantics</td><td>terms[] / kpis[] + versões</td><td>Glossário / Gestor</td></tr>
           <tr><td>evidence[]</td><td>value, as_of, bq_ref</td><td>L2</td></tr>
           <tr><td>origins[]</td><td>table_ref, frescor</td><td>Catálogo/GT</td></tr>
+          <tr><td>proveniencia</td><td>fonte, regra_de_composicao (credibilidade da origem, recência, qualidade), atualizado_em — dentro de cada entidade mestre</td><td>MDM (Golden Record)</td></tr>
           <tr><td>links</td><td>ReferenciasDeAtivoDeDados[] da descoberta</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td></tr>
           <tr><td>política / audit</td><td>escalar_se, context_id</td><td>L3</td></tr>
         </tbody>
@@ -2829,8 +2843,9 @@ function renderContractsPayload() {
   "context_id": "ctx_demo_0001",
   "task": { "id_do_caso_de_uso": "disponibilidade_produto_lojas", "id_do_dominio": "consumidores", "loja_origem": "Loja A" },
   "semantics": { "termos": [{ "id": "disponibilidade", "status": "certificado" }] },
-  "entity": { "produto": { "sku": "SKU-0000", "nome": "Hidratante X 200 ml" } },
+  "entity": { "produto": { "sku": "SKU-0000", "nome": "Hidratante X 200 ml", "proveniencia": { "fonte": "mestre_produto", "regra_de_composicao": "credibilidade_da_origem, depois recencia" } } },
   "evidence": [{ "loja": "Loja B", "unidades": 4, "distancia_km": 1.2, "as_of": "há 15 min" }],
+  "origins": [{ "table_ref": "estoque_por_loja", "frescor": "15 min" }],
   "politica": { "escalar_se": ["EVIDENCE_STALE", "ENTITY_UNRESOLVED"] }
 }</pre>
     </div>
@@ -2877,6 +2892,7 @@ const GLOSSARY = [
   ["LLM", "Modelo de linguagem: o modelo de IA que gera a resposta a partir da pergunta e da carga de contexto."],
   ["MCP", "Model Context Protocol: padrão pelo qual agentes chamam ferramentas, como a descoberta de ativos."],
   ["MDM", "Gestão de dados mestres: cadastros oficiais e únicos (ex.: Produto, Loja), com unicidade e qualidade."],
+  ["Proveniência", "Rastro de onde veio cada informação e como o registro foi composto (origem, recência e regras). Permite explicar e auditar o dado."],
   ["SoT (Fonte de Verdade)", "Sistema que é a referência oficial de um tipo de ativo (Glossário, Gestor de Indicadores, MDM, ID Único…)."],
   ["Vínculo", "Associação governada entre um ativo e um domínio ou caso de uso. É persistente e alimenta a descoberta."],
 ];
