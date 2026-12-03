@@ -621,14 +621,24 @@ const TREE = {
       title: "Arquitetura — Semântica e Contexto",
       render: renderArchHub,
       children: [
-        { id: "arch-sot", label: "Mapa das Fontes (SOT)", title: "Fontes de Verdade", render: renderArchSot },
-        { id: "arch-domains", label: "Gestor de Domínios", title: "Domínio de Dados e estrutura da federação", render: renderArchDomains },
-        { id: "arch-indicators", label: "Gestor de Indicadores", title: "Verdade única do indicador", render: renderArchIndicators },
-        { id: "arch-mdm", label: "MDM / Dados mestres", title: "MDM · Fonte única na origem", render: renderArchMdm },
-        { id: "arch-layers", label: "Vista L0–L4", title: "Vista lógica refinada", render: renderArchLayers },
-        { id: "arch-delivery", label: "Entrega", title: "Como disponibilizar o contexto", render: renderArchDelivery },
-        { id: "arch-id360", label: "ID 360 × MDM", title: "Identidade pessoa física vs mestres", render: renderArchId360 },
-        { id: "arch-flow", label: "Fluxo ponta a ponta", title: "Ponta a ponta com descoberta", render: renderArchFlow },
+        { id: "arch-layers", label: "Vista L0–L4", tag: "Espinha", blurb: "Onde Domínios, Indicadores e MDM se encaixam na Camada de Contexto.", title: "Vista lógica refinada", render: renderArchLayers },
+        {
+          id: "arch-sot",
+          label: "Mapa das Fontes (SOT)",
+          tag: "SOT",
+          blurb: "Panorama das Fontes de Verdade — mergulhe em Domínios, Indicadores e MDM.",
+          title: "Mapa das Fontes (SOT)",
+          render: renderArchSot,
+          children: [
+            { id: "arch-domains", label: "Gestor de Domínios", tag: "Domínio", blurb: "Jornada/produto, ownership e tagueamento.", title: "Domínio de Dados e estrutura da federação", render: renderArchDomains },
+            { id: "arch-indicators", label: "Gestor de Indicadores", tag: "KPI", blurb: "Catálogo único, homologação e histórico.", title: "Verdade única do indicador", render: renderArchIndicators },
+            { id: "arch-mdm", label: "MDM / Dados mestres", tag: "Mestres", blurb: "EBX, Golden Record e consumo oficial.", title: "MDM · Fonte única na origem", render: renderArchMdm },
+          ],
+        },
+        { id: "arch-id360", label: "ID 360 × MDM", tag: "Identidade", blurb: "Cliente PF versus mestres no EBX.", title: "Identidade pessoa física vs mestres", render: renderArchId360 },
+        { id: "arch-delivery", label: "Entrega", tag: "Canais", blurb: "API/MCP, BigQuery, Markdown e grafo.", title: "Como disponibilizar o contexto", render: renderArchDelivery },
+        { id: "arch-flow", label: "Fluxo ponta a ponta", tag: "Narrativa", blurb: "Do domínio ao Conecta GB com descoberta.", title: "Ponta a ponta com descoberta", render: renderArchFlow },
+
       ],
     },
     {
@@ -859,12 +869,12 @@ function renderArchHub(node) {
       <h2>${node.title}</h2>
       <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID 360.</p>
     </div>
-    <div class="callout info">ID 360 = identidade da pessoa física · MDM = dados mestres financeiros. Descoberta de Ativos de Dados (Assets) por domínio/caso: mergulhe em Vínculos a partir do início.</div>
+    <div class="callout info">Comece pela <strong>Vista L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores e MDM. ID 360 = identidade da pessoa física. Descoberta: Vínculos.</div>
     ${diveCards(node)}
   </div>`;
 }
 
-function renderArchSot() {
+function renderArchSot(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
@@ -888,7 +898,8 @@ function renderArchSot() {
         </tbody>
       </table>
     </div>
-    <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SOT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Detalhe de cada produto nos tópicos a seguir.</div>
+    <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SOT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Mergulhe nos produtos abaixo.</div>
+    ${diveCards(node)}
   </div>`;
 }
 
