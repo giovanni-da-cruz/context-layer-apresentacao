@@ -714,16 +714,17 @@ const TREE = {
           id: "arch-sot",
           label: "Mapa das Fontes (SOT)",
           tag: "SOT",
-          blurb: "Panorama das Fontes de Verdade — mergulhe em Domínios, Indicadores e MDM.",
+          blurb: "Panorama das Fontes de Verdade — mergulhe em Domínios, Indicadores, MDM e ID Único.",
           title: "Mapa das Fontes (SOT)",
           render: renderArchSot,
           children: [
             { id: "arch-domains", label: "Gestor de Domínios", tag: "Domínio", blurb: "Jornada/produto, ownership e tagueamento.", title: "Domínio de Dados e estrutura da federação", render: renderArchDomains },
             { id: "arch-indicators", label: "Gestor de Indicadores", tag: "KPI", blurb: "Catálogo único, homologação e histórico.", title: "Verdade única do indicador", render: renderArchIndicators },
             { id: "arch-mdm", label: "MDM / Dados mestres", tag: "Mestres", blurb: "EBX, Golden Record e consumo oficial.", title: "MDM · Fonte única na origem", render: renderArchMdm },
+            { id: "arch-idunico-sot", label: "ID Único", tag: "Consumidor", blurb: "Chave única e visão unificada do consumidor PF.", title: "ID Único · Visão unificada do consumidor", render: renderArchIdUnicoSot },
           ],
         },
-        { id: "arch-id360", label: "ID 360 × MDM", tag: "Identidade", blurb: "Cliente PF versus mestres no EBX.", title: "Identidade pessoa física vs mestres", render: renderArchId360 },
+        { id: "arch-id-unico", label: "ID Único × MDM", tag: "Identidade", blurb: "Consumidor unificado versus mestres no EBX.", title: "Identidade do consumidor vs mestres", render: renderArchIdUnico },
         { id: "arch-delivery", label: "Entrega", tag: "Canais", blurb: "API/MCP, BigQuery, Markdown e grafo.", title: "Como disponibilizar o contexto", render: renderArchDelivery },
         { id: "arch-flow", label: "Fluxo ponta a ponta", tag: "Narrativa", blurb: "Do domínio ao Conecta GB com descoberta.", title: "Ponta a ponta com descoberta", render: renderArchFlow },
 
@@ -820,7 +821,7 @@ function renderHome(node) {
     <div class="kicker">CoE Dados e IA · Camada de Contexto</div>
     <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
     <p class="lede">Quatro atos em sequência. Comece pelo Vocabulário e avance até os Contratos — cada card abre o próximo capítulo da história.</p>
-    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID 360 ancora PF · L2 calcula · L3 monta · Conecta GB executa.</div>
+    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID Único ancora PF · L2 calcula · L3 monta · Conecta GB executa.</div>
     <div class="journey">
       <div class="journey-head">
         <h2>Jornada</h2>
@@ -995,9 +996,9 @@ function renderArchHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 2 · C3 vigente</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID 360.</p>
+      <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID Único.</p>
     </div>
-    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores e MDM. ID 360 = identidade da pessoa física. Descoberta: Vínculos.</div>
+    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Em seguida, o <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores, MDM e ID Único. ID Único = visão unificada do consumidor PF. Descoberta: Vínculos.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -1018,7 +1019,7 @@ function renderArchSot(node) {
           <tr><td>Indicador</td><td>Gestor de Indicadores</td><td>Conceito, fórmula, origens, consumidores, histórico</td><td>Sim — só homologado</td></tr>
           <tr><td>Tabela BigQuery</td><td>Catálogo</td><td>Docs e descoberta</td><td>Sim — metadados</td></tr>
           <tr><td>Tabela (metadados)</td><td>Gestor de Tabelas</td><td>Metadados técnicos e funcionais; linhagem desde RAW</td><td>Sim — documentação e citação</td></tr>
-          <tr><td>Cliente pessoa física</td><td>ID 360</td><td>Registro mestre</td><td>Sim — âncora</td></tr>
+          <tr><td>Consumidor PF</td><td>ID Único</td><td>Chave única, matching/deduplicação e visão unificada entre canais</td><td>Sim — âncora de entidade</td></tr>
           <tr><td>Dados mestres</td><td>MDM (TIBCO EBX)</td><td>Golden Record; unicidade e consumo oficial</td><td>Sim — quando a tarefa usa mestres</td></tr>
           <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
           <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td></tr>
@@ -1116,7 +1117,7 @@ function renderArchMdm() {
       <div class="panel"><strong style="font-family:var(--font-display)">Consolidador</strong><p style="margin:8px 0 0;color:var(--muted)">Nasce na ponta; o EBX limpa e unifica.</p></div>
       <div class="panel"><strong style="font-family:var(--font-display)">Match &amp; Merge</strong><p style="margin:8px 0 0;color:var(--muted)">Previne duplicatas e envia casos suspeitos à curadoria.</p></div>
     </div>
-    <div class="callout info"><strong>Na Camada de Contexto:</strong> MDM é SOT dos mestres (ex.: Conta Contábil, CC, CL, PEP). ID 360 cobre identidade de cliente PF — papéis complementares. Valor: menos erro operacional e a mesma verdade nos sistemas e no prompt.</div>
+    <div class="callout info"><strong>Na Camada de Contexto:</strong> MDM é SOT dos mestres (ex.: Conta Contábil, CC, CL, PEP). ID Único cobre a identidade unificada do consumidor PF — papéis complementares. Valor: menos erro operacional e a mesma verdade nos sistemas e no prompt.</div>
   </div>`;
 }
 
@@ -1133,7 +1134,7 @@ function renderArchLayers() {
         <div class="layer-head"><span class="pill">L0</span><div class="layer-title">Dados, identidade e operação</div></div>
         <div class="boxes">
           <div class="box"><strong>BigQuery</strong><span>Fundação Consumidores, sem cálculo certificado.</span></div>
-          <div class="box"><strong>ID 360</strong><span>Id canônico pessoa física e apelidos.</span></div>
+          <div class="box"><strong>ID Único</strong><span>Chave canônica do consumidor PF (matching e deduplicação entre origens).</span></div>
           <div class="box"><strong>MDM (EBX)</strong><span>Golden Record dos mestres; Conta, CC, CL, PEP.</span></div>
         </div>
       </div>
@@ -1153,8 +1154,8 @@ function renderArchLayers() {
         <div class="layer-head"><span class="pill">L2</span><div class="layer-title">Camada Semântica de execução (BigQuery)</div></div>
         <div class="boxes">
           <div class="box"><strong>id_do_indicador → artefato</strong><span>1 indicador = 1 métrica versionada.</span></div>
-          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain ID 360 · ~30 indicadores.</span></div>
-          <div class="box"><strong>Sinais</strong><span>version, frescor, id360_key.</span></div>
+          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain no ID Único · visão unificada do consumidor · ~30 indicadores.</span></div>
+          <div class="box"><strong>Sinais</strong><span>version, frescor, id_unico_key (chave do consumidor unificado).</span></div>
         </div>
       </div>
       <div class="arrow">↓ ativação por tarefa</div>
@@ -1162,7 +1163,7 @@ function renderArchLayers() {
         <div class="layer-head"><span class="pill">L3</span><div class="layer-title">Camada de Contexto (orquestração)</div></div>
         <div class="boxes">
           <div class="box"><strong>Índice de Vínculos de Ativos de Dados (Assets) + Resolvedor</strong><span>Descoberta por domínio/caso → hidrata Fontes de Verdade.</span></div>
-          <div class="box"><strong>Montador + Política</strong><span>Modelo com entidade ID 360. Só permitido.</span></div>
+          <div class="box"><strong>Montador + Política</strong><span>Modelo com entidade ID Único. Só permitido.</span></div>
         </div>
       </div>
       <div class="arrow">↓ execução</div>
@@ -1170,12 +1171,12 @@ function renderArchLayers() {
         <div class="layer-head"><span class="pill">L4</span><div class="layer-title">Execução e consumidores</div></div>
         <div class="boxes">
           <div class="box"><strong>Conecta GB</strong><span>Agentes + log de refs_dos_ativos.</span></div>
-          <div class="box"><strong>Agentes LLM</strong><span>Citam id_do_indicador, id_do_termo, id360.</span></div>
-          <div class="box"><strong>BI</strong><span>Mesma L2 / ID 360.</span></div>
+          <div class="box"><strong>Agentes LLM</strong><span>Citam id_do_indicador, id_do_termo, id_unico.</span></div>
+          <div class="box"><strong>BI</strong><span>Mesma L2 / ID Único.</span></div>
         </div>
       </div>
     </div>
-    <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID 360 = pessoa física · L2 calcula · L3 monta · Conecta GB executa.</div>
+    <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID Único = consumidor PF unificado · L2 calcula · L3 monta · Conecta GB executa.</div>
   </div>`;
 }
 
@@ -1200,29 +1201,59 @@ function renderArchDelivery() {
   </div>`;
 }
 
-function renderArchId360() {
+function renderArchIdUnico() {
   return `
   <div class="shell stack">
     <div class="section-head">
       <div class="kicker">Arquitetura</div>
-      <h2>ID 360 × MDM</h2>
-      <p class="section-desc">Dois papéis de identidade/mestre: consumidor PF versus estruturas mestres governadas no EBX.</p>
+      <h2>ID Único × MDM</h2>
+      <p class="section-desc">Dois papéis: visão unificada do consumidor PF versus estruturas mestres governadas no EBX.</p>
     </div>
     <div class="panel">
       <table>
-        <thead><tr><th></th><th>ID 360</th><th>MDM (EBX)</th></tr></thead>
+        <thead><tr><th></th><th>ID Único</th><th>MDM (EBX)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Objeto</strong></td><td>Cliente / pessoa física</td><td>Dados mestres (ex.: Conta Contábil, CC, CL, PEP)</td></tr>
-          <tr><td><strong>Pergunta</strong></td><td>Quem é este consumidor no grupo?</td><td>Qual é a versão oficial e única do mestre?</td></tr>
-          <tr><td><strong>Mecanismo</strong></td><td>Id canônico e resolução de apelidos</td><td>Centralizador / Consolidador / Match &amp; Merge</td></tr>
-          <tr><td><strong>No piloto</strong></td><td>Âncora padrão de entidade no contexto</td><td>Entra quando o indicador/tarefa cruza mestres</td></tr>
+          <tr><td><strong>Objeto</strong></td><td>Consumidor / pessoa física</td><td>Dados mestres (ex.: Conta Contábil, CC, CL, PEP)</td></tr>
+          <tr><td><strong>Pergunta</strong></td><td>Quem é este consumidor no grupo, em todos os canais?</td><td>Qual é a versão oficial e única do mestre?</td></tr>
+          <tr><td><strong>Mecanismo</strong></td><td>Matching, deduplicação e chave canônica entre origens</td><td>Centralizador / Consolidador / Match &amp; Merge</td></tr>
+          <tr><td><strong>No piloto</strong></td><td>Âncora de entidade e grain da dimensão Consumidor (L2)</td><td>Entra quando o indicador/tarefa cruza mestres</td></tr>
         </tbody>
       </table>
     </div>
     <div class="two">
       <div class="panel"><strong style="font-family:var(--font-display)">Conecta GB é</strong><p style="color:var(--muted);margin:8px 0 0">Provisionamento, histórico, telemetria; sessão ↔ id_do_modelo / caso de uso.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Conecta GB não é</strong><p style="color:var(--muted);margin:8px 0 0">Fonte de Verdade de indicador, termo, domínio ou mestre; não calcula indicador ad hoc.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Conecta GB não é</strong><p style="color:var(--muted);margin:8px 0 0">Fonte de Verdade de indicador, termo, domínio, mestre ou ID Único; não calcula indicador ad hoc.</p></div>
     </div>
+  </div>`;
+}
+
+function renderArchIdUnicoSot() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Mapa das Fontes (SOT) · Conceito</div>
+      <h2>ID Único · Visão unificada do consumidor</h2>
+      <p class="section-desc">Produto que resolve a fragmentação do consumidor PF espalhado em e-commerce, lojas e venda direta — atribuindo uma chave única confiável.</p>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">O QUE É</div>
+        <p style="margin:10px 0 0;color:var(--muted)">Funcionalidade de identificação que faz matching e deduplicação de registros de pessoa física e atribui um <strong>ID Único</strong> (chave canônica) para a visão unificada do consumidor no Grupo.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">PROBLEMA QUE RESOLVE</div>
+        <p style="margin:10px 0 0;color:var(--muted)">O mesmo consumidor aparece com IDs e cadastros diferentes por canal. Sem chave única, indicadores divergem, o contexto do LLM aponta para a pessoa errada e a decisão perde confiança.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="dive-tag">COMO SE ENCAIXA NA CAMADA DE CONTEXTO</div>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
+        <li><strong style="color:var(--ink)">L0 / identidade:</strong> resolve quem é o consumidor entre sistemas e apelidos.</li>
+        <li><strong style="color:var(--ink)">L2 (BigQuery):</strong> grain da dimensão Consumidor e evidências dos ~30 indicadores do piloto.</li>
+        <li><strong style="color:var(--ink)">L3 (montador):</strong> âncora da entidade no context payload — cita o id_unico na resposta.</li>
+      </ul>
+    </div>
+    <div class="callout info"><strong>Valor:</strong> uma pessoa, uma chave · visão unificada do consumidor · base para Golden Record de qualidade. Complementa o MDM (mestres financeiros), não o substitui.</div>
   </div>`;
 }
 
@@ -1238,9 +1269,9 @@ function renderArchFlow() {
         <li><div><strong>Domínio</strong> — Gestor de Domínios (ownership DD + Curador) → id_do_dominio</div></li>
         <li><div><strong>Caso de uso</strong> — CasoDeUso + vínculos → id_do_caso_de_uso + ReferenciasDeAtivoDeDados[]</div></li>
         <li><div><strong>Termos / indicadores</strong> — Glossário + Gestor de Indicadores (homologados) → ids certificados</div></li>
-        <li><div><strong>Identidade / mestres</strong> — ID 360 (PF) e MDM/EBX (Golden Record) quando aplicável</div></li>
+        <li><div><strong>Identidade / mestres</strong> — ID Único (PF) e MDM/EBX (Golden Record) quando aplicável</div></li>
         <li><div><strong>ORIGEM</strong> — Catálogo (+ GT) → metadados</div></li>
-        <li><div><strong>Cálculo</strong> — L2 BigQuery → evidências granularidade ID 360</div></li>
+        <li><div><strong>Cálculo</strong> — L2 BigQuery → evidências granularidade ID Único</div></li>
         <li><div><strong>Montagem</strong> — L3 → carga_de_contexto</div></li>
         <li><div><strong>Execução</strong> — Conecta GB + LLM → resposta + log</div></li>
       </ol>
@@ -1442,7 +1473,7 @@ function renderContractsOrder() {
         <li><div><strong>Gestor de Domínios</strong> — fixar escopo</div></li>
         <li><div><strong>Conecta GB (agente)</strong> — alçada / lista de permissão / template</div></li>
         <li><div><strong>GET /descobrir</strong> — candidatos por domínio + caso</div></li>
-        <li><div><strong>ID 360</strong> — entidade pessoa física se a tarefa for por pessoa</div></li>
+        <li><div><strong>ID Único</strong> — entidade pessoa física se a tarefa for por pessoa</div></li>
         <li><div><strong>Gestor + Glossário</strong> — hidratar indicadores/termos</div></li>
         <li><div><strong>Semantic L2</strong> — evidências</div></li>
         <li><div><strong>Catálogo (+ GT)</strong> — citação / linhagem</div></li>
@@ -1465,7 +1496,7 @@ function renderContractsPayload() {
         <thead><tr><th>Bloco</th><th>Campos-chave</th><th>Origem</th></tr></thead>
         <tbody>
           <tr><td>task</td><td>question, alçada, period, id_do_dominio, id_do_caso_de_uso</td><td>Conecta GB</td></tr>
-          <tr><td>entity</td><td>id360, pontuacao_correspondencia</td><td>ID 360</td></tr>
+          <tr><td>entity</td><td>id_unico, pontuacao_correspondencia</td><td>ID Único</td></tr>
           <tr><td>semantics</td><td>terms[] / kpis[] + versões</td><td>Glossário / Gestor</td></tr>
           <tr><td>evidence[]</td><td>value, as_of, bq_ref</td><td>L2</td></tr>
           <tr><td>origins[]</td><td>table_ref, frescor</td><td>Catálogo/GT</td></tr>
@@ -1486,7 +1517,7 @@ function renderContractsFail() {
     </div>
     <div class="fail-grid">
       <div class="fail"><strong>DOMAIN_FORBIDDEN</strong><span>Agente fora do domínio.</span></div>
-      <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>ID 360 sem match.</span></div>
+      <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>ID Único sem correspondência.</span></div>
       <div class="fail"><strong>indicador_NOT_CERTIFIED</strong><span>Rascunho/descontinuado.</span></div>
       <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
       <div class="fail"><strong>EVIDENCE_STALE</strong><span>Freshness acima do acordo de nível de serviço.</span></div>
