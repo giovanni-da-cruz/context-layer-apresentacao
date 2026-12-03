@@ -421,6 +421,7 @@
   .dive:nth-child(4) { animation-delay: 0.26s; }
   .dive:nth-child(5) { animation-delay: 0.33s; }
   .dive:nth-child(6) { animation-delay: 0.4s; }
+  .dive:nth-child(7) { animation-delay: 0.47s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
@@ -870,12 +871,13 @@ const TREE = {
       id: "vocab",
       label: "Vocabulário",
       tag: "1",
-      blurb: "Comece aqui: domínio, GC e contexto para o LLM.",
+      blurb: "Comece aqui: domínio, caso de uso e contexto para o LLM.",
       title: "Vocabulário, GC e programa",
       render: renderVocabHub,
       children: [
         { id: "vocab-concepts", label: "3 conceitos", title: "Três conceitos que se confundem", render: renderVocabConcepts },
         { id: "vocab-hierarchy", label: "Hierarquia", title: "Hierarquia: do domínio à resposta", render: renderVocabHierarchy },
+        { id: "vocab-usecase", label: "Caso de uso → Contexto", tag: "Intenção", blurb: "A intenção de negócio vira vínculo e depois carga efêmera para o LLM.", title: "Caso de uso → Contexto", render: renderVocabUseCase },
         { id: "vocab-gov", label: "Gestões", title: "Gestões transversais", render: renderVocabGov },
         { id: "vocab-gc", label: "GC → Contexto", tag: "Ponte", blurb: "Gestão do Conhecimento alinhada à Camada de Contexto.", title: "Gestão do Conhecimento → Gestão de Contexto", render: renderVocabGc },
         { id: "vocab-program", label: "Programa", title: "Pessoas, processos, tecnologia e cultura", render: renderVocabProgram },
@@ -1019,9 +1021,9 @@ function renderVocabHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 1 · C1</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Clarificar conceitos, conectar Gestão do Conhecimento à Camada de Contexto e medir custo por decisão correta.</p>
+      <p class="section-desc">Clarificar conceitos, ligar caso de uso à montagem do contexto e conectar Gestão do Conhecimento à Camada de Contexto.</p>
     </div>
-    <div class="callout info">A <strong>Gestão do Conhecimento</strong> é o ciclo organizacional; a <strong>Camada de Contexto</strong> é a ativação desse conhecimento para a tarefa do agente ou BI. Veja a ponte em <strong>GC → Contexto</strong>.</div>
+    <div class="callout info">O <strong>caso de uso</strong> define a intenção; o <strong>vínculo</strong> seleciona os ativos; a <strong>Camada de Contexto</strong> monta o recorte da tarefa. Veja em <strong>Caso de uso → Contexto</strong>.</div>
     <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde contexto delimitado (DDD) com engenharia de contexto de LLMs.</div>
     ${diveCards(node)}
   </div>`;
@@ -1044,7 +1046,7 @@ function renderVocabConcepts() {
         </tbody>
       </table>
     </div>
-    <div class="callout neutral">Na descoberta de Ativos de Dados (Assets), “contexto” operacionaliza-se como <strong>caso de uso / modelo</strong>. A carga da camada L3 continua efêmera. O Domínio de Dados (via Gestor de Domínios) é a âncora de ownership — não uma tag livre.</div>
+    <div class="callout neutral">Na descoberta de Ativos de Dados (Assets), “contexto” operacionaliza-se como <strong>caso de uso / modelo</strong>. A carga L3 continua efêmera — detalhe em <strong>Caso de uso → Contexto</strong>. O Domínio de Dados é a âncora de ownership — não uma tag livre.</div>
     <div class="two">
       <div class="panel"><strong style="font-family:var(--font-display)">Risco de inadimplência</strong><p style="color:var(--muted);margin:8px 0 0">Domínio Controladoria · Sub CR · Contexto = títulos + definição + pergunta. Sem definição governada, o modelo inventa o critério.</p></div>
       <div class="panel"><strong style="font-family:var(--font-display)">Fluxo de caixa</strong><p style="color:var(--muted);margin:8px 0 0">Mesma empresa = cliente em CR e fornecedor em CP. contexto delimitados diferentes, mestres compartilhados.</p></div>
@@ -1091,6 +1093,56 @@ function renderVocabHierarchy() {
         </div>
       </div>
       <p class="hierarchy-note">Material aprimorado a partir do share Claude “Domínios de dados e contexto em finanças”, integrado ao contexto do Gestor de Indicadores (gb dados).</p>
+    </div>
+    <div class="callout neutral">O próximo passo didático: o <strong>caso de uso</strong> é a intenção que dispara essa montagem — não um “contexto” cadastrado como produto.</div>
+  </div>`;
+}
+
+function renderVocabUseCase() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário · Intenção</div>
+      <h2>Caso de uso → Contexto</h2>
+      <p class="section-desc">Para o público geral: o caso de uso é o “porquê”; o vínculo escolhe o “com o quê”; o contexto LLM é o “recorte de agora”.</p>
+    </div>
+    <div class="three">
+      <div class="panel">
+        <div class="dive-tag">1 · CASO DE USO</div>
+        <strong style="display:block;font-family:var(--font-display);margin-top:10px">Intenção de negócio</strong>
+        <p style="color:var(--muted);margin:8px 0 0">Pergunta ou agente com dono e política. Ex.: “avaliar risco de inadimplência do cliente X”. Persistente.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">2 · VÍNCULO</div>
+        <strong style="display:block;font-family:var(--font-display);margin-top:10px">Quais ativos entram</strong>
+        <p style="color:var(--muted);margin:8px 0 0">Associa Ativos de Dados certificados ao caso (obrigatório ou de apoio). Persistente — alimenta a descoberta.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">3 · CONTEXTO (L3)</div>
+        <strong style="display:block;font-family:var(--font-display);margin-top:10px">Recorte montado agora</strong>
+        <p style="color:var(--muted);margin:8px 0 0">Carga efêmera para o LLM/BI naquela tarefa. Não se cadastra como produto: a Camada de Contexto monta.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Conceito</th><th>Persiste?</th><th>Papel</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Caso de uso</strong></td><td>Sim</td><td>Intenção, dono, alçada e política do agente/BI</td></tr>
+          <tr><td><strong>Vínculo ativo ↔ caso</strong></td><td>Sim</td><td>Descoberta do que pode entrar no montador</td></tr>
+          <tr><td><strong>Contexto LLM (L3)</strong></td><td>Não</td><td>Payload da tarefa — nasce na hora da execução</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">No piloto, o cadastro do caso de uso pode ser leve (config no Conecta GB ou no Índice de Vínculos). O essencial é ter <strong>identidade estável</strong> — não abrir um produto pesado no dia 1.</div>
+    <div class="two">
+      <div class="panel">
+        <strong style="font-family:var(--font-display)">O que atrelamos</strong>
+        <p style="color:var(--muted);margin:8px 0 0">Caso de uso ↔ Ativos de Dados. Não “contexto ↔ contexto” como entidade permanente.</p>
+      </div>
+      <div class="panel">
+        <strong style="font-family:var(--font-display)">Para agentes</strong>
+        <p style="color:var(--muted);margin:8px 0 0">O caso agentico dispara a montagem: intenção → descoberta → política → carga L3 → Conecta GB.</p>
+      </div>
     </div>
   </div>`;
 }
@@ -1529,6 +1581,7 @@ function renderLinksHub(node) {
       <h2>${node.title}</h2>
       <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um Ativo de Dados (Asset) pertence — sem tag livre chamada apenas “contexto”.</p>
     </div>
+    <div class="callout neutral">No Vocabulário, <strong>Caso de uso → Contexto</strong> explica a intenção para o público geral. Aqui materializamos isso: o vínculo ativo↔caso alimenta a descoberta; o contexto L3 continua efêmero.</div>
     <div class="callout info">Domínio = Vínculo Ativo de Dados (Asset)↔Domínio → id_do_dominio. “Tag contexto” = Vínculo Ativo de Dados (Asset)↔Caso de uso → id_do_caso_de_uso / id_do_modelo. A carga da camada L3 continua efêmera.</div>
     <div class="two" style="margin-bottom:8px">
       <div class="panel"><strong style="font-family:var(--font-display)">Indicar</strong><p style="color:var(--muted);margin:8px 0 0">Curador associa o Ativo de Dados (Asset) a id_do_dominio (principal/secundário) e id_do_caso_de_uso (obrigatório/de apoio).</p></div>
