@@ -528,6 +528,56 @@
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
+  .gc-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .gc-step {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 14px 14px;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.04);
+  }
+  .gc-step .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+  .gc-step strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .gc-step p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+  .gc-step .map {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.78rem;
+    color: var(--accent-deep);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
   .fail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -647,7 +697,7 @@
   @media (max-width: 820px) {
     .topbar { padding: 12px 16px; flex-direction: column; align-items: flex-start; }
     .crumbs { max-width: 100%; justify-content: flex-start; }
-    .h-subs, .two, .three, .four, .stats { grid-template-columns: 1fr; }
+    .h-subs, .two, .three, .four, .stats, .gc-steps { grid-template-columns: 1fr; }
     .scene { padding: 20px 16px 32px; }
     .footer-bar { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
     h1 { max-width: 100%; }
@@ -690,13 +740,14 @@ const TREE = {
       id: "vocab",
       label: "Vocabulário",
       tag: "1",
-      blurb: "Comece aqui: domínio, subdomínio e contexto para o LLM.",
-      title: "Vocabulário, governança e programa",
+      blurb: "Comece aqui: domínio, GC e contexto para o LLM.",
+      title: "Vocabulário, GC e programa",
       render: renderVocabHub,
       children: [
         { id: "vocab-concepts", label: "3 conceitos", title: "Três conceitos que se confundem", render: renderVocabConcepts },
         { id: "vocab-hierarchy", label: "Hierarquia", title: "Hierarquia: do domínio à resposta", render: renderVocabHierarchy },
         { id: "vocab-gov", label: "Gestões", title: "Gestões transversais", render: renderVocabGov },
+        { id: "vocab-gc", label: "GC → Contexto", tag: "Ponte", blurb: "Gestão do Conhecimento alinhada à Camada de Contexto.", title: "Gestão do Conhecimento → Gestão de Contexto", render: renderVocabGc },
         { id: "vocab-program", label: "Programa", title: "Pessoas, processos, tecnologia e cultura", render: renderVocabProgram },
         { id: "vocab-pilot", label: "Piloto 90 dias", title: "Piloto e assertividade", render: renderVocabPilot },
       ],
@@ -821,7 +872,7 @@ function renderHome(node) {
     <div class="kicker">CoE Dados e IA · Camada de Contexto</div>
     <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
     <p class="lede">Quatro atos em sequência. Comece pelo Vocabulário e avance até os Contratos — cada card abre o próximo capítulo da história.</p>
-    <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID Único ancora PF · L2 calcula · L3 monta · Conecta GB executa.</div>
+    <div class="principle"><strong>Princípio:</strong> GC organiza o ciclo · Domínios ancoram ownership · SoTs certificam · L3 ativa o contexto certo · Conecta GB executa.</div>
     <div class="journey">
       <div class="journey-head">
         <h2>Jornada</h2>
@@ -838,8 +889,9 @@ function renderVocabHub(node) {
     <div class="section-head">
       <div class="kicker">Parte 1 · C1</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Clarificar conceitos, governar com gestões transversais e medir custo por decisão correta. Mergulhe em cada bloco.</p>
+      <p class="section-desc">Clarificar conceitos, conectar Gestão do Conhecimento à Camada de Contexto e medir custo por decisão correta.</p>
     </div>
+    <div class="callout info">A <strong>Gestão do Conhecimento</strong> é o ciclo organizacional; a <strong>Camada de Contexto</strong> é a ativação desse conhecimento para a tarefa do agente ou BI. Veja a ponte em <strong>GC → Contexto</strong>.</div>
     <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde contexto delimitado (DDD) com engenharia de contexto de LLMs.</div>
     ${diveCards(node)}
   </div>`;
@@ -933,13 +985,72 @@ function renderVocabGov() {
   </div>`;
 }
 
+function renderVocabGc() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário · Ponte</div>
+      <h2>Gestão do Conhecimento → Gestão de Contexto</h2>
+      <p class="section-desc">Mesmo objetivo clássico da GC — conhecimento certo, no momento certo — aplicado à decisão e aos agentes: a Camada de Contexto seleciona, governa e monta o recorte da tarefa.</p>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">GESTÃO DO CONHECIMENTO</div>
+        <p style="margin:10px 0 0;color:var(--muted)">Disciplina ampla: adquirir, armazenar, distribuir e utilizar conhecimento (tácito e explícito), com cultura, aprendizado e comunidades.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">CAMADA DE CONTEXTO</div>
+        <p style="margin:10px 0 0;color:var(--muted)">Ativação por tarefa: lê Fontes de Verdade certificadas, monta o payload em L3 e entrega ao Conecta GB / BI — custo por decisão correta.</p>
+      </div>
+    </div>
+    <div class="callout neutral">A Camada de Contexto <strong>não substitui</strong> a GC: ela <strong>operacionaliza</strong> a utilização governada do conhecimento explícito no prompt e na decisão.</div>
+    <div class="gc-steps">
+      <div class="gc-step">
+        <div class="n">1</div>
+        <strong>Adquirir</strong>
+        <p>Identificar e capturar o que a organização sabe e precisa saber.</p>
+        <div class="map">→ Domínios, Glossário, Indicadores, MDM, ID Único, Gestor de Tabelas</div>
+      </div>
+      <div class="gc-step">
+        <div class="n">2</div>
+        <strong>Armazenar</strong>
+        <p>Formar memória organizacional recuperável e confiável.</p>
+        <div class="map">→ SoTs certificados, Golden Record, histórico imutável, Índice de Vínculos</div>
+      </div>
+      <div class="gc-step">
+        <div class="n">3</div>
+        <strong>Distribuir</strong>
+        <p>Fazer o conhecimento circular para quem precisa, no canal certo.</p>
+        <div class="map">→ API / MCP, Conecta GB, canais de entrega do contexto</div>
+      </div>
+      <div class="gc-step">
+        <div class="n">4</div>
+        <strong>Utilizar</strong>
+        <p>Aplicar na decisão real — onde o valor aparece.</p>
+        <div class="map">→ Montador L3 → carga → resposta ancorada no LLM / BI</div>
+      </div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Etapa GC</th><th>Onde vive na arquitetura</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Aquisição / identificação</strong></td><td>L0–L1: patrimônio, mestres, identidade e significado governado</td></tr>
+          <tr><td><strong>Armazenamento / retenção</strong></td><td>Fontes de Verdade (SOT) e contratos de envelope do ativo</td></tr>
+          <tr><td><strong>Distribuição / compartilhamento</strong></td><td>Descoberta por vínculos + entrega API/MCP e agentes</td></tr>
+          <tr><td><strong>Utilização / aplicação</strong></td><td>L3 monta · L4 executa (Conecta GB) com citação e alçada</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
 function renderVocabProgram() {
   return `
   <div class="shell stack">
     <div class="section-head">
       <div class="kicker">Vocabulário</div>
       <h2>Programa</h2>
-      <p class="section-desc">Um processo de GC só engrena quando quatro bases caminham juntas: pessoas (engajamento e troca), processos (rotinas claras de registro e atualização), tecnologia (ferramentas que facilitam o acesso) e cultura (confiança e abertura para aprender com erros e acertos).</p>
+      <p class="section-desc">O ciclo de GC (adquirir → armazenar → distribuir → utilizar) só engrena quando quatro bases caminham juntas — e é nelas que a Camada de Contexto se sustenta no dia a dia.</p>
     </div>
     <div class="four">
       <div class="panel">
@@ -959,6 +1070,7 @@ function renderVocabProgram() {
         <p style="color:var(--muted);margin:8px 0 0">Confiança e abertura para aprender com erros e acertos — sem culpa na falha do contexto; melhoria contínua da assertividade.</p>
       </div>
     </div>
+    <div class="callout info">Sem essas bases, a ponte GC → Contexto vira só diagrama: o montador L3 precisa de donos, rotinas e confiança para consumir conhecimento certificado.</div>
   </div>`;
 }
 
