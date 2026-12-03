@@ -947,7 +947,236 @@
     font-size: 0.85rem;
   }
 
+  .topbar { position: relative; }
+  .progress {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: rgba(148, 163, 184, 0.22);
+  }
+  .progress > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #0284c7, #db2777);
+    transition: width 0.45s var(--ease);
+  }
+  .theme-toggle .icon-book { display: block; }
+
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ba-card {
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+  }
+  .ba-card.bad { border-color: rgba(219, 39, 119, 0.38); }
+  .ba-card.good { border-color: rgba(5, 150, 105, 0.42); }
+  .ba-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ba-card.bad .ba-label { color: var(--rose); }
+  .ba-card.good .ba-label { color: var(--ok); }
+  .bubble {
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+  .bubble.q { background: var(--accent-soft); color: var(--accent-deep); }
+  .bubble.a { background: var(--paper); border: 1px solid var(--line); color: var(--ink-soft); }
+  .bubble small { display: block; margin-top: 6px; color: var(--muted); font-size: 0.75rem; }
+
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .track-btn {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    color: var(--ink);
+    transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+  }
+  .track-btn:hover { transform: translateY(-2px); border-color: rgba(2, 132, 199, 0.5); box-shadow: var(--shadow); }
+  .track-btn b { display: block; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .track-btn span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+
+  .term {
+    border-bottom: 1px dotted var(--accent);
+    cursor: help;
+    position: relative;
+  }
+  .term:hover::after, .term:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    width: max-content;
+    max-width: 260px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    z-index: 30;
+    box-shadow: var(--shadow);
+  }
+
+  .scrim {
+    position: fixed; inset: 0;
+    background: rgba(2, 6, 23, 0.45);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 40;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(420px, 92vw);
+    background: var(--paper);
+    border-left: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transform: translateX(105%);
+    transition: transform 0.35s var(--ease);
+    z-index: 50;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .drawer-head button {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 1.3rem; cursor: pointer; line-height: 1;
+  }
+  .drawer-search { padding: 12px 18px 0; }
+  .drawer-search input, .field {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+  .drawer-list { overflow: auto; padding: 8px 18px 28px; }
+  .drawer-list dt { font-family: var(--font-display); font-weight: 700; margin-top: 14px; }
+  .drawer-list dd { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+  .sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; align-items: start; }
+  .sim-col { display: grid; gap: 10px; }
+  .asset-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-strong);
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .asset-row.off { opacity: 0.55; }
+  .asset-row.blocked { border-color: rgba(219, 39, 119, 0.45); }
+  .asset-row strong { display: block; font-family: var(--font-display); font-size: 0.88rem; }
+  .asset-row small { color: var(--muted); font-size: 0.76rem; }
+  .asset-row input { accent-color: var(--accent); width: 18px; height: 18px; }
+  .badge {
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.draft { background: var(--accent-2-soft); color: var(--rose); }
+  .badge.req { background: var(--accent-soft); color: var(--accent-deep); }
+  .badge.opt { background: var(--callout-neutral-bg); color: var(--muted); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn-ink); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface-strong); }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 7px 12px; cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.78rem;
+  }
+  .seg button.on { background: var(--accent); color: #fff; }
+  pre.code {
+    margin: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: #020617;
+    color: #e2e8f0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    overflow: auto;
+    max-height: 360px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  pre.code .k { color: #7dd3fc; }
+  pre.code .s { color: #fda4af; }
+  pre.code .n { color: #fcd34d; }
+  .sim-answer { border-radius: 14px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface-strong); }
+  .sim-answer p { margin: 8px 0 0; line-height: 1.5; font-size: 0.92rem; }
+  .sim-notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+  .sim-notes code { color: var(--rose); }
+
+  .rd-cell {
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+    border-radius: 10px;
+    padding: 6px 10px;
+    min-width: 66px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .rd-cell[data-v="sim"] { background: var(--ok-soft); color: var(--ok); border-color: rgba(5, 150, 105, 0.35); }
+  .rd-cell[data-v="parcial"] { background: var(--warn-soft); color: var(--warn-ink); border-color: rgba(217, 119, 6, 0.35); }
+  .rd-cell[data-v="nao"] { background: var(--accent-2-soft); color: var(--rose); border-color: rgba(219, 39, 119, 0.35); }
+  .meter { height: 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; }
+  .meter > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.4s var(--ease); }
+  .meter.ok > i { background: var(--ok); }
+  td.cell { text-align: center; padding: 6px; }
+  .gate {
+    border-radius: 16px;
+    padding: 16px;
+    background: linear-gradient(145deg, #0f172a, #0c4a6e);
+    color: #e2e8f0;
+  }
+  .gate b { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+  .gate span { font-size: 0.85rem; line-height: 1.4; opacity: 0.9; display: block; }
+  .tbl-wrap { overflow: auto; }
+  .status-open { color: var(--warn-ink); font-weight: 700; }
+  .status-ok { color: var(--ok); font-weight: 700; }
+
   @media (max-width: 820px) {
+    .ba, .sim { grid-template-columns: 1fr; }
     .topbar { padding: 12px 16px; flex-direction: column; align-items: flex-start; }
     .topbar-right { width: 100%; justify-content: space-between; }
     .crumbs { max-width: 100%; justify-content: flex-start; }
@@ -980,20 +1209,36 @@
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
           </svg>
         </button>
+        <button class="theme-toggle" id="glossToggle" type="button" aria-label="Abrir glossário" title="Glossário">
+          <svg class="icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+            <path d="M4 19V5.5M8 7h8M8 11h6"/>
+          </svg>
+        </button>
         <nav class="crumbs" id="crumbs" aria-label="Navegação recursiva"></nav>
       </div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
     </header>
 
     <main class="stage" id="stage"></main>
 
     <footer class="footer-bar">
-      <div class="hint">Esc · voltar · ← → navegar entre tópicos · clique para mergulhar</div>
+      <div class="hint" id="hint">Esc · subir nível · ← → anterior / próximo · clique para mergulhar</div>
       <div class="footer-actions">
-        <button class="btn btn-ghost" id="btnBack" type="button">Voltar</button>
-        <button class="btn btn-primary" id="btnHome" type="button">Início</button>
+        <button class="btn btn-ghost" id="btnPrev" type="button">← Anterior</button>
+        <button class="btn btn-ghost" id="btnBack" type="button">Subir nível</button>
+        <button class="btn btn-ghost" id="btnHome" type="button">Início</button>
+        <button class="btn btn-primary" id="btnNext" type="button">Próximo →</button>
       </div>
     </footer>
   </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Glossário">
+    <div class="drawer-head"><span>Glossário</span><button id="drawerClose" type="button" aria-label="Fechar glossário">×</button></div>
+    <div class="drawer-search"><input id="glossSearch" type="search" placeholder="Buscar termo…" autocomplete="off" /></div>
+    <dl class="drawer-list" id="glossList"></dl>
+  </aside>
 
 <script>
 /**
@@ -1010,17 +1255,17 @@ const TREE = {
       id: "vocab",
       label: "Vocabulário",
       tag: "1",
-      blurb: "Comece aqui: domínio, caso de uso e contexto para o LLM.",
+      blurb: "Comece aqui: o caso da loja, domínio, caso de uso e contexto.",
       title: "Vocabulário, GC e programa",
       render: renderVocabHub,
       children: [
+        { id: "vocab-case", label: "O caso do piloto", tag: "Fio condutor", blurb: "O produto não está na loja: onde encontrar e qual loja é a mais próxima?", title: "O caso do piloto: produto não encontrado na loja", render: renderVocabCase },
         { id: "vocab-concepts", label: "3 conceitos", title: "Três conceitos que se confundem", render: renderVocabConcepts },
         { id: "vocab-hierarchy", label: "Hierarquia", title: "Hierarquia: do domínio à resposta", render: renderVocabHierarchy },
         { id: "vocab-usecase", label: "Caso de uso → Contexto", tag: "Intenção", blurb: "A intenção de negócio vira vínculo e depois carga efêmera para o LLM.", title: "Caso de uso → Contexto", render: renderVocabUseCase },
         { id: "vocab-gov", label: "Gestões", title: "Gestões transversais", render: renderVocabGov },
         { id: "vocab-gc", label: "GC → Contexto", tag: "Ponte", blurb: "Gestão do Conhecimento alinhada à Camada de Contexto.", title: "Gestão do Conhecimento → Gestão de Contexto", render: renderVocabGc },
         { id: "vocab-program", label: "Programa", title: "Pessoas, processos, tecnologia e cultura", render: renderVocabProgram },
-        { id: "vocab-pilot", label: "Piloto 90 dias", title: "Piloto e assertividade", render: renderVocabPilot },
       ],
     },
     {
@@ -1033,6 +1278,7 @@ const TREE = {
       children: [
         { id: "arch-layers", label: "Camadas L0–L4", tag: "Espinha", blurb: "Espinha da arquitetura: do dado bruto à execução nos agentes.", title: "Camadas L0–L4", render: renderArchLayers },
         { id: "arch-montador", label: "Montador L3", tag: "Efêmero", blurb: "Como a carga de contexto nasce na hora da tarefa — e some depois.", title: "Como o montador L3 trabalha", render: renderArchMontador },
+        { id: "arch-simulador", label: "Simulador do montador", tag: "Interativo", blurb: "Ligue e desligue ativos e veja a carga e a resposta do caso da loja mudarem.", title: "Simulador: monte a carga de contexto do caso da loja", render: renderArchSimulador, mount: mountSimulador },
         {
           id: "arch-sot",
           label: "Mapa das Fontes (SOT)",
@@ -1081,8 +1327,51 @@ const TREE = {
         { id: "contracts-fail", label: "Falhas", title: "Códigos de falha", render: renderContractsFail },
       ],
     },
+    {
+      id: "decide",
+      label: "Decisões e piloto",
+      tag: "5",
+      blurb: "O que decidir, como provar valor em 90 dias e como saber se estamos prontos.",
+      title: "Decisões e piloto: do conceito à execução",
+      render: renderDecideHub,
+      children: [
+        { id: "dec-decisions", label: "Decisões em aberto", tag: "Decidir", blurb: "Escopo, frescor do estoque, definição de “disponível”, privacidade e tecnologia.", title: "Decisões para o piloto", render: renderDecisions },
+        { id: "pilot-plan", label: "Plano de 90 dias", tag: "Gates", blurb: "Três fases com entregas e um gate de decisão ao fim de cada uma.", title: "Plano do piloto em 90 dias", render: renderPilotPlan },
+        { id: "pilot-experiment", label: "Experimento com e sem", tag: "Provar", blurb: "Mesmas perguntas, com e sem a Camada de Contexto — e como medir a diferença.", title: "Experimento: com e sem Camada de Contexto", render: renderPilotExperiment },
+        { id: "pilot-readiness", label: "Prontidão dos ativos", tag: "Checklist", blurb: "O time preenche: cada ativo existe, tem dono, é certificado, vinculado e fresco?", title: "Prontidão dos ativos do caso da loja", render: renderPilotReadiness, mount: mountReadiness },
+        { id: "pilot-select", label: "Próximos casos de uso", tag: "Priorizar", blurb: "Como avaliar e priorizar novos casos de uso que surgirem.", title: "Como priorizar novos casos de uso", render: renderPilotSelect, mount: mountSelect },
+      ],
+    },
   ],
 };
+
+const ORDER = [];
+const PATHS = {};
+(function indexTree(node, trail) {
+  const p = trail.concat(node);
+  PATHS[node.id] = p;
+  ORDER.push(node.id);
+  (node.children || []).forEach(c => indexTree(c, p));
+})(TREE, []);
+
+const TRACKS = {
+  exec: {
+    label: "Trilha executiva",
+    meta: "7 telas · termina em decisões",
+    ids: ["home", "vocab-case", "vocab-usecase", "arch-montador", "arch-simulador", "dec-decisions", "pilot-plan", "pilot-experiment"],
+  },
+  business: {
+    label: "Trilha negócio e produto",
+    meta: "10 telas · conceitos e prioridades",
+    ids: ["home", "vocab-case", "vocab-concepts", "vocab-hierarchy", "vocab-usecase", "vocab-gc", "vocab-program", "pilot-select", "pilot-readiness", "pilot-plan", "dec-decisions"],
+  },
+  tech: {
+    label: "Trilha técnica",
+    meta: "15 telas · arquitetura e contratos",
+    ids: ["home", "arch-layers", "arch-montador", "arch-simulador", "arch-sot", "arch-delivery", "arch-flow", "links-model", "links-flow", "links-api", "links-mvp", "contracts-envelope", "contracts-order", "contracts-carga", "contracts-fail", "dec-decisions"],
+  },
+};
+let track = null;
 
 let path = [TREE];
 
@@ -1110,17 +1399,6 @@ function jumpTo(index) {
   path = path.slice(0, index + 1);
   paint("back");
 }
-function sibling(delta) {
-  if (path.length < 2) return;
-  const parent = path[path.length - 2];
-  const kids = parent.children || [];
-  const idx = kids.findIndex(k => k.id === current().id);
-  const next = kids[idx + delta];
-  if (!next) return;
-  path = path.slice(0, -1).concat(next);
-  paint(delta > 0 ? "forward" : "back");
-}
-
 function el(html) {
   const t = document.createElement("template");
   t.innerHTML = html.trim();
@@ -1143,12 +1421,28 @@ function renderHome(node) {
   <div class="shell hero">
     <div class="kicker">CoE Dados e IA · Camada de Contexto</div>
     <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
-    <p class="lede">Quatro atos em sequência. Comece pelo Vocabulário e avance até os Contratos — cada card abre o próximo capítulo da história.</p>
-    <div class="principle"><strong>Princípio:</strong> GC organiza o ciclo · Domínios ancoram ownership · SoTs certificam · L3 ativa o contexto certo · Conecta GB executa.</div>
+    <p class="lede">Um cliente procura um produto que a loja não tem. Veja como a Camada de Contexto transforma essa dúvida em uma resposta confiável — e o que decidir para provar isso em 90 dias.</p>
+    <div class="ba">
+      <div class="ba-card bad">
+        <div class="ba-label">Sem contexto governado</div>
+        <div class="bubble q">Atendente: “Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?”</div>
+        <div class="bubble a">Agente: “Provavelmente sim, costuma ter na loja do shopping.”<small>Sem fonte, sem estoque, sem distância — resposta inventada.</small></div>
+      </div>
+      <div class="ba-card good">
+        <div class="ba-label">Com a Camada de Contexto</div>
+        <div class="bubble q">Atendente: “Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?”</div>
+        <div class="bubble a">Agente: “Sim, em 3 lojas. A mais próxima é a Loja B (1,2 km, 4 un., atualizado há 15 min).”<small>Estoque, distância e definição de “disponível” certificados · exemplo ilustrativo</small></div>
+      </div>
+    </div>
+    <div class="principle"><strong>Princípio:</strong> a Gestão do Conhecimento organiza o ciclo · Domínios ancoram a responsabilidade · as Fontes de Verdade (SoTs) certificam · a camada L3 monta o contexto certo · o Conecta GB executa.</div>
     <div class="journey">
       <div class="journey-head">
-        <h2>Jornada</h2>
-        <p>Toque no ato 1 para começar.</p>
+        <h2>Escolha uma trilha</h2>
+        <p>Ou siga a jornada completa pelos cinco atos.</p>
+      </div>
+      <div class="tracks">
+        ${Object.entries(TRACKS).map(([k, t]) => `
+        <button class="track-btn" type="button" data-track="${k}"><b>${t.label}</b><span>${t.meta}</span></button>`).join("")}
       </div>
       ${diveCards(node)}
     </div>
@@ -1159,13 +1453,76 @@ function renderVocabHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Parte 1 · C1</div>
+      <div class="kicker">Ato 1 · Vocabulário</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Clarificar conceitos, ligar caso de uso à montagem do contexto e conectar Gestão do Conhecimento à Camada de Contexto.</p>
+      <p class="section-desc">Começamos pelo caso da loja e, a partir dele, fixamos o vocabulário: domínio, caso de uso, vínculo e contexto — e a ponte com a Gestão do Conhecimento.</p>
     </div>
-    <div class="callout info">O <strong>caso de uso</strong> define a intenção; o <strong>vínculo</strong> seleciona os ativos; a <strong>Camada de Contexto</strong> monta o recorte da tarefa. Veja em <strong>Caso de uso → Contexto</strong>.</div>
-    <div class="callout warn">Misturar Controladoria (domínio) com CR/CP como “contextos” confunde contexto delimitado (DDD) com engenharia de contexto de LLMs.</div>
+    <div class="callout info">O <strong>caso de uso</strong> define a intenção; o <strong>vínculo</strong> seleciona os ativos; o <strong>contexto</strong> é a carga montada, na hora, para a tarefa. Veja em <strong>Caso de uso → Contexto</strong>.</div>
+    <div class="callout warn">Neste material, <strong>“contexto” significa só a carga montada para uma tarefa (camada L3)</strong>. Domínio, caso de uso e vínculo têm nomes próprios — e nada disso é o “bounded context” do DDD.</div>
     ${diveCards(node)}
+  </div>`;
+}
+
+function renderVocabCase() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Vocabulário · Fio condutor</div>
+      <h2>O caso do piloto: o produto não está na loja</h2>
+      <p class="section-desc">Um único caso de uso, no domínio Consumidores, conduz toda a apresentação — do vocabulário aos contratos. Novos casos entram depois, pelo critério do ato 5.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-card bad">
+        <div class="ba-label">Hoje</div>
+        <div class="bubble q">Cliente: “Vocês têm o Hidratante X de 200 ml?”</div>
+        <div class="bubble a">Atendente: “Aqui acabou… não consigo ver se tem em outra loja.”<small>Sem consulta por sistema, o cliente sai sem alternativa — venda perdida (hipótese de valor).</small></div>
+      </div>
+      <div class="ba-card good">
+        <div class="ba-label">Com a Camada de Contexto</div>
+        <div class="bubble q">Atendente: “Tem em outra loja? Qual a mais próxima?”</div>
+        <div class="bubble a">Agente: “Sim, em 3 lojas. A mais próxima é a Loja B (1,2 km, 4 un., atualizado há 15 min).”<small>Exemplo ilustrativo — nomes e números fictícios.</small></div>
+      </div>
+    </div>
+    <div class="three">
+      <div class="panel"><div class="dive-tag">1 · EXISTE?</div><p style="margin:10px 0 0;color:var(--muted)">O produto procurado existe em alguma outra loja da rede, com estoque disponível?</p></div>
+      <div class="panel"><div class="dive-tag">2 · ONDE?</div><p style="margin:10px 0 0;color:var(--muted)">Em quais lojas, e com quantas unidades?</p></div>
+      <div class="panel"><div class="dive-tag">3 · QUAL A MAIS PRÓXIMA?</div><p style="margin:10px 0 0;color:var(--muted)">Qual dessas lojas fica mais perto da loja onde o atendente está?</p></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">QUEM É QUEM</div>
+        <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
+          <li><strong style="color:var(--ink)">Usuário:</strong> atendente de loja.</li>
+          <li><strong style="color:var(--ink)">Beneficiário:</strong> cliente atendido.</li>
+          <li><strong style="color:var(--ink)">Domínio:</strong> Consumidores.</li>
+          <li><strong style="color:var(--ink)">Certificação dos ativos:</strong> Curadoria de Engenharia Semântica.</li>
+          <li><strong style="color:var(--ink)">Dono do caso (área de negócio):</strong> a confirmar.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">ESCOPO DO PILOTO</div>
+        <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
+          <li><strong style="color:var(--ink)">Dentro:</strong> consultar existência, lojas, quantidades e a loja mais próxima (somente leitura).</li>
+          <li><strong style="color:var(--ink)">Fora:</strong> reservar, transferir ou vender entre lojas; recomendar produto substituto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info"><strong>Por que não basta uma API de estoque?</strong> Ela diz “quanto tem”. A Camada de Contexto garante o <em>significado</em>: qual produto (variações, EAN/SKU), o que é “disponível”, quais lojas podem ser indicadas, qual distância e com que frescor — e entrega isso, de forma citável, a um agente.</div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">ATIVOS CANDIDATOS · HIPÓTESE A VALIDAR NO D1–30</div>
+      <table>
+        <thead><tr><th>Ativo</th><th>Fonte provável</th><th>Papel no caso</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Termo “Disponibilidade”</strong></td><td>Glossário</td><td>Define “disponível” (físico, reservado, avariado)</td></tr>
+          <tr><td><strong>Produto</strong></td><td>Mestre de Produto (MDM ou cadastro — a confirmar)</td><td>Identifica o produto (EAN/SKU, variações)</td></tr>
+          <tr><td><strong>Loja</strong></td><td>Mestre de Loja (a confirmar)</td><td>Cadastro e localização</td></tr>
+          <tr><td><strong>Estoque por loja</strong></td><td>Sistema de estoque / BigQuery</td><td>Quantidade e data da informação</td></tr>
+          <tr><td><strong>Distância entre lojas</strong></td><td>Camada semântica L2</td><td>Ordena “a mais próxima”</td></tr>
+          <tr><td><strong>Quais lojas indicar</strong></td><td>Conecta GB (alçada)</td><td>Regra de exibição</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><strong>Maior risco:</strong> o frescor do estoque. Se a informação chega em lote diário, o atendente pode indicar uma loja que já vendeu o último item. Essa é a decisão nº 2 do ato 5.</div>
   </div>`;
 }
 
@@ -1175,21 +1532,22 @@ function renderVocabConcepts() {
     <div class="section-head">
       <div class="kicker">Vocabulário</div>
       <h2>Três conceitos que se confundem</h2>
+      <p class="section-desc">Exemplos do caso da loja, no domínio Consumidores.</p>
     </div>
-    <div class="panel">
+    <div class="panel tbl-wrap">
       <table>
-        <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo</th></tr></thead>
+        <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo da loja</th></tr></thead>
         <tbody>
-          <tr><td><strong>Domínio de dados</strong></td><td>Jornada de negócio ou produto com ownership claro (DD + Curador); organiza o patrimônio sem duplicar o Ativo de Dados (Asset)</td><td>Consumidores / Finanças</td></tr>
-          <tr><td><strong>Subdomínio / produto de dados</strong></td><td>Parte coesa do domínio, com modelo próprio (neste ciclo o Gestor de Domínios opera sem subdomínio)</td><td>Contas a receber, Contas a pagar</td></tr>
-          <tr><td><strong>Contexto (para o LLM)</strong></td><td>Recorte montado para uma tarefa do modelo a partir de Fontes de Verdade (SOT) certificadas</td><td>Títulos do cliente X + definição + pergunta</td></tr>
+          <tr><td><strong>Domínio de dados</strong></td><td>Jornada de negócio ou produto com responsável claro (dono do domínio + curador); organiza o patrimônio sem duplicar o Ativo de Dados (Asset)</td><td>Consumidores</td></tr>
+          <tr><td><strong>Subdomínio / produto de dados</strong></td><td>Parte coesa do domínio, com modelo próprio (neste ciclo o Gestor de Domínios opera sem subdomínio)</td><td>Atendimento em loja (ilustrativo; fora do piloto)</td></tr>
+          <tr><td><strong>Contexto</strong></td><td>Carga montada, na hora, para uma tarefa a partir de Fontes de Verdade (SoTs) certificadas</td><td>Produto + lojas com estoque + definição de “disponível” + a pergunta do atendente</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout neutral">Na descoberta de Ativos de Dados (Assets), “contexto” operacionaliza-se como <strong>caso de uso / modelo</strong>. A carga L3 continua efêmera — detalhe em <strong>Caso de uso → Contexto</strong>. O Domínio de Dados é a âncora de ownership — não uma tag livre.</div>
+    <div class="callout neutral">Três palavras, três papéis: o <strong>caso de uso</strong> é a intenção (persistente), o <strong>vínculo</strong> escolhe os ativos (persistente) e o <strong>contexto</strong> é a carga montada (efêmera). Detalhe em <strong>Caso de uso → Contexto</strong>.</div>
     <div class="two">
-      <div class="panel"><strong style="font-family:var(--font-display)">Risco de inadimplência</strong><p style="color:var(--muted);margin:8px 0 0">Domínio Controladoria · Sub CR · Contexto = títulos + definição + pergunta. Sem definição governada, o modelo inventa o critério.</p></div>
-      <div class="panel"><strong style="font-family:var(--font-display)">Fluxo de caixa</strong><p style="color:var(--muted);margin:8px 0 0">Mesma empresa = cliente em CR e fornecedor em CP. contexto delimitados diferentes, mestres compartilhados.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Disponibilidade na loja</strong><p style="color:var(--muted);margin:8px 0 0">Domínio Consumidores · contexto = produto + estoque por loja + distância + a pergunta. Sem uma definição governada de “disponível”, o modelo inventa o critério.</p></div>
+      <div class="panel"><strong style="font-family:var(--font-display)">Mesmos mestres, outra tarefa</strong><p style="color:var(--muted);margin:8px 0 0">Produto e Loja servem a outras tarefas (por exemplo, planejamento de reposição — futuro). Mesmos mestres, outra carga de contexto.</p></div>
     </div>
   </div>`;
 }
@@ -1210,29 +1568,29 @@ function renderVocabHierarchy() {
       </div>
       <div class="hierarchy">
         <div class="h-domain">
-          <strong>Domínio · Finanças / Controladoria</strong>
-          <span>Define o vocabulário oficial (o que é inadimplência, DSO, PDD).</span>
+          <strong>Domínio · Consumidores</strong>
+          <span>Define o vocabulário oficial (o que é “produto”, “loja” e “disponível”).</span>
         </div>
         <div class="h-subs">
           <div class="h-sub">
-            <strong>Subdomínio · Contas a receber</strong>
-            <span>Títulos, vencimentos, histórico de pagamento. “Cliente” = quem me deve.</span>
+            <strong>Subdomínio · Atendimento em loja (ilustrativo)</strong>
+            <span>Consulta de produto, estoque e lojas. “Disponível” = pronto para venda.</span>
           </div>
           <div class="h-sub">
-            <strong>Subdomínio · Contas a pagar</strong>
-            <span>Obrigações e fornecedores. “Fornecedor” = a quem eu devo.</span>
+            <strong>Subdomínio · Relacionamento e identidade (ilustrativo)</strong>
+            <span>Cadastro do consumidor e ID Único, quando o cliente é identificado.</span>
           </div>
         </div>
         <div class="h-ctx">
-          <strong>Contexto montado para o LLM</strong>
-          <span>Só o recorte necessário à tarefa: Ativos de Dados (Assets) certificados, definição oficial, política e a pergunta do usuário.</span>
+          <strong>Contexto: a carga montada para a tarefa</strong>
+          <span>Só o recorte necessário: Produto, Loja, Estoque e distância certificados, a definição de “disponível”, a política e a pergunta do atendente.</span>
         </div>
         <div class="h-answer">
           <strong>Resposta do modelo</strong>
-          <span>Decisão ou recomendação ancorada em dados e regras da empresa — não em suposições.</span>
+          <span>“Sim, em 3 lojas; a mais próxima é a Loja B (1,2 km, 4 un.).” Ancorada em dados e regras da empresa — não em suposições.</span>
         </div>
       </div>
-      <p class="hierarchy-note">Material aprimorado a partir do share Claude “Domínios de dados e contexto em finanças”, integrado ao contexto do Gestor de Indicadores (gb dados).</p>
+      <p class="hierarchy-note">No piloto, o Gestor de Domínios opera sem subdomínio; os subdomínios acima são ilustrativos. Exemplo com dados fictícios.</p>
     </div>
     <div class="callout neutral">O próximo passo didático: o <strong>caso de uso</strong> é a intenção que dispara essa montagem — não um “contexto” cadastrado como produto.</div>
   </div>`;
@@ -1244,32 +1602,32 @@ function renderVocabUseCase() {
     <div class="section-head">
       <div class="kicker">Vocabulário · Intenção</div>
       <h2>Caso de uso → Contexto</h2>
-      <p class="section-desc">Para o público geral: o caso de uso é o “porquê”; o vínculo escolhe o “com o quê”; o contexto LLM é o “recorte de agora”.</p>
+      <p class="section-desc">O caso de uso é o “porquê”; o vínculo escolhe o “com o quê”; o contexto é o “recorte de agora”.</p>
     </div>
     <div class="three">
       <div class="panel">
         <div class="dive-tag">1 · CASO DE USO</div>
         <strong style="display:block;font-family:var(--font-display);margin-top:10px">Intenção de negócio</strong>
-        <p style="color:var(--muted);margin:8px 0 0">Pergunta ou agente com dono e política. Ex.: “avaliar risco de inadimplência do cliente X”. Persistente.</p>
+        <p style="color:var(--muted);margin:8px 0 0">Pergunta ou agente com dono e política. Ex.: “consultar a disponibilidade do produto nas outras lojas”. Persistente.</p>
       </div>
       <div class="panel">
         <div class="dive-tag">2 · VÍNCULO</div>
         <strong style="display:block;font-family:var(--font-display);margin-top:10px">Quais ativos entram</strong>
-        <p style="color:var(--muted);margin:8px 0 0">Associa Ativos de Dados certificados ao caso (obrigatório ou de apoio). Persistente — alimenta a descoberta.</p>
+        <p style="color:var(--muted);margin:8px 0 0">Associa ao caso os ativos certificados: termo “Disponibilidade”, Produto, Loja, Estoque, distância. Persistente — alimenta a descoberta.</p>
       </div>
       <div class="panel">
         <div class="dive-tag">3 · CONTEXTO (L3)</div>
         <strong style="display:block;font-family:var(--font-display);margin-top:10px">Recorte montado agora</strong>
-        <p style="color:var(--muted);margin:8px 0 0">Carga efêmera para o LLM/BI naquela tarefa. Não se cadastra como produto: a Camada de Contexto monta.</p>
+        <p style="color:var(--muted);margin:8px 0 0">Carga efêmera para aquela pergunta, naquela loja. Não se cadastra como produto: a Camada de Contexto monta.</p>
       </div>
     </div>
-    <div class="panel">
+    <div class="panel tbl-wrap">
       <table>
         <thead><tr><th>Conceito</th><th>Persiste?</th><th>Papel</th></tr></thead>
         <tbody>
-          <tr><td><strong>Caso de uso</strong></td><td>Sim</td><td>Intenção, dono, alçada e política do agente/BI</td></tr>
+          <tr><td><strong>Caso de uso</strong></td><td>Sim</td><td>Intenção, dono, alçada e política do agente ou do BI</td></tr>
           <tr><td><strong>Vínculo ativo ↔ caso</strong></td><td>Sim</td><td>Descoberta do que pode entrar no montador</td></tr>
-          <tr><td><strong>Contexto LLM (L3)</strong></td><td>Não</td><td>Payload da tarefa — nasce na hora da execução</td></tr>
+          <tr><td><strong>Contexto (L3)</strong></td><td>Não</td><td>Carga da tarefa — nasce na hora da execução</td></tr>
         </tbody>
       </table>
     </div>
@@ -1296,10 +1654,10 @@ function renderVocabGov() {
     </div>
     <div class="panel">
       <table>
-        <thead><tr><th>Gestão</th><th>Domínio</th><th>Subdomínio</th><th>Contexto para o LLM</th></tr></thead>
+        <thead><tr><th>Gestão</th><th>Domínio</th><th>Subdomínio (ilustrativo)</th><th>Contexto (carga L3)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Dados mestres (MDM)</strong></td><td>Golden Record na origem (EBX)</td><td>CR e CP consomem a mesma verdade</td><td>Entidade certa no prompt</td></tr>
-          <tr><td><strong>Indicadores</strong></td><td>Fórmula e homologação oficiais</td><td>Origens e consumidores rastreados</td><td>Definição governada no contexto</td></tr>
+          <tr><td><strong>Dados mestres (MDM)</strong></td><td>Golden Record na origem (EBX)</td><td>Atendimento e reposição consomem o mesmo Produto e a mesma Loja</td><td>Produto e loja certos na carga</td></tr>
+          <tr><td><strong>Indicadores</strong></td><td>Fórmula e homologação oficiais</td><td>Origens e consumidores rastreados</td><td>Definição governada na carga (ex.: ruptura, quando houver)</td></tr>
           <tr><td><strong>Metadados / Domínios</strong></td><td>Vocabulário, donos e tagueamento</td><td>Documentação padrão por jornada</td><td>Descoberta e citação confiável</td></tr>
         </tbody>
       </table>
@@ -1322,7 +1680,7 @@ function renderVocabGc() {
       </div>
       <div class="panel">
         <div class="dive-tag">CAMADA DE CONTEXTO</div>
-        <p style="margin:10px 0 0;color:var(--muted)">Ativação por tarefa: lê Fontes de Verdade certificadas, monta o payload em L3 e entrega ao Conecta GB / BI — custo por decisão correta.</p>
+        <p style="margin:10px 0 0;color:var(--muted)">Ativação por tarefa: lê Fontes de Verdade certificadas, monta a carga de contexto em L3 e entrega ao Conecta GB / BI — custo por decisão correta.</p>
       </div>
     </div>
     <div class="callout neutral">A Camada de Contexto <strong>não substitui</strong> a GC: ela <strong>operacionaliza</strong> a utilização governada do conhecimento explícito no prompt e na decisão.</div>
@@ -1396,43 +1754,299 @@ function renderVocabProgram() {
   </div>`;
 }
 
-function renderVocabPilot() {
+function renderDecideHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Vocabulário</div>
-      <h2>Piloto e assertividade</h2>
-      <p class="section-desc">Custo/decisão = inferência + infra + revisão + erro esperado. Indicador: custo total ÷ decisões corretas.</p>
+      <div class="kicker">Ato 5 · Decisões e piloto</div>
+      <h2>${node.title}</h2>
+      <p class="section-desc">Do conceito à execução: o que o time precisa decidir, como provar valor em 90 dias com o caso da loja e como saber se os ativos estão prontos.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>D1–30</b><span>Baseline: 1 domínio + 1 caso, medir, conjunto de referência (golden set)</span></div>
-      <div class="stat"><b>D31–60</b><span>Certificar + vincular ativos ao use_case + montador</span></div>
-      <div class="stat"><b>D61–90</b><span>Provar custo/decisão e business case</span></div>
+    <div class="callout info"><strong>Quem decide:</strong> o time multidisciplinar, endereçado pela Curadoria de Engenharia Semântica. Esta página organiza as decisões, as opções e uma recomendação para cada uma — o time confirma ou ajusta.</div>
+    <div class="three">
+      <div class="gate"><b>Gate 1 · D30</b><span>Ativos avaliados, definição de “disponível” e SLA de frescor acordados, baseline medido.</span></div>
+      <div class="gate"><b>Gate 2 · D60</b><span>Ativos certificados e vinculados; montador responde ao conjunto de referência.</span></div>
+      <div class="gate"><b>Gate 3 · D90</b><span>Resultado do experimento com e sem contexto: escalar, ajustar ou parar.</span></div>
     </div>
-    <div class="panel">
+    ${diveCards(node)}
+  </div>`;
+}
+
+function renderDecisions() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Decisões</div>
+      <h2>Decisões para o piloto</h2>
+      <p class="section-desc">Cada linha tem opções e uma recomendação inicial. As recomendações são propostas — o time multidisciplinar decide.</p>
+    </div>
+    <div class="panel tbl-wrap">
       <table>
-        <thead><tr><th>Indicador</th><th>Por que importa</th></tr></thead>
+        <thead><tr><th>#</th><th>Decisão</th><th>Opções</th><th>Recomendação inicial</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Acurácia no conjunto de referência (golden set)</td><td>Detecta regressão</td></tr>
-          <tr><td>% respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
-          <tr><td>% contexto de Ativos de Dados (Assets) certificados</td><td>Qualidade da entrada</td></tr>
-          <tr><td>Taxa de escalonamento humano</td><td>Custo de revisão</td></tr>
-          <tr><td>Taxa de correção</td><td>Aprendizado pós-incidente</td></tr>
+          <tr><td>1</td><td><strong>Escopo</strong></td><td>Somente consulta · incluir reserva/transferência</td><td>Somente consulta (leitura) no piloto</td><td class="status-open">Aberta</td></tr>
+          <tr><td>2</td><td><strong>Frescor do estoque</strong></td><td>Lote diário com aviso · carga incremental · consulta ao vivo à API do sistema de estoque</td><td>Definir com a operação o acordo de frescor (SLA). Hipótese: estoque exige atualização muito mais frequente que 1 dia; o restante pode seguir em lote</td><td class="status-open">Aberta · crítica</td></tr>
+          <tr><td>3</td><td><strong>Definição de “disponível”</strong></td><td>Físico · físico menos reservado · incluir em trânsito</td><td>Termo certificado no Glossário antes do D31</td><td class="status-open">Aberta</td></tr>
+          <tr><td>4</td><td><strong>Identidade do produto</strong></td><td>Mestre existente (MDM ou cadastro) · novo mestre</td><td>Reaproveitar o mestre existente; sinônimos e variações no Glossário; produto ambíguo vira pergunta ao atendente</td><td class="status-open">Aberta</td></tr>
+          <tr><td>5</td><td><strong>“Mais próxima”</strong></td><td>Distância em linha reta · tempo de deslocamento</td><td>Linha reta no piloto, a partir da loja do atendente</td><td class="status-open">Aberta</td></tr>
+          <tr><td>6</td><td><strong>Registro e privacidade (LGPD)</strong></td><td>Guardar a carga completa · guardar só referências e hash · não guardar</td><td>Referências e hash para auditoria; carga completa apenas em amostra com retenção curta. O caso básico não usa dado pessoal do cliente</td><td class="status-open">Aberta</td></tr>
+          <tr><td>7</td><td><strong>Tecnologia do montador</strong></td><td>Construir · adotar plataforma de mercado · híbrido</td><td>Construir o mínimo para o piloto, reaproveitando Conecta GB e o Índice de Vínculos; reavaliar construir × comprar no D61–90 com dados reais</td><td class="status-open">Aberta</td></tr>
+          <tr><td>8</td><td><strong>Metas e critério de parada</strong></td><td>Metas fixas agora · calibradas após o baseline</td><td>Calibrar no Gate 1 e congelar; parar se não houver ganho sobre o controle ou se o frescor for inviável</td><td class="status-open">Aberta</td></tr>
+          <tr><td>9</td><td><strong>Governança da decisão</strong></td><td>—</td><td>Time multidisciplinar, endereçado pela Curadoria de Engenharia Semântica</td><td class="status-ok">Definida</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="callout warn"><strong>A decisão nº 2 pode mudar o desenho.</strong> Se o estoque precisar ser consultado ao vivo, o montador chama a API do sistema de estoque no momento da tarefa (em vez de ler só o BigQuery em lote). O restante da arquitetura não muda.</div>
   </div>`;
+}
+
+function renderPilotPlan() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Piloto</div>
+      <h2>Plano do piloto em 90 dias</h2>
+      <p class="section-desc">Um domínio (Consumidores), um caso de uso (produto não encontrado na loja). Cada fase termina em um gate de decisão.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>D1–30</b><span>Baseline e prontidão: mapear os ativos, definir “disponível” e o SLA de frescor, montar o conjunto de referência e medir o processo atual.</span></div>
+      <div class="stat"><b>D31–60</b><span>Certificar e vincular os ativos ao caso; montador mínimo respondendo ao conjunto de referência.</span></div>
+      <div class="stat"><b>D61–90</b><span>Experimento com e sem Camada de Contexto em lojas piloto; custo por decisão correta e decisão de escalar.</span></div>
+    </div>
+    <div class="panel tbl-wrap">
+      <table>
+        <thead><tr><th>Gate</th><th>Perguntas que ele responde</th><th>Evidência exigida</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gate 1 · D30</strong></td><td>Os ativos existem e são utilizáveis? O frescor é viável?</td><td>Checklist de prontidão preenchido; SLA de frescor acordado; conjunto de referência aprovado; baseline do processo atual</td></tr>
+          <tr><td><strong>Gate 2 · D60</strong></td><td>O montador entrega a carga certa, só com ativos certificados?</td><td>Ativos certificados e vinculados; respostas do conjunto de referência com fonte citada; falhas tratadas</td></tr>
+          <tr><td><strong>Gate 3 · D90</strong></td><td>A Camada de Contexto melhora a decisão do atendente a um custo aceitável?</td><td>Resultado do experimento com e sem contexto; custo por decisão correta; recomendação: escalar, ajustar ou parar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">CUSTO POR DECISÃO CORRETA</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">(inferência + infraestrutura + revisão humana + custo esperado do erro) ÷ número de decisões corretas.</p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">SE O PILOTO FOR BEM</div>
+        <p style="margin:10px 0 0;color:var(--muted);line-height:1.5">Novos casos de uso reaproveitam Produto, Loja, Glossário e o montador. O ato “Próximos casos de uso” mostra como priorizá-los.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPilotExperiment() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Piloto</div>
+      <h2>Experimento: com e sem Camada de Contexto</h2>
+      <p class="section-desc">O valor se prova comparando. As mesmas perguntas rodam nos dois cenários, e a diferença é o que a Camada de Contexto agrega.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-card bad"><div class="ba-label">Controle · sem Camada de Contexto</div><p style="margin:8px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5">Mesmo modelo de linguagem e mesmas perguntas, sem descoberta de ativos, sem definições certificadas e sem montador.</p></div>
+      <div class="ba-card good"><div class="ba-label">Tratamento · com Camada de Contexto</div><p style="margin:8px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5">Mesmo modelo e mesmas perguntas, com descoberta por caso de uso, ativos certificados e carga montada pelo L3.</p></div>
+    </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">CONJUNTO DE REFERÊNCIA (GOLDEN SET) · TIPOS DE PERGUNTA</div>
+      <table>
+        <thead><tr><th>Tipo</th><th>Exemplo</th><th>Resposta correta</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Existência</strong></td><td>“Tem o produto X em outra loja?”</td><td>Sim ou não, conforme o estoque</td></tr>
+          <tr><td><strong>Localização</strong></td><td>“Quais lojas têm o produto X e quantas unidades?”</td><td>Lista correta de lojas e quantidades</td></tr>
+          <tr><td><strong>Proximidade</strong></td><td>“Qual a loja mais próxima com o produto X?”</td><td>A loja certa, a partir da loja do atendente</td></tr>
+          <tr><td><strong>Ambíguo</strong></td><td>“Tem o hidratante?” (vários tamanhos)</td><td>Pede esclarecimento ao atendente</td></tr>
+          <tr><td><strong>Inexistente</strong></td><td>Produto descontinuado ou sem cadastro</td><td>Diz que não encontrou — sem inventar</td></tr>
+          <tr><td><strong>Estoque antigo</strong></td><td>Informação além do acordo de frescor</td><td>Responde com ressalva ou escala</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">MÉTRICAS · METAS CALIBRADAS NO GATE 1</div>
+      <table>
+        <thead><tr><th>Métrica</th><th>Por que importa</th></tr></thead>
+        <tbody>
+          <tr><td>Acurácia no conjunto de referência (golden set)</td><td>Detecta regressão e compara os dois cenários</td></tr>
+          <tr><td>Lojas indicadas corretamente (existência, quantidade e proximidade)</td><td>É o resultado que o atendente usa</td></tr>
+          <tr><td>% de respostas com fonte citada</td><td>Confiança e auditabilidade</td></tr>
+          <tr><td>Respostas inventadas em casos sem dado</td><td>Mede se o contexto evita alucinação</td></tr>
+          <tr><td>Idade do estoque citado × acordo de frescor</td><td>Risco de indicar loja sem o produto</td></tr>
+          <tr><td>% de contexto montado só com ativos certificados</td><td>Qualidade da entrada</td></tr>
+          <tr><td>Taxa de escalonamento para humano</td><td>Custo de revisão</td></tr>
+          <tr><td>Custo por decisão correta</td><td>Business case do piloto</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">Resultado de negócio (venda recuperada, tempo de atendimento) precisa de instrumentação nas lojas piloto. Decidir no Gate 1 se será medido no D61–90 ou apenas estimado.</div>
+  </div>`;
+}
+
+const RD_ASSETS = [
+  { id: "termo", name: "Termo “Disponibilidade”", src: "Glossário", req: true },
+  { id: "produto", name: "Produto (EAN/SKU, variações)", src: "Mestre de Produto", req: true },
+  { id: "loja", name: "Loja (cadastro e localização)", src: "Mestre de Loja", req: true },
+  { id: "estoque", name: "Estoque por loja", src: "Sistema de estoque / BigQuery", req: true },
+  { id: "distancia", name: "Distância entre lojas", src: "Camada semântica L2", req: true },
+  { id: "politica", name: "Quais lojas indicar", src: "Conecta GB (alçada)", req: false },
+  { id: "idunico", name: "ID Único (cliente identificado)", src: "ID Único", req: false },
+];
+const RD_CRITERIA = [
+  { id: "existe", label: "Existe" },
+  { id: "dono", label: "Tem dono" },
+  { id: "cert", label: "Certificado" },
+  { id: "vinc", label: "Vinculado ao caso" },
+  { id: "fresco", label: "Frescor adequado" },
+];
+const RD_KEY = "cl-readiness-v1";
+const RD_CYCLE = ["", "sim", "parcial", "nao"];
+const RD_LABEL = { "": "?", sim: "Sim", parcial: "Parcial", nao: "Não" };
+function rdLoad() {
+  try { return JSON.parse(localStorage.getItem(RD_KEY)) || {}; } catch (_) { return {}; }
+}
+
+function renderPilotReadiness() {
+  const st = rdLoad();
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Piloto</div>
+      <h2>Prontidão dos ativos do caso da loja</h2>
+      <p class="section-desc">Checklist para o time preencher no D1–30. Clique em cada célula para alternar entre ? · Sim · Parcial · Não. As respostas ficam salvas neste navegador.</p>
+    </div>
+    <div class="panel tbl-wrap">
+      <table>
+        <thead><tr><th>Ativo</th>${RD_CRITERIA.map(c => `<th style="text-align:center">${c.label}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${RD_ASSETS.map(a => `
+          <tr>
+            <td><strong>${a.name}</strong><br><small style="color:var(--muted)">${a.src} · ${a.req ? "obrigatório" : "de apoio"}</small></td>
+            ${RD_CRITERIA.map(c => `<td class="cell"><button class="rd-cell" type="button" data-asset="${a.id}" data-crit="${c.id}" data-v="${st[a.id + ":" + c.id] || ""}">${RD_LABEL[st[a.id + ":" + c.id] || ""]}</button></td>`).join("")}
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="dive-tag">AVALIAÇÃO (OBRIGATÓRIOS)</div>
+        <div class="meter" style="margin-top:12px"><i id="rdEval"></i></div>
+        <p id="rdEvalTxt" style="margin:8px 0 0;color:var(--muted);font-size:.88rem"></p>
+      </div>
+      <div class="panel">
+        <div class="dive-tag">PRONTIDÃO DO QUE FOI AVALIADO</div>
+        <div class="meter" id="rdReadyMeter" style="margin-top:12px"><i id="rdReady"></i></div>
+        <p id="rdReadyTxt" style="margin:8px 0 0;color:var(--muted);font-size:.88rem"></p>
+      </div>
+    </div>
+    <div class="callout info" id="rdVerdict"></div>
+    <div><button class="btn btn-ghost" id="rdReset" type="button">Limpar checklist</button></div>
+  </div>`;
+}
+
+function mountReadiness(root) {
+  const reqIds = RD_ASSETS.filter(a => a.req).map(a => a.id);
+  function refresh() {
+    const st = rdLoad();
+    const total = reqIds.length * RD_CRITERIA.length;
+    let answered = 0, score = 0;
+    const blockers = [];
+    reqIds.forEach(id => {
+      let no = false;
+      RD_CRITERIA.forEach(c => {
+        const v = st[id + ":" + c.id] || "";
+        if (v) answered += 1;
+        if (v === "sim") score += 1;
+        if (v === "parcial") score += 0.5;
+        if (v === "nao") no = true;
+      });
+      if (no) blockers.push(RD_ASSETS.find(a => a.id === id).name);
+    });
+    const evalPct = Math.round((answered / total) * 100);
+    const readyPct = answered ? Math.round((score / answered) * 100) : 0;
+    root.querySelector("#rdEval").style.width = evalPct + "%";
+    root.querySelector("#rdEvalTxt").textContent = answered + " de " + total + " células avaliadas (" + evalPct + "%).";
+    root.querySelector("#rdReady").style.width = readyPct + "%";
+    root.querySelector("#rdReadyTxt").textContent = answered ? readyPct + "% de prontidão entre as células avaliadas." : "Preencha o checklist para ver a prontidão.";
+    root.querySelector("#rdReadyMeter").classList.toggle("ok", readyPct >= 80 && answered === total);
+    const v = root.querySelector("#rdVerdict");
+    if (answered < total) v.innerHTML = "<strong>Recomendação para o Gate 1:</strong> avalie todas as células dos ativos obrigatórios antes de decidir. Faltam " + (total - answered) + ".";
+    else if (blockers.length) v.innerHTML = "<strong>Recomendação para o Gate 1:</strong> há bloqueios em <strong>" + blockers.join(", ") + "</strong>. Defina plano de ação e responsável antes do D31.";
+    else v.innerHTML = "<strong>Recomendação para o Gate 1:</strong> sem bloqueios nos obrigatórios. Onde houver “Parcial”, registre o plano para fechar até o Gate 2.";
+  }
+  root.querySelectorAll(".rd-cell").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const st = rdLoad();
+      const key = btn.dataset.asset + ":" + btn.dataset.crit;
+      const next = RD_CYCLE[(RD_CYCLE.indexOf(st[key] || "") + 1) % RD_CYCLE.length];
+      if (next) st[key] = next; else delete st[key];
+      try { localStorage.setItem(RD_KEY, JSON.stringify(st)); } catch (_) {}
+      btn.dataset.v = next;
+      btn.textContent = RD_LABEL[next];
+      refresh();
+    });
+  });
+  root.querySelector("#rdReset").addEventListener("click", () => {
+    try { localStorage.removeItem(RD_KEY); } catch (_) {}
+    root.querySelectorAll(".rd-cell").forEach(b => { b.dataset.v = ""; b.textContent = "?"; });
+    refresh();
+  });
+  refresh();
+}
+
+function renderPilotSelect() {
+  const opts = [1, 2, 3, 4, 5].map(n => `<option value="${n}"${n === 3 ? " selected" : ""}>${n}</option>`).join("");
+  const rows = [
+    ["sel-valor", "Valor de negócio", "Impacto esperado se o caso funcionar"],
+    ["sel-pront", "Prontidão dos ativos", "Quanto dos ativos já existe, é certificado e tem dono"],
+    ["sel-reuso", "Reuso do que já existe", "Quanto reaproveita Produto, Loja, Glossário e o montador"],
+    ["sel-risco", "Facilidade (baixo risco)", "5 = risco baixo (dado não sensível, escopo de leitura)"],
+    ["sel-esforco", "Facilidade (baixo esforço)", "5 = pouco esforço de certificação e integração"],
+  ];
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Ato 5 · Próximos casos</div>
+      <h2>Como priorizar novos casos de uso</h2>
+      <p class="section-desc">O caso da loja é o primeiro. Quando surgir outro, avalie com os mesmos critérios antes de incluí-lo na apresentação e no plano.</p>
+    </div>
+    <div class="panel tbl-wrap">
+      <table>
+        <thead><tr><th>Critério</th><th>Pergunta</th><th>Nota (1–5)</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `<tr><td><strong>${r[1]}</strong></td><td>${r[2]}</td><td><select class="field" id="${r[0]}" style="width:80px">${opts}</select></td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="dive-tag">PRIORIDADE (PROPOSTA)</div>
+      <div class="meter" style="margin-top:12px"><i id="selMeter"></i></div>
+      <p id="selTxt" style="margin:10px 0 0;color:var(--ink-soft)"></p>
+    </div>
+    <div class="callout neutral">A nota é a média simples dos cinco critérios: 4 ou mais = alta, de 3 a menos de 4 = média, abaixo de 3 = baixa. É uma proposta de corte; o time pode ajustar pesos e limites.</div>
+  </div>`;
+}
+
+function mountSelect(root) {
+  const ids = ["sel-valor", "sel-pront", "sel-reuso", "sel-risco", "sel-esforco"];
+  function refresh() {
+    const avg = ids.reduce((s, id) => s + Number(root.querySelector("#" + id).value), 0) / ids.length;
+    root.querySelector("#selMeter").style.width = Math.round((avg / 5) * 100) + "%";
+    const lvl = avg >= 4 ? "alta" : avg >= 3 ? "média" : "baixa";
+    root.querySelector("#selTxt").innerHTML = "Nota <strong>" + avg.toFixed(1) + "</strong> · prioridade <strong>" + lvl + "</strong>.";
+  }
+  ids.forEach(id => root.querySelector("#" + id).addEventListener("change", refresh));
+  refresh();
 }
 
 function renderArchHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Parte 2 · C3 vigente</div>
+      <div class="kicker">Ato 2 · Arquitetura</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Piloto Consumidores · ~30 indicadores · processamento em lote diário · BigQuery · LLM + BI · ID Único.</p>
+      <p class="section-desc">Piloto no domínio Consumidores, com o caso da loja · BigQuery · modelo de linguagem e BI. A base do domínio (cerca de 30 indicadores e o ID Único) entra quando um caso exigir.</p>
     </div>
-    <div class="callout info">Comece pela <strong>Camadas L0–L4</strong> (espinha). Depois, o <strong>Montador L3</strong> mostra como a carga efêmera nasce por tarefa. O <strong>Mapa das Fontes (SOT)</strong> aprofunda Domínios, Indicadores, MDM e ID Único. Descoberta: Vínculos.</div>
+    <div class="callout info">Comece pelas <strong>Camadas L0–L4</strong> (espinha). Depois, o <strong>Montador L3</strong> e o <strong>Simulador</strong> mostram como a carga efêmera nasce por tarefa. O <strong>Mapa das Fontes (SoT)</strong> aprofunda Domínios, Indicadores, MDM e ID Único. A descoberta está no ato Vínculos.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -1458,10 +2072,12 @@ function renderArchSot(node) {
           <tr><td>Interação</td><td>Conecta GB</td><td>Agentes + histórico</td><td>Sim — memória</td></tr>
           <tr><td>Cálculo</td><td>Camada Semântica BigQuery</td><td>Implementação</td><td>Sim — evidências</td></tr>
           <tr><td>Vínculo domínio/caso</td><td>Índice de Vínculos de Ativos de Dados (Assets)</td><td>Descoberta transversal</td><td>Sim — alimenta resolvedor</td></tr>
+          <tr><td>Produto e Loja (caso da loja)</td><td>Mestre de Produto e de Loja (MDM ou cadastro — a confirmar)</td><td>Identidade e localização</td><td>Sim — entidades do caso</td></tr>
+          <tr><td>Estoque por loja (caso da loja)</td><td>Sistema de estoque / BigQuery</td><td>Quantidade e data da informação</td><td>Sim — evidência</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SOT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Mergulhe nos produtos abaixo.</div>
+    <div class="callout info">A Camada de Contexto <strong>não substitui</strong> essas Fontes de Verdade (SoT): ela lê Domínios, Indicadores e MDM para montar o recorte da tarefa. Mergulhe nos produtos abaixo.</div>
     ${diveCards(node)}
   </div>`;
 }
@@ -1494,6 +2110,7 @@ function renderArchDomains() {
       </ul>
     </div>
     <div class="callout info"><strong>Na Camada de Contexto:</strong> o <code>id_do_dominio</code> vem daqui. Valor da federação: fluidez da informação, menos dívida técnica e autonomia com governança.</div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> o caso de uso pertence ao domínio <code>consumidores</code>, e é por esse vínculo que o agente do atendente só enxerga os ativos do seu escopo.</div>
   </div>`;
 }
 
@@ -1525,6 +2142,7 @@ function renderArchIndicators() {
       </ul>
     </div>
     <div class="callout info"><strong>Na Camada de Contexto:</strong> só indicador homologado/certificado entra no montador. Valor: harmonização, assertividade e fim das múltiplas verdades do indicador.</div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> nenhum indicador é obrigatório no início. Um candidato futuro é a taxa de ruptura; enquanto estiver em rascunho, o montador o exclui (veja o Simulador).</div>
   </div>`;
 }
 
@@ -1552,6 +2170,7 @@ function renderArchMdm() {
       <div class="panel"><strong style="font-family:var(--font-display)">Match &amp; Merge</strong><p style="margin:8px 0 0;color:var(--muted)">Previne duplicatas e envia casos suspeitos à curadoria.</p></div>
     </div>
     <div class="callout info"><strong>Na Camada de Contexto:</strong> MDM é SOT dos mestres (ex.: Conta Contábil, CC, CL, PEP). ID Único cobre a identidade unificada do consumidor PF — papéis complementares. Valor: menos erro operacional e a mesma verdade nos sistemas e no prompt.</div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> Produto e Loja são candidatos naturais a dados mestres. Confirmar se já estão no EBX ou em outro cadastro é parte do checklist de prontidão (ato 5).</div>
   </div>`;
 }
 
@@ -1588,7 +2207,8 @@ function renderArchLayers() {
         <div class="layer-head"><span class="pill">L2</span><div class="layer-title">Camada Semântica de execução (BigQuery)</div></div>
         <div class="boxes">
           <div class="box"><strong>id_do_indicador → artefato</strong><span>1 indicador = 1 métrica versionada.</span></div>
-          <div class="box"><strong>Dimensão Consumidor</strong><span>Grain no ID Único · visão unificada do consumidor · ~30 indicadores.</span></div>
+          <div class="box"><strong>Dimensão Consumidor</strong><span>Granularidade no ID Único · visão unificada do consumidor · ~30 indicadores.</span></div>
+          <div class="box"><strong>Estoque e distância (caso da loja)</strong><span>Estoque por loja com data da informação e distância entre lojas.</span></div>
           <div class="box"><strong>Sinais</strong><span>version, frescor, id_unico_key (chave do consumidor unificado).</span></div>
         </div>
       </div>
@@ -1610,6 +2230,19 @@ function renderArchLayers() {
         </div>
       </div>
     </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">O CASO DA LOJA NAS CAMADAS</div>
+      <table>
+        <thead><tr><th>Camada</th><th>O que entra no caso</th></tr></thead>
+        <tbody>
+          <tr><td><strong>L0</strong></td><td>Estoque por loja, cadastro de Produto e de Loja</td></tr>
+          <tr><td><strong>L1</strong></td><td>Termo “Disponibilidade” (Glossário), Domínio Consumidores, metadados das tabelas</td></tr>
+          <tr><td><strong>L2</strong></td><td>Distância entre lojas e estoque com data da informação</td></tr>
+          <tr><td><strong>L3</strong></td><td>Descobre os ativos do caso, aplica a política e monta a carga</td></tr>
+          <tr><td><strong>L4</strong></td><td>Conecta GB entrega a resposta ao atendente e registra a sessão</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="callout info">Quer ver o L3 em ação? Abra <strong>Montador L3</strong> — a carga nasce na hora da tarefa e não vira produto cadastrado.</div>
     <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID Único = consumidor PF unificado · L2 calcula · L3 monta · Conecta GB executa.</div>
   </div>`;
@@ -1621,7 +2254,7 @@ function renderArchMontador() {
     <div class="section-head">
       <div class="kicker">Arquitetura · L3</div>
       <h2>Como o montador L3 trabalha</h2>
-      <p class="section-desc">O contexto não fica “estoque” no catálogo. Ele é um prato montado agora: nasce do caso de uso, usa ativos certificados e some depois da execução — restando só o log.</p>
+      <p class="section-desc">O contexto não fica guardado no catálogo. Ele é um prato montado agora: nasce do caso de uso, usa ativos certificados e some depois da execução — restando só o registro de auditoria.</p>
     </div>
 
     <div class="montador-board">
@@ -1631,7 +2264,7 @@ function renderArchMontador() {
           <ul>
             <li>Caso de uso e política</li>
             <li>Vínculos ativo ↔ domínio/caso</li>
-            <li>SoTs certificadas (indicador, termo, MDM, ID Único…)</li>
+            <li>Ativos certificados (termo “Disponibilidade”, Produto, Loja, Estoque, distância…)</li>
           </ul>
         </div>
         <div class="montador-mid">monta →</div>
@@ -1639,8 +2272,8 @@ function renderArchMontador() {
           <div class="label">Efêmero</div>
           <ul>
             <li>Carga de contexto da tarefa</li>
-            <li>Recorte para aquele cliente/período/pergunta</li>
-            <li>Payload enviado ao LLM/BI</li>
+            <li>Recorte para aquele produto, aquela loja e aquela pergunta</li>
+            <li>Carga enviada ao modelo de linguagem (LLM) ou ao BI</li>
           </ul>
         </div>
       </div>
@@ -1650,7 +2283,7 @@ function renderArchMontador() {
       <div class="pipe-step">
         <div class="n">1</div>
         <strong>Pedido</strong>
-        <p>Conecta GB: pergunta + caso de uso + alçada + domínio.</p>
+        <p>Conecta GB envia a pergunta do atendente, o caso de uso, a loja de origem e a alçada.</p>
       </div>
       <div class="pipe-step">
         <div class="n">2</div>
@@ -1660,22 +2293,22 @@ function renderArchMontador() {
       <div class="pipe-step">
         <div class="n">3</div>
         <strong>Hidratar</strong>
-        <p>Resolvedor lê SoTs: Glossário, Indicadores, ID Único, L2, MDM…</p>
+        <p>Resolvedor lê o Glossário (“disponível”), os mestres Produto e Loja, o estoque e a distância (L2).</p>
       </div>
       <div class="pipe-step">
         <div class="n">4</div>
         <strong>Montar</strong>
-        <p>Política + envelope → carga_de_contexto com citação e versão.</p>
+        <p>Política + envelope → carga_de_contexto com fonte, versão e data da informação.</p>
       </div>
       <div class="pipe-step">
         <div class="n">5</div>
         <strong>Entregar</strong>
-        <p>API/MCP → LLM ou BI com o recorte da tarefa.</p>
+        <p>API/MCP → modelo de linguagem com o recorte da tarefa.</p>
       </div>
       <div class="pipe-step">
         <div class="n">6</div>
         <strong>Registrar</strong>
-        <p>Log + context_id no Conecta GB. A carga não vira SOT.</p>
+        <p>Registro e context_id no Conecta GB. A carga não vira fonte de verdade.</p>
       </div>
     </div>
 
@@ -1683,9 +2316,9 @@ function renderArchMontador() {
       <div class="dive-tag" style="margin-bottom:8px">O QUE VAI NA CARGA</div>
       <div class="payload-strip">
         <div class="payload-chip" style="animation-delay:.05s">task<span>pergunta · caso · alçada</span></div>
-        <div class="payload-chip" style="animation-delay:.1s">entity<span>id_unico</span></div>
+        <div class="payload-chip" style="animation-delay:.1s">entity<span>produto · loja de origem</span></div>
         <div class="payload-chip" style="animation-delay:.15s">semantics<span>termos · KPIs</span></div>
-        <div class="payload-chip" style="animation-delay:.2s">evidence<span>valores L2</span></div>
+        <div class="payload-chip" style="animation-delay:.2s">evidence<span>estoque · distância</span></div>
         <div class="payload-chip" style="animation-delay:.25s">origins<span>tabelas · frescor</span></div>
         <div class="payload-chip" style="animation-delay:.3s">audit<span>context_id</span></div>
       </div>
@@ -1695,10 +2328,10 @@ function renderArchMontador() {
       <div class="panel">
         <div class="dive-tag">TECNOLOGIAS DO PILOTO</div>
         <div class="boxes" style="margin-top:12px">
-          <div class="box"><strong>Montador</strong><span>Serviço/API (ex.: Cloud Run) orquestrando a resolução.</span></div>
-          <div class="box"><strong>Descoberta</strong><span>API REST + tools MCP do Índice de Vínculos.</span></div>
-          <div class="box"><strong>Evidências</strong><span>BigQuery / camada semântica L2.</span></div>
-          <div class="box"><strong>Execução</strong><span>Conecta GB + LLM; log da sessão.</span></div>
+          <div class="box"><strong>Montador</strong><span>Serviço/API que orquestra a resolução (hospedagem e construir × comprar: decisão nº 7).</span></div>
+          <div class="box"><strong>Descoberta</strong><span>API REST + ferramentas MCP do Índice de Vínculos.</span></div>
+          <div class="box"><strong>Evidências</strong><span>BigQuery / camada semântica L2; estoque conforme o frescor decidido (nº 2).</span></div>
+          <div class="box"><strong>Execução</strong><span>Conecta GB + modelo de linguagem; registro da sessão.</span></div>
         </div>
       </div>
       <div class="panel">
@@ -1707,8 +2340,154 @@ function renderArchMontador() {
       </div>
     </div>
 
+    <div class="callout info">Quer ver isso acontecendo? Abra o <strong>Simulador do montador</strong>: ligue e desligue ativos do caso da loja e veja a carga e a resposta mudarem.</div>
     <div class="callout warn">L3 <strong>lê</strong> Fontes de Verdade e o Índice — <strong>não grava</strong> definição de negócio. Escrita permitida: telemetria no Conecta GB e curadoria de vínculos.</div>
   </div>`;
+}
+
+const SIM_ASSETS = [
+  { id: "termo", tipo: "termo", name: "Termo “Disponibilidade”", src: "Glossário", status: "certificado", req: true },
+  { id: "produto", tipo: "mestre", name: "Produto (EAN/SKU, variações)", src: "Mestre de Produto", status: "certificado", req: true },
+  { id: "loja", tipo: "mestre", name: "Loja (cadastro e localização)", src: "Mestre de Loja", status: "certificado", req: true },
+  { id: "estoque", tipo: "tabela", name: "Estoque por loja", src: "Sistema de estoque / BigQuery", status: "certificado", req: true },
+  { id: "distancia", tipo: "tabela", name: "Distância entre lojas", src: "Camada semântica L2", status: "certificado", req: true },
+  { id: "politica", tipo: "politica", name: "Quais lojas indicar", src: "Conecta GB (alçada)", status: "certificado", req: false },
+  { id: "ruptura", tipo: "indicador", name: "Taxa de ruptura", src: "Gestor de Indicadores", status: "rascunho", req: false },
+];
+const SIM_FRESH = [
+  { id: "15", label: "15 min", mins: 15, text: "há 15 min" },
+  { id: "240", label: "4 h", mins: 240, text: "há 4 h" },
+  { id: "1440", label: "1 dia (lote)", mins: 1440, text: "há 1 dia" },
+];
+const SIM_SLA_MIN = 60;
+
+function renderArchSimulador() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Arquitetura · L3 · Interativo</div>
+      <h2>Simulador: monte a carga de contexto do caso da loja</h2>
+      <p class="section-desc">Atendente da Loja A pergunta: “Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?”. Escolha quais ativos entram e o frescor do estoque.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-col">
+        <div class="panel">
+          <div class="dive-tag">FRESCOR DO ESTOQUE</div>
+          <div class="seg" id="simFresh" style="margin-top:10px">
+            ${SIM_FRESH.map((f, i) => `<button type="button" data-fresh="${f.id}" class="${i === 0 ? "on" : ""}">${f.label}</button>`).join("")}
+          </div>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:.8rem">Acordo de frescor usado na simulação (hipótese): ${SIM_SLA_MIN} min.</p>
+        </div>
+        <div class="panel" style="display:grid;gap:8px">
+          <div class="dive-tag">ATIVOS VINCULADOS AO CASO</div>
+          ${SIM_ASSETS.map(a => `
+          <label class="asset-row" id="row-${a.id}">
+            <input type="checkbox" data-asset="${a.id}" ${a.id === "ruptura" ? "" : "checked"} />
+            <span><strong>${a.name}</strong><small>${a.src}</small></span>
+            <span style="display:grid;gap:4px;justify-items:end">
+              <span class="badge ${a.status === "certificado" ? "ok" : "draft"}">${a.status}</span>
+              <span class="badge ${a.req ? "req" : "opt"}">${a.req ? "obrigatório" : "apoio"}</span>
+            </span>
+          </label>`).join("")}
+        </div>
+      </div>
+      <div class="sim-col">
+        <div class="sim-answer">
+          <span class="badge" id="simStatus">—</span>
+          <p id="simAnswer"></p>
+        </div>
+        <ul class="sim-notes" id="simNotes"></ul>
+        <pre class="code" id="simPayload" aria-label="Carga de contexto simulada"></pre>
+        <p style="margin:0;color:var(--muted);font-size:.76rem">Dados, nomes e definições fictícios, só para ilustrar o mecanismo. A definição real de “disponível” é a decisão nº 3.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function mountSimulador(root) {
+  let fresh = SIM_FRESH[0];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function highlight(json) {
+    return esc(json).replace(/("(?:\\.|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?)/g, m => {
+      let c = "n";
+      if (m.charAt(0) === '"') c = /:$/.test(m) ? "k" : "s";
+      return '<span class="' + c + '">' + m + "</span>";
+    });
+  }
+  function update() {
+    const on = {};
+    root.querySelectorAll("input[data-asset]").forEach(i => { on[i.dataset.asset] = i.checked; });
+    const included = SIM_ASSETS.filter(a => on[a.id] && a.status === "certificado");
+    const blocked = SIM_ASSETS.filter(a => on[a.id] && a.status !== "certificado");
+    const missing = SIM_ASSETS.filter(a => a.req && !on[a.id]);
+    const stale = on.estoque && fresh.mins > SIM_SLA_MIN;
+    SIM_ASSETS.forEach(a => {
+      const row = root.querySelector("#row-" + a.id);
+      row.classList.toggle("off", !on[a.id]);
+      row.classList.toggle("blocked", !!(on[a.id] && a.status !== "certificado"));
+    });
+
+    const notes = [];
+    blocked.forEach(a => notes.push("<code>INDICATOR_NOT_CERTIFIED</code> — “" + a.name + "” está em rascunho e foi excluído da carga."));
+    if (stale) notes.push("<code>EVIDENCE_STALE</code> — estoque " + fresh.text + ", acima do acordo de " + SIM_SLA_MIN + " min.");
+    if (!on.produto) notes.push("<code>ENTITY_UNRESOLVED</code> — sem o mestre de Produto, não dá para identificar o item pedido.");
+    if (!on.loja) notes.push("Sem o mestre de Loja, não há como localizar as lojas nem a loja de origem.");
+    if (!on.estoque) notes.push("Sem o estoque por loja, não há evidência de disponibilidade.");
+    if (!on.termo) notes.push("Sem o termo “Disponibilidade”, o agente pode contar unidades reservadas como disponíveis.");
+    if (!on.distancia) notes.push("Sem a distância, não é possível ordenar por proximidade.");
+    if (!on.politica) notes.push("Sem a regra de exibição, o agente pode indicar lojas que a rede não quer expor.");
+    if (!notes.length) notes.push("Carga completa: todos os ativos obrigatórios certificados e estoque dentro do acordo de frescor.");
+    root.querySelector("#simNotes").innerHTML = notes.map(n => "<li>" + n + "</li>").join("");
+
+    let status = "Resposta completa", cls = "ok", answer;
+    if (!on.produto || !on.loja || !on.estoque) {
+      status = "Escala para humano"; cls = "draft";
+      answer = "Não consigo responder com segurança: faltam ativos obrigatórios: " + missing.filter(m => ["produto", "loja", "estoque"].includes(m.id)).map(m => m.name.replace(/ \(.*\)/, "")).join(", ") + ". Consulte a equipe ou outro canal.";
+    } else if (stale) {
+      status = "Resposta com ressalva"; cls = "warn";
+      answer = "Há estoque registrado em 3 lojas, mas a informação está " + fresh.text + ". Confirme por telefone antes de indicar a loja ao cliente.";
+    } else if (!on.distancia) {
+      status = "Resposta parcial"; cls = "warn";
+      answer = "O produto está em 3 lojas: Loja B (4 un.), Loja C (2 un.) e Loja D (1 un.). Não consigo dizer qual é a mais próxima.";
+    } else {
+      answer = "Sim, em 3 lojas. A mais próxima é a Loja B (1,2 km, 4 un., atualizado " + fresh.text + "). Depois, Loja C (3,4 km, 2 un.) e Loja D (5,0 km, 1 un.).";
+      if (!on.termo) { status = "Resposta com ressalva"; cls = "warn"; answer += " Atenção: “disponível” pode incluir unidades reservadas."; }
+    }
+    const badge = root.querySelector("#simStatus");
+    badge.className = "badge " + cls;
+    badge.textContent = status;
+    root.querySelector("#simAnswer").textContent = answer;
+
+    const has = id => included.some(a => a.id === id);
+    const payload = {
+      context_id: "ctx_demo_0001",
+      task: {
+        question: "Tem o Hidratante X 200 ml em outra loja? Qual a mais próxima?",
+        id_do_caso_de_uso: "disponibilidade_produto_lojas",
+        id_do_dominio: "consumidores",
+        loja_origem: has("loja") ? "Loja A" : null,
+        alcada: "atendente_loja",
+      },
+      semantics: has("termo") ? { termos: [{ id: "disponibilidade", status: "certificado" }] } : null,
+      entity: has("produto") ? { produto: { sku: "SKU-0000", nome: "Hidratante X 200 ml" } } : null,
+      evidence: has("estoque") ? [
+        { loja: "Loja B", unidades: 4, distancia_km: has("distancia") ? 1.2 : null, as_of: fresh.text },
+        { loja: "Loja C", unidades: 2, distancia_km: has("distancia") ? 3.4 : null, as_of: fresh.text },
+        { loja: "Loja D", unidades: 1, distancia_km: has("distancia") ? 5.0 : null, as_of: fresh.text },
+      ] : [],
+      politica: { escalar_se: ["EVIDENCE_STALE", "ENTITY_UNRESOLVED"], exibicao_de_lojas: has("politica") ? "regra_certificada" : null },
+      links: included.map(a => a.tipo + ":" + a.id),
+      audit: { excluidos: blocked.map(a => a.id), retrieved_at: "2026-01-01T10:00:00-03:00" },
+    };
+    root.querySelector("#simPayload").innerHTML = highlight(JSON.stringify(payload, null, 2));
+  }
+  root.querySelectorAll("input[data-asset]").forEach(i => i.addEventListener("change", update));
+  root.querySelectorAll("#simFresh button").forEach(b => b.addEventListener("click", () => {
+    fresh = SIM_FRESH.find(f => f.id === b.dataset.fresh);
+    root.querySelectorAll("#simFresh button").forEach(x => x.classList.toggle("on", x === b));
+    update();
+  }));
+  update();
 }
 
 function renderArchDelivery() {
@@ -1747,7 +2526,7 @@ function renderArchIdUnico() {
           <tr><td><strong>Objeto</strong></td><td>Consumidor / pessoa física</td><td>Dados mestres (ex.: Conta Contábil, CC, CL, PEP)</td></tr>
           <tr><td><strong>Pergunta</strong></td><td>Quem é este consumidor no grupo, em todos os canais?</td><td>Qual é a versão oficial e única do mestre?</td></tr>
           <tr><td><strong>Mecanismo</strong></td><td>Matching, deduplicação e chave canônica entre origens</td><td>Centralizador / Consolidador / Match &amp; Merge</td></tr>
-          <tr><td><strong>No piloto</strong></td><td>Âncora de entidade e grain da dimensão Consumidor (L2)</td><td>Entra quando o indicador/tarefa cruza mestres</td></tr>
+          <tr><td><strong>No piloto</strong></td><td>Opcional no caso da loja (só se o cliente for identificado); âncora da dimensão Consumidor (L2)</td><td>Candidato para Produto e Loja; entra quando a tarefa cruza mestres</td></tr>
         </tbody>
       </table>
     </div>
@@ -1780,11 +2559,12 @@ function renderArchIdUnicoSot() {
       <div class="dive-tag">COMO SE ENCAIXA NA CAMADA DE CONTEXTO</div>
       <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6">
         <li><strong style="color:var(--ink)">L0 / identidade:</strong> resolve quem é o consumidor entre sistemas e apelidos.</li>
-        <li><strong style="color:var(--ink)">L2 (BigQuery):</strong> grain da dimensão Consumidor e evidências dos ~30 indicadores do piloto.</li>
-        <li><strong style="color:var(--ink)">L3 (montador):</strong> âncora da entidade no context payload — cita o id_unico na resposta.</li>
+        <li><strong style="color:var(--ink)">L2 (BigQuery):</strong> granularidade da dimensão Consumidor e evidências dos ~30 indicadores da base do domínio.</li>
+        <li><strong style="color:var(--ink)">L3 (montador):</strong> âncora da entidade na carga de contexto — cita o id_unico na resposta.</li>
       </ul>
     </div>
     <div class="callout info"><strong>Valor:</strong> uma pessoa, uma chave · visão unificada do consumidor · base para Golden Record de qualidade. Complementa o MDM (mestres financeiros), não o substitui.</div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> opcional. O caso básico (produto, lojas, distância) não precisa identificar o cliente. O ID Único entra numa evolução, por exemplo avisar o cliente identificado quando o produto chegar.</div>
   </div>`;
 }
 
@@ -1804,9 +2584,10 @@ function renderArchFlow() {
         <li><div><strong>ORIGEM</strong> — Catálogo (+ GT) → metadados</div></li>
         <li><div><strong>Cálculo</strong> — L2 BigQuery → evidências granularidade ID Único</div></li>
         <li><div><strong>Montagem</strong> — L3 → carga_de_contexto</div></li>
-        <li><div><strong>Execução</strong> — Conecta GB + LLM → resposta + log</div></li>
+        <li><div><strong>Execução</strong> — Conecta GB + modelo de linguagem → resposta + registro</div></li>
       </ol>
     </div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> Domínio <code>consumidores</code> → caso <code>disponibilidade_produto_lojas</code> → termo “Disponibilidade” → mestres Produto e Loja → estoque e distância (L2) → carga → resposta ao atendente com a loja mais próxima.</div>
   </div>`;
 }
 
@@ -1814,12 +2595,12 @@ function renderLinksHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Parte 3 · Vínculos</div>
+      <div class="kicker">Ato 3 · Vínculos</div>
       <h2>${node.title}</h2>
-      <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um Ativo de Dados (Asset) pertence — sem tag livre chamada apenas “contexto”.</p>
+      <p class="section-desc">Indicar e descobrir a quais domínios e casos de uso um Ativo de Dados (Asset) pertence — sempre por vínculo governado, nunca por etiqueta livre.</p>
     </div>
-    <div class="callout neutral">No Vocabulário, <strong>Caso de uso → Contexto</strong> explica a intenção para o público geral. Aqui materializamos isso: o vínculo ativo↔caso alimenta a descoberta; o contexto L3 continua efêmero.</div>
-    <div class="callout info">Domínio = Vínculo Ativo de Dados (Asset)↔Domínio → id_do_dominio. “Tag contexto” = Vínculo Ativo de Dados (Asset)↔Caso de uso → id_do_caso_de_uso / id_do_modelo. A carga da camada L3 continua efêmera.</div>
+    <div class="callout neutral">No Vocabulário, <strong>Caso de uso → Contexto</strong> explica a intenção. Aqui materializamos: o vínculo ativo ↔ caso alimenta a descoberta; o contexto (a carga L3) continua efêmero.</div>
+    <div class="callout info">Vínculo Ativo ↔ Domínio → <code>id_do_dominio</code>. Vínculo Ativo ↔ Caso de uso → <code>id_do_caso_de_uso</code> (ou <code>id_do_modelo</code>). No caso da loja: <code>consumidores</code> e <code>disponibilidade_produto_lojas</code>.</div>
     <div class="two" style="margin-bottom:8px">
       <div class="panel"><strong style="font-family:var(--font-display)">Indicar</strong><p style="color:var(--muted);margin:8px 0 0">Curador associa o Ativo de Dados (Asset) a id_do_dominio (principal/secundário) e id_do_caso_de_uso (obrigatório/de apoio).</p></div>
       <div class="panel"><strong style="font-family:var(--font-display)">Descobrir</strong><p style="color:var(--muted);margin:8px 0 0">GET /descobrir → candidatos certificados para o resolvedor da camada L3.</p></div>
@@ -1877,16 +2658,19 @@ function renderLinksFlow() {
       </ol>
     </div>
     <div class="panel" style="overflow:auto">
-      <strong style="font-family:var(--font-display)">Exemplo · risco_credito_pf</strong>
+      <strong style="font-family:var(--font-display)">Exemplo · disponibilidade_produto_lojas</strong>
       <table style="margin-top:10px">
         <thead><tr><th>Ativo de Dados (Asset)</th><th>id_do_dominio</th><th>id_do_caso_de_uso</th><th>relevância</th></tr></thead>
         <tbody>
-          <tr><td>indicador:inadimplencia_30d</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
-          <tr><td>termo:inadimplencia</td><td>consumidores</td><td>risco_credito_pf</td><td>obrigatório</td></tr>
-          <tr><td>tabela:bq.curated.titulos_abertos</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
-          <tr><td>painel:risco_carteira_pf</td><td>consumidores</td><td>risco_credito_pf</td><td>de apoio</td></tr>
+          <tr><td>termo:disponibilidade</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>obrigatório</td></tr>
+          <tr><td>mestre:produto</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>obrigatório</td></tr>
+          <tr><td>mestre:loja</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>obrigatório</td></tr>
+          <tr><td>tabela:estoque_por_loja</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>obrigatório</td></tr>
+          <tr><td>tabela:distancia_entre_lojas</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>obrigatório</td></tr>
+          <tr><td>politica:lojas_indicaveis</td><td>consumidores</td><td>disponibilidade_produto_lojas</td><td>de apoio</td></tr>
         </tbody>
       </table>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:.8rem">Nomes dos ativos ilustrativos — a lista final sai do checklist de prontidão.</p>
     </div>
   </div>`;
 }
@@ -1924,18 +2708,18 @@ function renderLinksMvp() {
       <div class="panel">
         <strong style="font-family:var(--font-display)">Regras</strong>
         <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55">
-          <li>1 domínio principal; secundário com role</li>
-          <li>id_do_dominio só se active no Gestor</li>
-          <li>Proibido tag livre só “contexto”</li>
+          <li>1 domínio principal; secundário com papel definido</li>
+          <li>id_do_dominio só se ativo no Gestor</li>
+          <li>Proibida etiqueta livre: só vínculos governados</li>
           <li>somente_certificados na descoberta do montador</li>
         </ul>
       </div>
       <div class="panel">
         <strong style="font-family:var(--font-display)">MVP Consumidores</strong>
         <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55">
-          <li>kpi, term, table, dashboard</li>
-          <li>1–3 use cases do piloto</li>
-          <li>file/audio/video depois</li>
+          <li>indicador, termo, tabela, painel e mestre</li>
+          <li>1 caso de uso no piloto: disponibilidade de produto nas lojas</li>
+          <li>arquivo, áudio e vídeo depois</li>
           <li>Resolvedor L3 consome /descobrir</li>
         </ul>
       </div>
@@ -1946,7 +2730,7 @@ function renderLinksMvp() {
         <tbody>
           <tr><td>1</td><td>Vincular/listar domínios de indicador/termo/tabela/dashboard</td></tr>
           <tr><td>2</td><td>Descoberta por id_do_caso_de_uso no domínio Consumidores</td></tr>
-          <tr><td>3</td><td>Sem campo de tag livre só “contexto”</td></tr>
+          <tr><td>3</td><td>Sem campo de etiqueta livre: só vínculos governados</td></tr>
           <tr><td>4</td><td>id_do_dominio inválido rejeitado</td></tr>
           <tr><td>5</td><td>L3 usa /descobrir antes da carga no piloto</td></tr>
         </tbody>
@@ -1959,7 +2743,7 @@ function renderContractsHub(node) {
   return `
   <div class="shell stack">
     <div class="section-head">
-      <div class="kicker">Parte 4 · C4</div>
+      <div class="kicker">Ato 4 · Contratos</div>
       <h2>${node.title}</h2>
       <p class="section-desc">Camada de Contexto lê Fontes de Verdade e o Índice de Vínculos de Ativos de Dados (Assets); nunca grava definição de negócio. Escrita: log Conecta GB + curadoria de vínculos.</p>
     </div>
@@ -2005,14 +2789,15 @@ function renderContractsOrder() {
         <li><div><strong>Gestor de Domínios</strong> — fixar escopo</div></li>
         <li><div><strong>Conecta GB (agente)</strong> — alçada / lista de permissão / template</div></li>
         <li><div><strong>GET /descobrir</strong> — candidatos por domínio + caso</div></li>
-        <li><div><strong>ID Único</strong> — entidade pessoa física se a tarefa for por pessoa</div></li>
-        <li><div><strong>Gestor + Glossário</strong> — hidratar indicadores/termos</div></li>
-        <li><div><strong>Semantic L2</strong> — evidências</div></li>
-        <li><div><strong>Catálogo (+ GT)</strong> — citação / linhagem</div></li>
-        <li><div><strong>MDM</strong> — se dimensões financeiras</div></li>
+        <li><div><strong>ID Único</strong> — entidade pessoa física, se a tarefa for por pessoa</div></li>
+        <li><div><strong>Gestor + Glossário</strong> — hidratar indicadores e termos (ex.: “Disponibilidade”)</div></li>
+        <li><div><strong>Mestres</strong> — Produto e Loja (e dimensões financeiras, quando houver)</div></li>
+        <li><div><strong>Camada Semântica L2</strong> — evidências: estoque e distância</div></li>
+        <li><div><strong>Catálogo (+ GT)</strong> — citação e linhagem</div></li>
         <li><div><strong>Conecta GB histórico</strong> — memória curta</div></li>
       </ol>
     </div>
+    <div class="callout neutral"><strong>No caso da loja:</strong> a <code>loja_origem</code> vem do Conecta GB, na primeira etapa. É a partir dela que a distância é calculada.</div>
   </div>`;
 }
 
@@ -2022,14 +2807,14 @@ function renderContractsPayload() {
     <div class="section-head">
       <div class="kicker">Contratos</div>
       <h2>Carga de contexto</h2>
-      <p class="section-desc">Detalhe do payload. A narrativa visual do ciclo efêmero está em Arquitetura → <strong>Montador L3</strong>.</p>
+      <p class="section-desc">Detalhe da carga. A narrativa visual do ciclo efêmero está em Arquitetura → <strong>Montador L3</strong>, e o <strong>Simulador</strong> mostra a carga mudando.</p>
     </div>
-    <div class="panel">
+    <div class="panel tbl-wrap">
       <table>
         <thead><tr><th>Bloco</th><th>Campos-chave</th><th>Origem</th></tr></thead>
         <tbody>
-          <tr><td>task</td><td>question, alçada, period, id_do_dominio, id_do_caso_de_uso</td><td>Conecta GB</td></tr>
-          <tr><td>entity</td><td>id_unico, pontuacao_correspondencia</td><td>ID Único</td></tr>
+          <tr><td>task</td><td>question, alçada, loja_origem, id_do_dominio, id_do_caso_de_uso</td><td>Conecta GB</td></tr>
+          <tr><td>entity</td><td>produto (sku, nome) · id_unico + pontuacao_correspondencia, se houver cliente</td><td>Mestre de Produto / ID Único</td></tr>
           <tr><td>semantics</td><td>terms[] / kpis[] + versões</td><td>Glossário / Gestor</td></tr>
           <tr><td>evidence[]</td><td>value, as_of, bq_ref</td><td>L2</td></tr>
           <tr><td>origins[]</td><td>table_ref, frescor</td><td>Catálogo/GT</td></tr>
@@ -2037,6 +2822,17 @@ function renderContractsPayload() {
           <tr><td>política / audit</td><td>escalar_se, context_id</td><td>L3</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="panel">
+      <div class="dive-tag" style="margin-bottom:8px">EXEMPLO · CASO DA LOJA (FICTÍCIO)</div>
+<pre class="code">{
+  "context_id": "ctx_demo_0001",
+  "task": { "id_do_caso_de_uso": "disponibilidade_produto_lojas", "id_do_dominio": "consumidores", "loja_origem": "Loja A" },
+  "semantics": { "termos": [{ "id": "disponibilidade", "status": "certificado" }] },
+  "entity": { "produto": { "sku": "SKU-0000", "nome": "Hidratante X 200 ml" } },
+  "evidence": [{ "loja": "Loja B", "unidades": 4, "distancia_km": 1.2, "as_of": "há 15 min" }],
+  "politica": { "escalar_se": ["EVIDENCE_STALE", "ENTITY_UNRESOLVED"] }
+}</pre>
     </div>
   </div>`;
 }
@@ -2050,15 +2846,102 @@ function renderContractsFail() {
     </div>
     <div class="fail-grid">
       <div class="fail"><strong>DOMAIN_FORBIDDEN</strong><span>Agente fora do domínio.</span></div>
-      <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>ID Único sem correspondência.</span></div>
-      <div class="fail"><strong>indicador_NOT_CERTIFIED</strong><span>Rascunho/descontinuado.</span></div>
+      <div class="fail"><strong>ENTITY_UNRESOLVED</strong><span>Entidade sem correspondência (produto ou ID Único).</span></div>
+      <div class="fail"><strong>ENTITY_AMBIGUOUS</strong><span>Mais de um produto candidato: perguntar ao atendente.</span></div>
+      <div class="fail"><strong>INDICATOR_NOT_CERTIFIED</strong><span>Indicador em rascunho ou descontinuado.</span></div>
       <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
-      <div class="fail"><strong>EVIDENCE_STALE</strong><span>Freshness acima do acordo de nível de serviço.</span></div>
+      <div class="fail"><strong>EVIDENCE_STALE</strong><span>Frescor acima do acordo de nível de serviço: responder com ressalva ou escalar.</span></div>
       <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Catálogo × GT divergentes.</span></div>
       <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Descoberta sem Ativos de Dados (Assets) certificados.</span></div>
       <div class="fail"><strong>DOMAIN_LINK_INVALID</strong><span>id_do_dominio inexistente ou inativo.</span></div>
     </div>
   </div>`;
+}
+
+const GLOSSARY = [
+  ["Alçada", "O que um agente ou usuário pode acessar e fazer: lista de ativos e domínios permitidos."],
+  ["Ativo de Dados (Asset)", "Ponteiro tipado e estável para algo governado: indicador, termo, tabela, painel ou dado mestre."],
+  ["Camada de Contexto (L3)", "Camada que, por tarefa, descobre ativos certificados, aplica política e monta a carga de contexto."],
+  ["Carga de contexto (contexto)", "Recorte montado na hora para uma tarefa e enviado ao modelo ou ao BI. É efêmera: não vira produto cadastrado."],
+  ["Caso de uso", "Intenção de negócio com dono e política (ex.: consultar a disponibilidade de um produto nas outras lojas). É persistente."],
+  ["Certificado", "Status de um ativo aprovado pela curadoria. Só ativos certificados entram na carga de contexto."],
+  ["Conecta GB", "Plataforma que provisiona agentes, mantém histórico e telemetria das sessões."],
+  ["Curadoria de Engenharia Semântica", "Time que endereça as decisões do piloto com o grupo multidisciplinar e certifica os ativos."],
+  ["Domínio de dados", "Jornada de negócio ou produto com responsável claro (dono do domínio e curador)."],
+  ["EBX", "TIBCO EBX: plataforma de gestão de dados mestres usada no MDM."],
+  ["Frescor", "Idade da informação em relação ao acordo definido (ex.: estoque com mais de 60 minutos pode estar desatualizado)."],
+  ["Golden Record", "Versão oficial e única de um dado mestre."],
+  ["Conjunto de referência (golden set)", "Perguntas com respostas conhecidas, usadas para medir a acurácia e detectar regressões."],
+  ["ID Único", "Chave canônica do consumidor pessoa física, resultado de matching e deduplicação entre canais."],
+  ["L0–L4", "As cinco camadas: L0 dados e identidade · L1 governança de significado · L2 semântica de execução · L3 Camada de Contexto · L4 execução e consumidores."],
+  ["LLM", "Modelo de linguagem: o modelo de IA que gera a resposta a partir da pergunta e da carga de contexto."],
+  ["MCP", "Model Context Protocol: padrão pelo qual agentes chamam ferramentas, como a descoberta de ativos."],
+  ["MDM", "Gestão de dados mestres: cadastros oficiais e únicos (ex.: Produto, Loja), com unicidade e qualidade."],
+  ["SoT (Fonte de Verdade)", "Sistema que é a referência oficial de um tipo de ativo (Glossário, Gestor de Indicadores, MDM, ID Único…)."],
+  ["Vínculo", "Associação governada entre um ativo e um domínio ou caso de uso. É persistente e alimenta a descoberta."],
+];
+
+const TIP_TERMS = [
+  { re: /\bSoTs?\b|\bSOTs?\b/, tip: "SoT (Fonte de Verdade): sistema que é a referência oficial de um tipo de ativo." },
+  { re: /\bMDM\b/, tip: "MDM: gestão de dados mestres — cadastros oficiais e únicos, como Produto e Loja." },
+  { re: /\bMCP\b/, tip: "MCP (Model Context Protocol): padrão pelo qual agentes chamam ferramentas." },
+  { re: /\bL3\b/, tip: "L3: a Camada de Contexto, que monta a carga de contexto da tarefa." },
+  { re: /\bLLM\b/, tip: "LLM: modelo de linguagem que gera a resposta." },
+  { re: /\bGolden Record\b/, tip: "Golden Record: versão oficial e única de um dado mestre." },
+  { re: /\bEBX\b/, tip: "EBX: plataforma TIBCO de gestão de dados mestres." },
+  { re: /\bID Único\b/, tip: "ID Único: chave canônica do consumidor pessoa física." },
+  { re: /\bfrescor\b/i, tip: "Frescor: idade da informação em relação ao acordo definido." },
+  { re: /\balçada\b/i, tip: "Alçada: o que o agente ou usuário pode acessar e fazer." },
+];
+const TIP_SKIP = new Set(["BUTTON", "CODE", "PRE", "H1", "H2", "H3", "SCRIPT", "STYLE", "A", "SELECT", "TEXTAREA", "INPUT", "TH", "OPTION"]);
+
+function decorateGlossary(root) {
+  TIP_TERMS.forEach(term => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || TIP_SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+        if (p.closest(".term, .dive, .payload-chip, .kicker, .badge, .rd-cell, .track-btn, .crumb, .gate b, .asset-row, .sim-notes, #simAnswer")) return NodeFilter.FILTER_REJECT;
+        return term.re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const node = walker.nextNode();
+    if (!node) return;
+    const m = node.nodeValue.match(term.re);
+    const before = node.nodeValue.slice(0, m.index);
+    const after = node.nodeValue.slice(m.index + m[0].length);
+    const span = document.createElement("span");
+    span.className = "term";
+    span.tabIndex = 0;
+    span.dataset.tip = term.tip;
+    span.textContent = m[0];
+    const parent = node.parentNode;
+    parent.insertBefore(document.createTextNode(before), node);
+    parent.insertBefore(span, node);
+    parent.insertBefore(document.createTextNode(after), node);
+    parent.removeChild(node);
+  });
+}
+
+function sequence() {
+  if (track && TRACKS[track].ids.includes(current().id)) return TRACKS[track].ids;
+  return ORDER;
+}
+function stepTo(delta) {
+  const seq = sequence();
+  const j = seq.indexOf(current().id) + delta;
+  if (j < 0 || j >= seq.length) return;
+  path = PATHS[seq[j]].slice();
+  paint(delta > 0 ? "forward" : "back");
+}
+function startTrack(key) {
+  track = key;
+  path = PATHS[TRACKS[key].ids[1]].slice();
+  paint("forward");
+}
+function nodeLabel(id) {
+  const p = PATHS[id];
+  return p ? p[p.length - 1].label : "";
 }
 
 /* Renderer */
@@ -2067,6 +2950,7 @@ function paint(direction = "forward") {
   const stage = document.getElementById("stage");
   const crumbs = document.getElementById("crumbs");
   const label = document.getElementById("sceneLabel");
+  if (path.length === 1) track = null;
   const node = current();
 
   label.textContent = node.title || node.label;
@@ -2077,25 +2961,48 @@ function paint(direction = "forward") {
       <button class="crumb ${isLast ? "current" : ""}" type="button" data-jump="${i}">${n.label}</button>`;
   }).join("");
 
+  stage.querySelectorAll(".scene.exit-back, .scene.exit-forward").forEach(s => s.remove());
   const prev = stage.querySelector(".scene.active");
   const next = document.createElement("div");
   next.className = "scene";
   next.innerHTML = node.render(node);
 
+  decorateGlossary(next);
   stage.appendChild(next);
   requestAnimationFrame(() => {
-    if (prev) prev.classList.add(direction === "back" ? "exit-forward" : "exit-back");
+    if (prev) {
+      prev.classList.remove("active");
+      prev.classList.add(direction === "back" ? "exit-forward" : "exit-back");
+    }
     next.classList.add("active");
     setTimeout(() => prev?.remove(), 420);
   });
+  next.scrollTop = 0;
+
+  const seq = sequence();
+  const idx = seq.indexOf(node.id);
+  const prevBtn = document.getElementById("btnPrev");
+  const nextBtn = document.getElementById("btnNext");
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx < 0 || idx >= seq.length - 1;
+  nextBtn.title = !nextBtn.disabled ? "Próximo: " + nodeLabel(seq[idx + 1]) : "";
+  prevBtn.title = !prevBtn.disabled ? "Anterior: " + nodeLabel(seq[idx - 1]) : "";
+  document.getElementById("progressBar").style.width = seq.length > 1 && idx >= 0 ? (idx / (seq.length - 1)) * 100 + "%" : "0%";
+  document.getElementById("hint").textContent = track && idx >= 0
+    ? TRACKS[track].label + " · " + (idx + 1) + " de " + seq.length + " · ← → navegar · Esc subir nível"
+    : "Esc · subir nível · ← → anterior / próximo · clique para mergulhar";
 
   document.getElementById("btnBack").disabled = path.length <= 1;
   bindScene(next);
+  if (node.mount) node.mount(next);
 }
 
 function bindScene(root) {
   root.querySelectorAll("[data-dive]").forEach(btn => {
     btn.addEventListener("click", () => dive(btn.getAttribute("data-dive")));
+  });
+  root.querySelectorAll("[data-track]").forEach(btn => {
+    btn.addEventListener("click", () => startTrack(btn.getAttribute("data-track")));
   });
 }
 
@@ -2130,10 +3037,40 @@ function toggleTheme() {
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 applyTheme(currentTheme());
 
+document.getElementById("btnPrev").addEventListener("click", () => stepTo(-1));
+document.getElementById("btnNext").addEventListener("click", () => stepTo(1));
+
+const drawer = document.getElementById("drawer");
+const scrim = document.getElementById("scrim");
+const glossList = document.getElementById("glossList");
+function renderGlossary(filter = "") {
+  const f = filter.trim().toLowerCase();
+  const items = GLOSSARY.filter(([t, d]) => !f || t.toLowerCase().includes(f) || d.toLowerCase().includes(f));
+  glossList.innerHTML = items.length
+    ? items.map(([t, d]) => "<dt>" + t + "</dt><dd>" + d + "</dd>").join("")
+    : "<dd>Nenhum termo encontrado.</dd>";
+}
+function setDrawer(open) {
+  drawer.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", open ? "false" : "true");
+  if (open) document.getElementById("glossSearch").focus();
+}
+renderGlossary();
+document.getElementById("glossToggle").addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+document.getElementById("drawerClose").addEventListener("click", () => setDrawer(false));
+scrim.addEventListener("click", () => setDrawer(false));
+document.getElementById("glossSearch").addEventListener("input", (e) => renderGlossary(e.target.value));
+
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") goBack();
-  if (e.key === "ArrowLeft") sibling(-1);
-  if (e.key === "ArrowRight") sibling(1);
+  if (e.key === "Escape") {
+    if (drawer.classList.contains("open")) { setDrawer(false); return; }
+    goBack();
+    return;
+  }
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") stepTo(-1);
+  if (e.key === "ArrowRight") stepTo(1);
   if (e.key === "Home") goHome();
 });
 
