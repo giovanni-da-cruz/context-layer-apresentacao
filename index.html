@@ -621,6 +621,15 @@
     font-size: 0.92rem;
   }
   .journey .dive-grid { margin-top: 4px; }
+
+  .journey .dive[data-dive="vocab"] {
+    border-color: rgba(2, 132, 199, 0.45);
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0.95), rgba(255,255,255,0.98));
+  }
+  .journey .dive[data-dive="vocab"] .dive-go::before {
+    content: "Comece aqui · ";
+  }
+
   .journey .dive-tag {
     width: 28px;
     height: 28px;
@@ -680,7 +689,7 @@ const TREE = {
       id: "vocab",
       label: "Vocabulário",
       tag: "1",
-      blurb: "Domínio, subdomínio e contexto para o LLM — a base da conversa.",
+      blurb: "Comece aqui: domínio, subdomínio e contexto para o LLM.",
       title: "Vocabulário, governança e programa",
       render: renderVocabHub,
       children: [
@@ -809,15 +818,12 @@ function renderHome(node) {
   <div class="shell hero">
     <div class="kicker">CoE Dados e IA · Camada de Contexto</div>
     <h1>Do domínio de dados à <span class="accent">Camada de Contexto</span></h1>
-    <p class="lede">Uma apresentação em quatro atos: entender os conceitos, ver a arquitetura, vincular ativos e fechar os contratos que alimentam o montador.</p>
-    <div class="cta-row">
-      <button class="btn btn-primary" data-dive="vocab" type="button">Começar a jornada</button>
-    </div>
+    <p class="lede">Quatro atos em sequência. Comece pelo Vocabulário e avance até os Contratos — cada card abre o próximo capítulo da história.</p>
     <div class="principle"><strong>Princípio:</strong> Domínios organizam ownership · MDM e Indicadores são SOT · ID 360 ancora PF · L2 calcula · L3 monta · Conecta GB executa.</div>
     <div class="journey">
       <div class="journey-head">
-        <h2>Jornada (siga nesta ordem)</h2>
-        <p>Os cards abaixo são os quatro atos — não atalhos paralelos aos botões.</p>
+        <h2>Jornada</h2>
+        <p>Toque no ato 1 para começar.</p>
       </div>
       ${diveCards(node)}
     </div>
