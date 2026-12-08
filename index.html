@@ -687,7 +687,7 @@
   }
   .pipeline {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
   }
   .pipe-step {
@@ -705,6 +705,8 @@
   .pipe-step:nth-child(4) { animation-delay: 0.22s; }
   .pipe-step:nth-child(5) { animation-delay: 0.28s; }
   .pipe-step:nth-child(6) { animation-delay: 0.34s; }
+  .pipe-step:nth-child(7) { animation-delay: 0.4s; }
+  .pipe-step:nth-child(8) { animation-delay: 0.46s; }
   .pipe-step .n {
     display: inline-flex;
     align-items: center;
@@ -1324,6 +1326,7 @@ const TREE = {
         { id: "contracts-envelope", label: "Envelope", title: "Envelope comum do ativo", render: renderContractsEnvelope },
         { id: "contracts-order", label: "Ordem", title: "Ordem de resolução do montador", render: renderContractsOrder },
         { id: "contracts-carga", label: "Carga", title: "Carga de contexto", render: renderContractsPayload },
+        { id: "contracts-gates", label: "Gates", tag: "Entrada", blurb: "As seis condições para um ativo entrar na carga, e o que acontece quando falham.", title: "Gates de entrada na carga", render: renderContractsGates },
         { id: "contracts-fail", label: "Falhas", title: "Códigos de falha", render: renderContractsFail },
       ],
     },
@@ -1368,8 +1371,8 @@ const TRACKS = {
   },
   tech: {
     label: "Trilha técnica",
-    meta: "15 telas · arquitetura e contratos",
-    ids: ["home", "arch-layers", "arch-montador", "arch-simulador", "arch-sot", "arch-delivery", "arch-flow", "links-model", "links-flow", "links-api", "links-mvp", "contracts-envelope", "contracts-order", "contracts-carga", "contracts-fail", "dec-decisions"],
+    meta: "17 telas · arquitetura e contratos",
+    ids: ["home", "arch-layers", "arch-montador", "arch-simulador", "arch-sot", "arch-delivery", "arch-flow", "links-model", "links-flow", "links-api", "links-mvp", "contracts-envelope", "contracts-order", "contracts-gates", "contracts-carga", "contracts-fail", "dec-decisions"],
   },
 };
 let track = null;
@@ -2411,6 +2414,19 @@ function renderArchLayers() {
         </tbody>
       </table>
     </div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">O QUE CADA CAMADA DECIDE E O QUE NÃO DECIDE</div>
+      <table>
+        <thead><tr><th>Camada</th><th>Decide</th><th>Não decide</th></tr></thead>
+        <tbody>
+          <tr><td><strong>L0</strong></td><td>Dados brutos, identidade (ID Único) e dados mestres</td><td>Significado de negócio ou fórmula de indicador</td></tr>
+          <tr><td><strong>L1</strong></td><td>Significado: termo, indicador, domínio, dono, certificação e versão</td><td>O que entra numa tarefa específica; como o modelo responde</td></tr>
+          <tr><td><strong>L2</strong></td><td>Cálculo certificado, granularidade e frescor das evidências</td><td>Definição de negócio (herda da L1)</td></tr>
+          <tr><td><strong>L3</strong></td><td>O que entra na carga desta tarefa: descobrir, aplicar política e montar</td><td>Definição de negócio; não guarda a carga</td></tr>
+          <tr><td><strong>L4</strong></td><td>Executar e registrar: resposta dentro da alçada, sessão e telemetria</td><td>Criar termo, indicador ou definição não aprovados</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="callout info">Quer ver o L3 em ação? Abra <strong>Montador L3</strong> — a carga nasce na hora da tarefa e não vira produto cadastrado.</div>
     <div class="callout neutral">Princípio: Fontes de Verdade = significado · índice = descoberta · ID Único = consumidor PF unificado · L2 calcula · L3 monta · Conecta GB executa.</div>
   </div>`;
@@ -2455,30 +2471,41 @@ function renderArchMontador() {
       </div>
       <div class="pipe-step">
         <div class="n">2</div>
-        <strong>Descobrir</strong>
-        <p>GET /descobrir ou MCP — só ativos certificados do caso.</p>
+        <strong>Validar escopo</strong>
+        <p>Domínio e caso de uso existem, estão ativos e o agente tem alçada. Se não, a tarefa para aqui.</p>
       </div>
       <div class="pipe-step">
         <div class="n">3</div>
-        <strong>Hidratar</strong>
-        <p>Resolvedor lê o Glossário (“disponível”), os mestres Produto e Loja, o estoque e a distância (L2).</p>
+        <strong>Descobrir</strong>
+        <p>GET /descobrir ou MCP — só ativos certificados e vinculados ao caso.</p>
       </div>
       <div class="pipe-step">
         <div class="n">4</div>
+        <strong>Hidratar significado</strong>
+        <p>Resolvedor lê as Fontes de Verdade: termo “Disponibilidade” (Glossário) e os mestres Produto e Loja.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">5</div>
+        <strong>Hidratar evidência</strong>
+        <p>Lê a camada semântica L2: estoque com data da informação e distância entre lojas.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="n">6</div>
         <strong>Montar</strong>
         <p>Política + envelope → carga_de_contexto com fonte, versão e data da informação.</p>
       </div>
       <div class="pipe-step">
-        <div class="n">5</div>
+        <div class="n">7</div>
         <strong>Entregar</strong>
         <p>API/MCP → modelo de linguagem com o recorte da tarefa.</p>
       </div>
       <div class="pipe-step">
-        <div class="n">6</div>
+        <div class="n">8</div>
         <strong>Registrar</strong>
         <p>Registro e context_id no Conecta GB. A carga não vira fonte de verdade.</p>
       </div>
     </div>
+    <div class="callout neutral">Cada passo aplica os <strong>gates de entrada</strong> (certificação, escopo, vínculo, versão, frescor e precedência). Veja o detalhe em Contratos → <strong>Gates</strong>.</div>
 
     <div>
       <div class="dive-tag" style="margin-bottom:8px">O QUE VAI NA CARGA</div>
@@ -3000,6 +3027,7 @@ function renderContractsOrder() {
       </ol>
     </div>
     <div class="callout neutral"><strong>No caso da loja:</strong> a <code>loja_origem</code> vem do Conecta GB, na primeira etapa. É a partir dela que a distância é calculada.</div>
+    <div class="callout info">Antes de hidratar, cada ativo precisa passar pelos <strong>gates de entrada</strong>: veja a tela <strong>Gates</strong>.</div>
   </div>`;
 }
 
@@ -3061,6 +3089,44 @@ function renderContractsPayload() {
   </div>`;
 }
 
+function renderContractsGates() {
+  return `
+  <div class="shell stack">
+    <div class="section-head">
+      <div class="kicker">Contratos</div>
+      <h2>Gates de entrada na carga</h2>
+      <p class="section-desc">Um ativo só entra na carga de contexto se passar nas seis condições abaixo. Quando uma falha, o montador devolve o código de falha correspondente em vez de improvisar.</p>
+    </div>
+    <div class="panel tbl-wrap">
+      <table>
+        <thead><tr><th>Gate</th><th>Pergunta</th><th>Se falhar</th><th>No caso da loja</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Certificação</strong></td><td>O ativo está certificado e dentro da validade?</td><td>TERM_NOT_CERTIFIED · INDICATOR_NOT_CERTIFIED · CERTIFICATION_EXPIRED</td><td>“Disponibilidade” aprovado e vigente; “Taxa de ruptura”, em rascunho, fica de fora</td></tr>
+          <tr><td><strong>2 · Escopo e acesso</strong></td><td>O domínio e a alçada do pedido permitem usar o ativo?</td><td>DOMAIN_FORBIDDEN · SCOPE_NOT_AUTHORIZED</td><td>Ativos de escopo local só servem ao domínio Consumidores</td></tr>
+          <tr><td><strong>3 · Descoberta</strong></td><td>Existe vínculo ativo entre o ativo e o caso de uso? Sem vínculo, não entra, mesmo certificado.</td><td>USE_CASE_EMPTY · DOMAIN_LINK_INVALID</td><td>Estoque e distância vinculados a <code>disponibilidade_produto_lojas</code></td></tr>
+          <tr><td><strong>4 · Versão</strong></td><td>A referência cita a versão da fonte (quando a fonte versiona)?</td><td>Referência recusada e registrada na auditoria (código a definir)</td><td>A resposta ao atendente consegue citar de qual versão da definição veio</td></tr>
+          <tr><td><strong>5 · Frescor</strong></td><td>A idade da evidência na L2 está dentro do acordo do caso?</td><td>EVIDENCE_STALE</td><td>Estoque dentro do acordo de frescor (hipótese de 60 min; decisão nº 2)</td></tr>
+          <tr><td><strong>6 · Precedência</strong></td><td>Catálogo e Gestor de Tabelas divergem? Regra proposta: texto no Catálogo; linhagem e job no GT; o conflito é registrado.</td><td>SOURCE_CONFLICT</td><td>Descrição da tabela de estoque (Catálogo) × linhagem dela (GT)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout neutral">A regra de precedência do gate 6 é uma <strong>proposta</strong> para validar com a Curadoria de Engenharia Semântica. Divergências fora desse par continuam com o árbitro da definição.</div>
+    <div class="panel tbl-wrap">
+      <div class="dive-tag" style="margin-bottom:8px">ANTI-PADRÕES A EVITAR</div>
+      <table>
+        <thead><tr><th>Evitar</th><th>Por quê</th></tr></thead>
+        <tbody>
+          <tr><td>Fontes de Verdade apontando para domínio ou caso de uso</td><td>Inverte o fluxo. Domínio e caso escolhem os ativos; o ativo não precisa conhecer quem o usa.</td></tr>
+          <tr><td>Gravar o id do caso de uso dentro de cada Fonte de Verdade</td><td>Um ativo atende a vários casos. A ligação vive no Índice de Vínculos, que é persistente e governado.</td></tr>
+          <tr><td>Pular a L2 e ler BigQuery cru na hora de montar</td><td>A evidência chega sem cálculo certificado, sem granularidade definida e sem frescor.</td></tr>
+          <tr><td>Tratar a carga de contexto como produto guardado</td><td>Vira cópia que envelhece. Persistem o caso de uso, os vínculos, as Fontes de Verdade e a telemetria; a carga, não.</td></tr>
+          <tr><td>Misturar a plataforma de execução com a fonte de significado</td><td>O Conecta GB executa e registra. Termo e indicador continuam nas Fontes de Verdade.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
 function renderContractsFail() {
   return `
   <div class="shell stack">
@@ -3075,7 +3141,7 @@ function renderContractsFail() {
       <div class="fail"><strong>INDICATOR_NOT_CERTIFIED</strong><span>Indicador em rascunho ou descontinuado.</span></div>
       <div class="fail"><strong>TERM_NOT_CERTIFIED</strong><span>Termo sem definição aprovada.</span></div>
       <div class="fail"><strong>EVIDENCE_STALE</strong><span>Frescor acima do acordo de nível de serviço: responder com ressalva ou escalar.</span></div>
-      <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Fontes certificadas divergentes (ex.: Catálogo × GT): o árbitro da definição decide.</span></div>
+      <div class="fail"><strong>SOURCE_CONFLICT</strong><span>Fontes certificadas divergentes. Catálogo × GT segue a precedência proposta (texto no Catálogo, linhagem e job no GT) e o conflito vai para a auditoria; o resto, o árbitro da definição decide.</span></div>
       <div class="fail"><strong>CERTIFICATION_EXPIRED</strong><span>Certificação vencida: revalidar antes de usar.</span></div>
       <div class="fail"><strong>SCOPE_NOT_AUTHORIZED</strong><span>Ativo de escopo local usado fora do seu domínio.</span></div>
       <div class="fail"><strong>USE_CASE_EMPTY</strong><span>Descoberta sem Ativos de Dados (Assets) certificados.</span></div>
@@ -3096,6 +3162,7 @@ const GLOSSARY = [
   ["Domínio de dados", "Jornada de negócio ou produto com responsável claro (dono do domínio e curador)."],
   ["EBX", "TIBCO EBX: plataforma de gestão de dados mestres usada no MDM."],
   ["Frescor", "Idade da informação em relação ao acordo definido (ex.: estoque com mais de 60 minutos pode estar desatualizado)."],
+  ["Gate de entrada", "Condição que um ativo precisa cumprir para entrar na carga de contexto: certificação, escopo, vínculo, versão, frescor e precedência."],
   ["Golden Record", "Versão oficial e única de um dado mestre."],
   ["Conjunto de referência (golden set)", "Perguntas com respostas conhecidas, usadas para medir a acurácia e detectar regressões."],
   ["ID Único", "Chave canônica do consumidor pessoa física, resultado de matching e deduplicação entre canais."],
