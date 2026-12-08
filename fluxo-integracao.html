@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fluxo de integração · Camada de Contexto</title>
+<meta name="description" content="Fluxo de negócio explicativo: como as integrações da Camada de Contexto geram contextos confiáveis para agentes e decisões." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  (function () {
+    try {
+      var key = "cl-theme";
+      var saved = localStorage.getItem(key);
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #0f172a;
+    --ink-soft: #1e293b;
+    --muted: #64748b;
+    --line: rgba(15, 23, 42, 0.12);
+    --accent: #0284c7;
+    --accent-deep: #0369a1;
+    --accent-soft: #e0f2fe;
+    --accent-2: #db2777;
+    --ok: #059669;
+    --ok-soft: #d1fae5;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --paper: #ffffff;
+    --bg-base: #f8fafc;
+    --bg-glow-1: #bae6fd88;
+    --bg-glow-2: #fbcfe888;
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-strong: rgba(255, 255, 255, 0.94);
+    --shadow: 0 18px 50px rgba(2, 6, 23, 0.10);
+    --radius: 18px;
+    --font-display: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --step-1: #0369a1;
+    --step-2: #0f766e;
+    --step-3: #a16207;
+    --step-4: #be185d;
+    --step-5: #4338ca;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e2e8f0;
+    --ink-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --accent: #38bdf8;
+    --accent-deep: #7dd3fc;
+    --accent-soft: rgba(14, 165, 233, 0.18);
+    --accent-2: #f472b6;
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.15);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --paper: #111827;
+    --bg-base: #020617;
+    --bg-glow-1: rgba(14, 165, 233, 0.18);
+    --bg-glow-2: rgba(219, 39, 119, 0.12);
+    --surface: rgba(15, 23, 42, 0.72);
+    --surface-strong: rgba(30, 41, 59, 0.92);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --step-1: #38bdf8;
+    --step-2: #2dd4bf;
+    --step-3: #fbbf24;
+    --step-4: #f472b6;
+    --step-5: #a5b4fc;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--ink);
+    font-family: var(--font-body);
+    background:
+      radial-gradient(1100px 520px at 6% -10%, var(--bg-glow-1), transparent 55%),
+      radial-gradient(900px 480px at 96% 0%, var(--bg-glow-2), transparent 48%),
+      var(--bg-base);
+    transition: background 0.35s var(--ease), color 0.25s var(--ease);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .brand-mark {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .theme-toggle {
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .theme-toggle:hover {
+    background: rgba(14, 165, 233, 0.18);
+    transform: translateY(-1px);
+  }
+  .theme-toggle svg { width: 18px; height: 18px; display: none; }
+  html[data-theme="light"] .theme-toggle .icon-moon,
+  html:not([data-theme]) .theme-toggle .icon-moon { display: block; }
+  html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+  .page {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 36px 0 72px;
+  }
+
+  .hero {
+    position: relative;
+    padding: 28px 0 18px;
+    animation: rise 0.7s var(--ease) both;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+    max-width: 16ch;
+  }
+  .hero h1 .accent { color: var(--accent-deep); }
+  .lede {
+    margin: 0;
+    max-width: 54ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .principle {
+    margin-top: 22px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 70ch;
+  }
+  .principle strong { color: var(--ink); }
+
+  .flow-shell {
+    margin-top: 34px;
+    padding: 22px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+    animation: rise 0.8s var(--ease) 0.08s both;
+  }
+  .flow-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding: 0 6px;
+  }
+  .flow-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .flow-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .flow::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--step-1), var(--step-2), var(--step-3), var(--step-4), var(--step-5));
+    opacity: 0.35;
+    z-index: 0;
+  }
+
+  .step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 8px 12px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    border-radius: 14px;
+    transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .step:hover,
+  .step:focus-visible {
+    background: var(--surface-strong);
+    outline: none;
+    transform: translateY(-2px);
+  }
+  .step.active {
+    background: var(--surface-strong);
+  }
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    margin: 0 auto;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--step-color) 18%, transparent);
+    background: var(--step-color);
+    transition: transform 0.35s var(--ease);
+  }
+  .step.active .step-num,
+  .step:hover .step-num { transform: scale(1.06); }
+  .step[data-step="1"] { --step-color: var(--step-1); }
+  .step[data-step="2"] { --step-color: var(--step-2); }
+  .step[data-step="3"] { --step-color: var(--step-3); }
+  .step[data-step="4"] { --step-color: var(--step-4); }
+  .step[data-step="5"] { --step-color: var(--step-5); }
+
+  .step-body {
+    padding: 12px 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    min-height: 168px;
+  }
+  .step-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--step-color);
+    margin-bottom: 6px;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .step-text {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--step-color) 12%, transparent);
+    color: var(--ink-soft);
+    border: 1px solid color-mix(in srgb, var(--step-color) 22%, transparent);
+  }
+
+  .detail {
+    margin-top: 18px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--active-color, var(--accent)) 8%, transparent), transparent 70%),
+      var(--surface-strong);
+    animation: fadeIn 0.35s var(--ease);
+  }
+  .detail-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .detail h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .detail-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--active-color, var(--accent-deep));
+  }
+  .detail p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 72ch;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .detail-item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .detail-item strong {
+    display: block;
+    font-size: 0.84rem;
+    margin-bottom: 4px;
+  }
+  .detail-item span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .story {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    animation: rise 0.85s var(--ease) 0.14s both;
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 22px;
+  }
+  .panel h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .panel .sub {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .timeline {
+    display: grid;
+    gap: 0;
+  }
+  .t-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
+  .t-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .t-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin-top: 5px;
+    flex: 0 0 auto;
+  }
+  .t-line {
+    width: 2px;
+    flex: 1;
+    background: var(--line);
+    margin: 6px 0;
+  }
+  .t-item:last-child .t-line { display: none; }
+  .t-copy { padding-bottom: 16px; }
+  .t-copy strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+  }
+  .t-copy span {
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .legend {
+    display: grid;
+    gap: 10px;
+  }
+  .legend-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .legend-row b {
+    font-size: 0.8rem;
+    color: var(--accent-deep);
+  }
+  .legend-row span {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .footer-note {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .footer-note a {
+    color: var(--accent-deep);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer-note a:hover { text-decoration: underline; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 980px) {
+    .flow {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .flow::before {
+      top: 24px;
+      bottom: 24px;
+      left: 29px;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, var(--step-1), var(--step-2), var(--step-3), var(--step-4), var(--step-5));
+    }
+    .step {
+      grid-template-columns: 44px 1fr;
+      display: grid;
+      align-items: start;
+      gap: 14px;
+      padding: 6px;
+    }
+    .step-num { margin: 0; }
+    .step-body { min-height: 0; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .story { grid-template-columns: 1fr; }
+    .legend-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 12px 16px; }
+    .brand-sub { display: none; }
+    .page { width: calc(100% - 24px); padding-top: 24px; }
+    .hero h1 { max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Camada de Contexto</div>
+      <div class="brand-sub">Fluxo de integração · visão de negócio</div>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="kicker">Experimento · desenho de integração</div>
+      <h1>Camada de Contexto <span class="accent">em cinco movimentos</span></h1>
+      <p class="lede">
+        Um fluxo de negócio alto: da intenção à resposta com fonte citada —
+        mostrando como os produtos se integram sem virar um diagrama técnico de sistemas.
+      </p>
+      <div class="principle">
+        <strong>Princípio:</strong> o caso de uso define a intenção; as fontes certificadas
+        guardam o significado; o montador só junta o recorte da tarefa; o agente executa e cita.
+      </div>
+    </section>
+
+    <section class="flow-shell" aria-label="Fluxo de integração">
+      <div class="flow-head">
+        <div>
+          <h2>Como a integração acontece</h2>
+          <p>Clique em cada etapa para ver o que entra e o que sai.</p>
+        </div>
+      </div>
+
+      <div class="flow" role="tablist" aria-label="Etapas do fluxo">
+        <button class="step active" type="button" role="tab" aria-selected="true" data-step="1" id="tab-1">
+          <span class="step-num">1</span>
+          <span class="step-body">
+            <div class="step-label">Definir</div>
+            <h3 class="step-title">Intenção de negócio</h3>
+            <p class="step-text">Domínio e caso de uso dizem o que se quer decidir e quem é dono.</p>
+            <div class="step-tags">
+              <span class="tag">Gestor de Domínios</span>
+              <span class="tag">Casos de Uso</span>
+            </div>
+          </span>
+        </button>
+
+        <button class="step" type="button" role="tab" aria-selected="false" data-step="2" id="tab-2">
+          <span class="step-num">2</span>
+          <span class="step-body">
+            <div class="step-label">Certificar</div>
+            <h3 class="step-title">Conhecimento oficial</h3>
+            <p class="step-text">Termos, indicadores, mestres e metadados entram só quando certificados.</p>
+            <div class="step-tags">
+              <span class="tag">Indicadores</span>
+              <span class="tag">Glossário</span>
+              <span class="tag">MDM</span>
+            </div>
+          </span>
+        </button>
+
+        <button class="step" type="button" role="tab" aria-selected="false" data-step="3" id="tab-3">
+          <span class="step-num">3</span>
+          <span class="step-body">
+            <div class="step-label">Vincular</div>
+            <h3 class="step-title">Ativos ao caso</h3>
+            <p class="step-text">A descoberta liga cada ativo ao domínio e ao caso — a despensa etiquetada.</p>
+            <div class="step-tags">
+              <span class="tag">Índice de Vínculos</span>
+              <span class="tag">Catálogo</span>
+            </div>
+          </span>
+        </button>
+
+        <button class="step" type="button" role="tab" aria-selected="false" data-step="4" id="tab-4">
+          <span class="step-num">4</span>
+          <span class="step-body">
+            <div class="step-label">Montar</div>
+            <h3 class="step-title">Contexto da tarefa</h3>
+            <p class="step-text">Na hora da pergunta, o montador monta a carga efêmera com evidências do GCP.</p>
+            <div class="step-tags">
+              <span class="tag">Montador L3</span>
+              <span class="tag">GCP / BigQuery</span>
+            </div>
+          </span>
+        </button>
+
+        <button class="step" type="button" role="tab" aria-selected="false" data-step="5" id="tab-5">
+          <span class="step-num">5</span>
+          <span class="step-body">
+            <div class="step-label">Decidir</div>
+            <h3 class="step-title">Resposta citável</h3>
+            <p class="step-text">Agente e modelos usam a carga, respondem com fonte e registram a sessão.</p>
+            <div class="step-tags">
+              <span class="tag">Conecta GenAI</span>
+              <span class="tag">Agente GB</span>
+            </div>
+          </span>
+        </button>
+      </div>
+
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </section>
+
+    <section class="story">
+      <div class="panel">
+        <h2>Narrativa ponta a ponta</h2>
+        <p class="sub">O mesmo fluxo, contado como jornada de negócio — do “por quê” ao “com que prova”.</p>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-rail"><span class="t-dot"></span><span class="t-line"></span></div>
+            <div class="t-copy">
+              <strong>Alguém precisa de uma decisão</strong>
+              <span>Ex.: “produto não encontrado na loja”. O caso de uso e o domínio Consumidores ancoram a intenção.</span>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-rail"><span class="t-dot"></span><span class="t-line"></span></div>
+            <div class="t-copy">
+              <strong>O conhecimento já foi governado</strong>
+              <span>Termo “disponibilidade”, mestres de produto/loja e tabelas documentadas estão certificados nas fontes oficiais.</span>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-rail"><span class="t-dot"></span><span class="t-line"></span></div>
+            <div class="t-copy">
+              <strong>Os ativos certos estão etiquetados</strong>
+              <span>O Índice de Vínculos responde: “o que existe para este caso?” — sem varrer a empresa inteira.</span>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-rail"><span class="t-dot"></span><span class="t-line"></span></div>
+            <div class="t-copy">
+              <strong>O contexto nasce na hora</strong>
+              <span>O montador hidrata significado + evidências (estoque, distância) e entrega uma carga com versão e frescor.</span>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-rail"><span class="t-dot"></span></div>
+            <div class="t-copy">
+              <strong>A resposta chega com rastreio</strong>
+              <span>Conecta GenAI e Agente GB executam; humanos e sistemas veem a resposta e as fontes citadas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>O que cada família faz</h2>
+        <p class="sub">Papéis de negócio — sem setas técnicas.</p>
+        <div class="legend">
+          <div class="legend-row">
+            <b>Governança</b>
+            <span>Domínios e Casos de Uso definem fronteira, dono e intenção recorrente.</span>
+          </div>
+          <div class="legend-row">
+            <b>Significado</b>
+            <span>Indicadores, Glossário e Dados Mestres são a verdade oficial do “o que isso quer dizer”.</span>
+          </div>
+          <div class="legend-row">
+            <b>Descoberta</b>
+            <span>Catálogo, Gestor de Tabelas e Índice de Vínculos mostram o que existe e o que pode entrar no caso.</span>
+          </div>
+          <div class="legend-row">
+            <b>Evidência</b>
+            <span>GCP materializa números e fatos com frescor — a prova que acompanha a definição.</span>
+          </div>
+          <div class="legend-row">
+            <b>Execução</b>
+            <span>Conecta GenAI e Agente GB usam a carga montada e devolvem decisão citável a humanos e sistemas.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Experimento visual alinhado ao esquema validado de geração de contextos.
+      Apresentação didática:
+      <a href="https://giovanni-da-cruz.github.io/context-layer-apresentacao/" target="_blank" rel="noopener">Camada de Contexto</a>.
+    </p>
+  </main>
+
+<script>
+(function () {
+  var details = {
+    "1": {
+      color: "var(--step-1)",
+      meta: "Etapa 1 · Definir",
+      title: "Intenção de negócio",
+      body: "Antes de integrar dados, o negócio declara o domínio (ownership e fronteira) e o caso de uso (decisão ou pergunta recorrente). Isso vira identidade estável — domain_id e use_case_id — que guia toda a cadeia.",
+      items: [
+        { t: "Entra", d: "Pergunta de negócio, área dona, alçada desejada." },
+        { t: "Produtos", d: "Gestor de Domínios · Gestor de Casos de Uso." },
+        { t: "Sai", d: "Intenção nomeada e autorizada para descoberta." }
+      ]
+    },
+    "2": {
+      color: "var(--step-2)",
+      meta: "Etapa 2 · Certificar",
+      title: "Conhecimento oficial",
+      body: "As Fontes de Verdade certificam o significado: o que é o indicador, o termo, o mestre. Sem certificação, o ativo não entra no contexto — evita resposta inventada ou definição informal.",
+      items: [
+        { t: "Entra", d: "Propostas de termo, KPI, mestre e documentação." },
+        { t: "Produtos", d: "Indicadores · Glossário · Dados Mestres · Catálogo · Gestor de Tabelas." },
+        { t: "Sai", d: "Ativos com status certificado e versão." }
+      ]
+    },
+    "3": {
+      color: "var(--step-3)",
+      meta: "Etapa 3 · Vincular",
+      title: "Ativos ao caso",
+      body: "O Índice de Vínculos associa ativos ao domínio e ao caso de uso. É a ponte de descoberta: na hora da tarefa, o montador pergunta “o que existe para este caso?” em vez de varrer tudo.",
+      items: [
+        { t: "Entra", d: "Ativos certificados + domain_id / use_case_id." },
+        { t: "Produtos", d: "Índice de Vínculos · Catálogo (descoberta)." },
+        { t: "Sai", d: "Lista elegível de ativos para aquele caso." }
+      ]
+    },
+    "4": {
+      color: "var(--step-4)",
+      meta: "Etapa 4 · Montar",
+      title: "Contexto da tarefa",
+      body: "O montador lê as fontes, busca evidências no GCP e monta a carga efêmera (task, entidade, semântica, evidência, origens, auditoria). O contexto não vira produto cadastrado — nasce e some com a tarefa.",
+      items: [
+        { t: "Entra", d: "Pedido do agente + ativos vinculados + evidências." },
+        { t: "Produtos", d: "Camada de Contexto (L3) · GCP / camada semântica." },
+        { t: "Sai", d: "context_payload citável, com frescor e versões." }
+      ]
+    },
+    "5": {
+      color: "var(--step-5)",
+      meta: "Etapa 5 · Decidir",
+      title: "Resposta citável",
+      body: "Conecta GenAI governa acesso aos modelos; Agente GB executa a interação. A resposta chega a humanos, agentes e sistemas com referência às fontes — e a sessão fica registrada para aprender.",
+      items: [
+        { t: "Entra", d: "Carga de contexto + alçada do agente." },
+        { t: "Produtos", d: "Conecta GenAI · Agente GB." },
+        { t: "Sai", d: "Decisão/resposta + log; carga não vira SoT." }
+      ]
+    }
+  };
+
+  var detailEl = document.getElementById("detail");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+
+  function render(step) {
+    var d = details[step];
+    detailEl.style.setProperty("--active-color", d.color);
+    detailEl.innerHTML =
+      '<div class="detail-top">' +
+        "<h3>" + d.title + "</h3>" +
+        '<div class="detail-meta">' + d.meta + "</div>" +
+      "</div>" +
+      "<p>" + d.body + "</p>" +
+      '<div class="detail-grid">' +
+        d.items.map(function (item) {
+          return (
+            '<div class="detail-item"><strong>' +
+            item.t +
+            "</strong><span>" +
+            item.d +
+            "</span></div>"
+          );
+        }).join("") +
+      "</div>";
+  }
+
+  function activate(btn) {
+    steps.forEach(function (s) {
+      var on = s === btn;
+      s.classList.toggle("active", on);
+      s.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    render(btn.getAttribute("data-step"));
+  }
+
+  steps.forEach(function (btn) {
+    btn.addEventListener("click", function () { activate(btn); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var i = steps.indexOf(btn);
+      var next = e.key === "ArrowRight"
+        ? steps[(i + 1) % steps.length]
+        : steps[(i - 1 + steps.length) % steps.length];
+      next.focus();
+      activate(next);
+    });
+  });
+
+  render("1");
+
+  var themeBtn = document.querySelector(".theme-toggle");
+  themeBtn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("cl-theme", next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
