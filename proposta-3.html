@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Proposta 3 · Camada de Contexto — arquitetura de solução</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: Inter, "Noto Sans", "Liberation Sans", sans-serif;
+    color: #222;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 420mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+    padding: 12mm 14mm 12mm 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+  .stripe {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 7px;
+    background: linear-gradient(
+      #d4d92e 0 20%,
+      #61ab91 20% 40%,
+      #3c9ad5 40% 60%,
+      #0c74ac 60% 80%,
+      #ea5b26 80% 100%
+    );
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7mm;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3.5px 10px;
+    border-radius: 999px;
+    border: 1px solid #d5dbe0;
+    color: #3a3a3a;
+    background: #fff;
+  }
+  .pill.on {
+    background: #0c74ac;
+    border-color: #0c74ac;
+    color: #fff;
+  }
+  .pg {
+    font-size: 11px;
+    color: #8a8a8a;
+    font-weight: 500;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 3mm;
+  }
+  h2 {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 3mm;
+  }
+  .lede {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #3d3d3d;
+    max-width: 210mm;
+  }
+  .lede.wide { max-width: none; }
+  .muted { color: #5c5c5c; }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5.5mm; }
+  .foot {
+    flex-shrink: 0;
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: 1px solid #e8ecef;
+    font-size: 10px;
+    color: #8a8a8a;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Cover */
+  .page.cover {
+    background: #222;
+    color: #fff;
+    padding: 16mm 18mm 14mm 18mm;
+    justify-content: space-between;
+  }
+  .page.cover h1 {
+    font-size: 44px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 5mm;
+    max-width: 280mm;
+  }
+  .page.cover .lede {
+    color: #c8c8c8;
+    font-size: 16px;
+    max-width: 240mm;
+    line-height: 1.5;
+  }
+  .cover-mid { margin-top: auto; margin-bottom: auto; padding: 8mm 0; }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 10mm;
+    max-width: 300mm;
+  }
+  .cover-stat {
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 5mm 6mm;
+  }
+  .cover-stat b { display: block; font-size: 16px; margin-bottom: 2mm; color: #fff; }
+  .cover-stat span { font-size: 12.5px; color: #b0b0b0; line-height: 1.4; }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cover-meta { font-size: 12.5px; color: #9a9a9a; line-height: 1.6; }
+  .cover-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .page.cover .pill { border-color: #555; color: #ddd; background: transparent; }
+  .page.cover .pill.on { background: #0c74ac; border-color: #0c74ac; color: #fff; }
+  .page.cover .pg { color: #8a8a8a; }
+  .close-quote {
+    background: #222;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8mm 9mm;
+    margin-top: auto;
+  }
+  .close-quote h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 3mm;
+    line-height: 1.2;
+  }
+  .close-quote p { font-size: 14px; color: #c8c8c8; line-height: 1.45; }
+
+  /* Cards / tables */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+  .page.tight .body { gap: 3.5mm; }
+  .page.tight td { padding: 1.5mm 3mm; }
+  .page.tight th { padding: 1.8mm 3mm; }
+  .page.tight .card li { padding: 1.5mm 0; }
+  .page.tight h2 { margin-bottom: 2mm; }
+  .page.tight .lede { margin-bottom: 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .card {
+    border: 1px solid #e3e8ec;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .card h3 {
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2.6mm 4mm;
+    background: #0c74ac;
+    color: #fff;
+    font-weight: 650;
+  }
+  .card.neg h3 { background: #222; }
+  .card ul { list-style: none; padding: 2.5mm 4mm 3.5mm; }
+  .card li {
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 2.2mm 0;
+    border-bottom: 1px solid #f0f2f4;
+  }
+  .card li:last-child { border-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th {
+    text-align: left;
+    background: #0c74ac;
+    color: #fff;
+    font-weight: 600;
+    padding: 2.4mm 3.2mm;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+  }
+  td {
+    padding: 2.3mm 3.2mm;
+    border-bottom: 1px solid #e8ecef;
+    vertical-align: top;
+    line-height: 1.38;
+  }
+  tr:nth-child(even) td { background: #f6f8fa; }
+  .callout {
+    padding: 3.2mm 4mm;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.42;
+    background: #e7f4fa;
+    border: 1px solid #c5e3f0;
+  }
+  .callout.warn {
+    background: #fff4e5;
+    border-color: #f0d6b0;
+    color: #6b3a0e;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+  }
+  .stat {
+    background: #f4f7f9;
+    border: 1px solid #e3e8ec;
+    border-radius: 8px;
+    padding: 3.5mm 4mm;
+  }
+  .stat.info { background: #e7f4fa; border-color: #c5e3f0; }
+  .stat.ok { background: #e8f6ee; border-color: #c6e6d2; }
+  .stat b { display: block; font-size: 15px; margin-bottom: 1.2mm; }
+  .stat span { font-size: 12.5px; color: #5c5c5c; line-height: 1.35; }
+
+  /* Architecture */
+  .arch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4mm;
+    min-height: 0;
+    justify-content: space-between;
+  }
+  .layer {
+    border: 1px solid #d5dbe3;
+    background: #fafbfc;
+    border-radius: 8px;
+    padding: 2.6mm 3.2mm 3mm;
+    flex: 0 0 auto;
+  }
+  .layer.accent { border-color: #0c74ac; background: #f3fafd; }
+  .layer.hero {
+    border: 2px solid #0a5f8a;
+    background: #eaf4f9;
+  }
+  .layer.l1 { display: flex; flex-direction: column; }
+  .layer-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2mm;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #222;
+    color: #fff;
+    padding: 1.5px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .accent .tag { background: #0c74ac; }
+  .hero .tag { background: #0a5f8a; }
+  .layer-head strong { font-size: 13.5px; }
+  .boxes { display: grid; gap: 2.2mm; }
+  .layer.l1 .boxes { flex: 1; }
+  .g4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .box {
+    background: #fff;
+    border: 1px solid #e1e6ea;
+    border-radius: 6px;
+    padding: 2.4mm 2.8mm;
+  }
+  .hero .box { border-color: #b9d7e6; }
+  .box b { display: block; font-size: 12.5px; margin-bottom: 1mm; }
+  .box span { display: block; font-size: 11.5px; color: #5c5c5c; line-height: 1.32; }
+  .arrow {
+    text-align: center;
+    font-size: 11px;
+    color: #5a5a5a;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    flex-shrink: 0;
+  }
+
+  .split-top { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 6mm; }
+  .section { display: flex; flex-direction: column; gap: 3mm; }
+  .grow { flex: 1; min-height: 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 Capa -->
+<section class="page cover">
+  <div class="stripe"></div>
+  <div class="top" style="margin-bottom:0;">
+    <div class="brand">
+      <span class="pill on">Proposta 3</span>
+      <span class="pill">Sem piloto neste momento</span>
+    </div>
+    <span class="pg">01 / 06</span>
+  </div>
+  <div class="cover-mid">
+    <h1>Camada de Contexto —<br>arquitetura de solução</h1>
+    <p class="lede">Terceira abordagem: espinha L0–L4, mapeamento por jornada, contrato no caso, Looker como motor, MCP como canal preferencial.</p>
+    <div class="cover-stats">
+      <div class="cover-stat"><b>Mesma verdade</b><span>Significado certificado na L1, cálculo na L2</span></div>
+      <div class="cover-stat"><b>Recorte mínimo</b><span>Só o que o caso autoriza, com alçada</span></div>
+      <div class="cover-stat"><b>Momento certo</b><span>Frescor e evento entram na carga</span></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div>
+      <p class="cover-meta">Grupo Boticário · GB Tech</p>
+      <p class="cover-meta">Looker executa · mapeamento de 5 etapas · contrato contextual no caso · MCP preferencial · piloto fora deste momento</p>
+    </div>
+    <div class="cover-tabs">
+      <span class="pill">01 Definição</span>
+      <span class="pill">02 Arquitetura</span>
+      <span class="pill">03 Mapeamento e contrato</span>
+      <span class="pill">04 Runtime e entrega</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Definição -->
+<section class="page">
+  <div class="stripe"></div>
+  <div class="top">
+    <div class="brand">
+      <span class="pill on">01 Definição</span>
+      <span class="pill">Proposta 3</span>
+    </div>
+    <span class="pg">02 / 06</span>
+  </div>
+  <h1>O que é a Camada de Contexto</h1>
+  <p class="lede wide">O montador governado que, a cada intenção, lê Fontes de Verdade já certificadas, aplica o contrato do caso de uso e entrega o recorte mínimo — significado, evidência, permissão e estado — para pessoas e agentes decidirem com a mesma verdade.</p>
+  <p class="lede muted" style="margin-top:2mm;">A carga nasce na hora e some depois. O que fica: o caso, o contrato, os ativos certificados e o registro de auditoria.</p>
+
+  <div class="body" style="margin-top:5mm;">
+    <div class="stats">
+      <div class="stat"><b>Mesma verdade</b><span>Significado certificado na L1, cálculo na L2</span></div>
+      <div class="stat info"><b>Recorte mínimo</b><span>Só o que o caso autoriza, com alçada</span></div>
+      <div class="stat ok"><b>Momento certo</b><span>Frescor e evento entram na carga</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>É</h3>
+        <ul>
+          <li>Mediação entre o patrimônio de dados e os consumidores cognitivos (agentes, BI, copilotos).</li>
+          <li>Cliente das Fontes de Verdade: lê domínio, termo, indicador, mestre, catálogo e evidência.</li>
+          <li>Entrega preferencial via MCP, com o mesmo núcleo na API.</li>
+        </ul>
+      </div>
+      <div class="card neg">
+        <h3>Não é</h3>
+        <ul>
+          <li>Não é data lake nem cópia das tabelas.</li>
+          <li>Não é o Looker, o Catálogo ou o Gemini — cada um ocupa a sua camada.</li>
+          <li>Não é RAG solto, nem ferramenta única comprada de prateleira.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h2>Faz e não faz</h2>
+      <table>
+        <thead><tr><th style="width:50%">Faz</th><th>Não faz</th></tr></thead>
+        <tbody>
+          <tr><td>Descobre ativos do caso, aplica o contrato e monta a carga.</td><td>Não grava definição de negócio (termo, fórmula, domínio).</td></tr>
+          <tr><td>Filtra permissão e alçada antes da inferência.</td><td>Não corrige dado sujo na origem.</td></tr>
+          <tr><td>Cruza número certificado com evidência não estruturada, se o contrato permitir.</td><td>Não deixa ata ou planilha recalcular KPI.</td></tr>
+          <tr><td>Registra o que foi usado (ids e versões).</td><td>Não substitui julgamento humano fora de alçada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">Princípio: Fontes de Verdade definem · Looker/BigQuery calculam · a Camada de Contexto monta · o canal executa. A infra GCP já existe; a camada é o montador, o contrato e os donos — não um produto novo de dados.</div>
+  </div>
+  <div class="foot"><span>Camada de Contexto — arquitetura de solução</span><span>Material da apresentação original não foi alterado</span></div>
+</section>
+
+<!-- 3 Arquitetura -->
+<section class="page">
+  <div class="stripe"></div>
+  <div class="top">
+    <div class="brand">
+      <span class="pill on">02 Arquitetura</span>
+      <span class="pill">Cinco camadas · a Camada de Contexto é só a L3</span>
+    </div>
+    <span class="pg">03 / 06</span>
+  </div>
+  <h1>Arquitetura de solução</h1>
+  <p class="lede wide">Cinco camadas. A Camada de Contexto é só a L3. Looker executa na L2; quem define o indicador continua na L1.</p>
+
+  <div class="arch" style="margin-top:3mm;">
+    <div class="layer">
+      <div class="layer-head"><span class="tag">L0</span><strong>Dados, mestres e origem</strong></div>
+      <div class="boxes g4">
+        <div class="box"><b>BigQuery</b><span>Tabelas e fatos. Ainda sem o cálculo certificado da métrica.</span></div>
+        <div class="box"><b>Hub de Eventos</b><span>Tópicos Kafka: estado quase em tempo real, quando o caso exigir frescor.</span></div>
+        <div class="box"><b>Drive, APIs, arquivos</b><span>Não estruturado e semiestruturado. Entram só com dono e contrato.</span></div>
+        <div class="box"><b>MDM (EBX)</b><span>Dados mestres e de referência: produto, loja, cliente, quando a tarefa usa identidade.</span></div>
+      </div>
+    </div>
+    <div class="arrow">↓&ensp;metadados, mestres e identidade</div>
+    <div class="layer accent l1">
+      <div class="layer-head"><span class="tag">L1</span><strong>Significado e governança</strong></div>
+      <div class="boxes g3">
+        <div class="box"><b>Gestor de Domínios</b><span>Jornada ou produto, dono e curador. Fixa o escopo.</span></div>
+        <div class="box"><b>Caso de uso + contrato</b><span>Intenção persistente e as quatro regras: precedência, escopo, validade, alçada.</span></div>
+        <div class="box"><b>Glossário</b><span>Termo oficial. O agente cita a definição, não inventa.</span></div>
+        <div class="box"><b>Gestor de Indicadores</b><span>Ficha da métrica: fórmula, dono, versão, certificação. Looker não substitui isso.</span></div>
+        <div class="box"><b>Catálogo e Gestor de Tabelas</b><span>Documentação, descoberta e linhagem. Citação da origem.</span></div>
+        <div class="box"><b>Índice de Vínculos</b><span>Qual ativo pertence a qual domínio e caso. Ponte da descoberta.</span></div>
+      </div>
+    </div>
+    <div class="arrow">↓&ensp;só ativo certificado e vinculado ao caso</div>
+    <div class="layer accent">
+      <div class="layer-head"><span class="tag">L2</span><strong>Cálculo certificado — Looker executa</strong></div>
+      <div class="boxes g3">
+        <div class="box"><b>Looker</b><span>Camada semântica de execução: calcula o indicador homologado. Não é a ficha.</span></div>
+        <div class="box"><b>BigQuery</b><span>Motor dos números e, quando couber, arquivos via ObjectRef.</span></div>
+        <div class="box"><b>Evidência</b><span>Valor, grain, frescor e versão. A mesma conta para BI e para o agente.</span></div>
+      </div>
+    </div>
+    <div class="arrow">↓&ensp;pedido da tarefa (agente, BI ou copiloto)</div>
+    <div class="layer hero">
+      <div class="layer-head"><span class="tag">L3</span><strong>Camada de Contexto — o montador</strong></div>
+      <div class="boxes g4">
+        <div class="box"><b>1. Descobrir</b><span>Ativos do caso no Índice, já certificados.</span></div>
+        <div class="box"><b>2. Hidratar</b><span>Lê L1 (significado) e L2 (número e estado).</span></div>
+        <div class="box"><b>3. Aplicar contrato</b><span>Precedência, escopo, validade, alçada.</span></div>
+        <div class="box"><b>4. Montar e descartar</b><span>Carga da tarefa. Depois some; fica a auditoria.</span></div>
+      </div>
+    </div>
+    <div class="arrow">↓&ensp;entrega preferencial: MCP (mesmo núcleo na API)</div>
+    <div class="layer">
+      <div class="layer-head"><span class="tag">L4</span><strong>Consumo</strong></div>
+      <div class="boxes g3">
+        <div class="box"><b>Conecta GB / Agentes</b><span>Executam com a carga. Citam ids e versões. Registram a sessão.</span></div>
+        <div class="box"><b>BI</b><span>Bebe da mesma L2. Não precisa da carga L3, mas usa a mesma métrica.</span></div>
+        <div class="box"><b>Gemini e outros canais</b><span>Um consumidor. O rito no canal é compilação do caso, não a fonte.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:3.5mm; flex-shrink:0;">L3 não define fórmula e não escolhe a tabela oficial. Se o indicador não estiver certificado na L1, a carga declara lacuna — o modelo não completa no chute.</div>
+  <div class="foot"><span>Camada de Contexto — arquitetura de solução</span><span>Looker executa na L2 · quem define o indicador continua na L1</span></div>
+</section>
+
+<!-- 4 Mapeamento e contrato -->
+<section class="page">
+  <div class="stripe"></div>
+  <div class="top">
+    <div class="brand">
+      <span class="pill on">03 Mapeamento e contrato</span>
+      <span class="pill">Jornada crítica · não é BPM da empresa</span>
+    </div>
+    <span class="pg">04 / 06</span>
+  </div>
+  <h1>Como um caso entra na camada</h1>
+  <p class="lede wide">Não mapeamos a empresa. Mapeamos a jornada crítica que o agente ou o BI vai atender. O mapeamento alimenta o caso de uso e o contrato — não vira um programa de BPM.</p>
+
+  <div class="body" style="margin-top:4mm;">
+    <table>
+      <thead><tr><th style="width:22%">Etapa</th><th>O que mapear</th><th>O que sobra na camada</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 · Gatilho e objetivo</b></td><td>Evento ou pergunta que inicia o fluxo e a decisão esperada.</td><td>Caso de uso: intenção, dono, alçada.</td></tr>
+        <tr><td><b>2 · Fontes estruturadas</b></td><td>Tabelas e indicadores oficiais que sustentam a decisão.</td><td>Vínculos para Catálogo, Indicadores e L2 (Looker/BigQuery).</td></tr>
+        <tr><td><b>3 · Fontes não estruturadas</b></td><td>Onde estão exceção, justificativa e acordo qualitativo.</td><td>Vínculos para Drive, ata, contrato — só com dono.</td></tr>
+        <tr><td><b>4 · Rito</b></td><td>Passo a passo homologado para cruzar número e evidência.</td><td>Compilação para um canal (MCP, skill, agente). A fonte é o caso.</td></tr>
+        <tr><td><b>5 · Saída e ação</b></td><td>Leitura, rascunho ou disparo, com limite de autonomia.</td><td>Alçada no contrato: o que o agente pode fazer sozinho.</td></tr>
+      </tbody>
+    </table>
+
+    <div>
+      <h2>Contrato contextual do caso</h2>
+      <p class="lede wide" style="margin-bottom:3mm;">Artefato persistente, irmão do caso de uso. Sem contrato, o montador não tem regra para resolver conflito.</p>
+      <table>
+        <thead><tr><th style="width:18%">Regra</th><th>Pergunta que fecha</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><b>Precedência</b></td><td>Qual fonte vence quando os números divergem?</td><td>Indicador certificado na L2 vence planilha e ata. Ata explica o motivo, não recalcula.</td></tr>
+          <tr><td><b>Escopo e semântica</b></td><td>Qual domínio, quais filtros obrigatórios, o que o termo significa?</td><td>“Cliente ativo” usa o termo do Glossário e o recorte do domínio.</td></tr>
+          <tr><td><b>Validade e estado</b></td><td>Até quando vale, o que está obsoleto, qual frescor mínimo?</td><td>Ignorar rascunho. Se o caso for operacional, o evento pode vencer o lote.</td></tr>
+          <tr><td><b>Alçada</b></td><td>O que o agente lê, redige ou dispara — e o que pede humano?</td><td>Ler e montar sozinho. Ação em sistema só com aprovação.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">Precedência é do caso, não uma lei única da empresa. Em KPI de HQ, Looker vence planilha. Em estado operacional, o evento vivo pode vencer o número em lote.</div>
+
+    <div>
+      <h2>Pessoas no desenho</h2>
+      <p class="lede wide" style="margin-bottom:3mm;">O dono do processo se nomeia quando houver caso concreto. Neste momento o papel existe no desenho; não há piloto para preenchê-lo.</p>
+      <table>
+        <thead><tr><th style="width:26%">Papel</th><th>Decide</th><th>Não decide</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dono do domínio</b></td><td>Escopo e patrimônio da jornada.</td><td>A carga de uma pergunta específica.</td></tr>
+          <tr><td><b>Curador</b></td><td>Regra certificada e vínculo do ativo ao caso.</td><td>Cálculo no Looker.</td></tr>
+          <tr><td><b>Dono do processo (do caso)</b></td><td>Fluxo real, exceções e quando o contrato precisa ser revisto.</td><td>Modelo de dados.</td></tr>
+          <tr><td><b>Dono do indicador</b></td><td>Fórmula e certificação na L1.</td><td>Como o Looker materializa a view.</td></tr>
+          <tr><td><b>Montador (L3)</b></td><td>O que entra nesta tarefa, segundo o contrato.</td><td>Significado novo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Camada de Contexto — arquitetura de solução</span><span>Contrato no caso · cinco etapas na proposta · piloto fora deste momento</span></div>
+</section>
+
+<!-- 5 Runtime -->
+<section class="page tight">
+  <div class="stripe"></div>
+  <div class="top">
+    <div class="brand">
+      <span class="pill on">04 Runtime e entrega</span>
+      <span class="pill">O que fica · o que some · a ordem</span>
+    </div>
+    <span class="pg">05 / 06</span>
+  </div>
+  <h1>Runtime e entrega</h1>
+  <p class="lede wide">O que persiste já está nas Fontes de Verdade e no contrato. O que a L3 faz, faz na hora do pedido.</p>
+
+  <div class="body" style="margin-top:4mm;">
+    <div class="grid2">
+      <div class="card">
+        <h3>Persiste</h3>
+        <ul>
+          <li>Caso de uso e contrato contextual</li>
+          <li>Vínculos ativo ↔ domínio / caso</li>
+          <li>Ativos certificados nas Fontes de Verdade</li>
+          <li>Cálculo L2 versionado (Looker / BigQuery)</li>
+          <li>Auditoria da sessão (ids, versões, context_id)</li>
+        </ul>
+      </div>
+      <div class="card neg">
+        <h3>Efêmero</h3>
+        <ul>
+          <li>Carga de contexto da tarefa</li>
+          <li>Recorte daquela entidade e daquela pergunta</li>
+          <li>Prompt enviado ao modelo</li>
+          <li>Não se cadastra como produto no catálogo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h2>Ordem na execução</h2>
+      <table>
+        <thead><tr><th style="width:6%">#</th><th>Passo</th><th style="width:28%">Onde</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Pedido com caso, alçada e entidades</td><td>L4</td></tr>
+          <tr><td>2</td><td>Validar domínio e caso ativos</td><td>L1</td></tr>
+          <tr><td>3</td><td>Descobrir ativos certificados do caso</td><td>Índice</td></tr>
+          <tr><td>4</td><td>Hidratar significado (termo, ficha, mestre)</td><td>L1</td></tr>
+          <tr><td>5</td><td>Hidratar evidência e estado (cálculo, frescor, evento)</td><td>L2 / L0</td></tr>
+          <tr><td>6</td><td>Aplicar contrato e montar a carga</td><td>L3</td></tr>
+          <tr><td>7</td><td>Entregar ao consumidor</td><td>MCP (preferencial) ou API</td></tr>
+          <tr><td>8</td><td>Registrar ids e versões; descartar a carga</td><td>L4 / auditoria</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2>O que vai na carga</h2>
+      <p class="lede wide" style="margin-bottom:3mm;">Recorte mínimo da tarefa — depois descarta.</p>
+      <table>
+        <thead><tr><th style="width:16%">Bloco</th><th>Conteúdo</th><th>Origem</th></tr></thead>
+        <tbody>
+          <tr><td><b>tarefa</b></td><td>Pergunta, caso, alçada</td><td>Pedido + caso de uso</td></tr>
+          <tr><td><b>entidade</b></td><td>Ids mestres da tarefa</td><td>MDM / identidade</td></tr>
+          <tr><td><b>semântica</b></td><td>Termos e indicadores certificados</td><td>Glossário · Gestor de Indicadores</td></tr>
+          <tr><td><b>evidência</b></td><td>Valores, grain, frescor</td><td>Looker / BigQuery (L2)</td></tr>
+          <tr><td><b>estado</b></td><td>Evento vivo, se o contrato pedir</td><td>Hub de Eventos / origem operacional</td></tr>
+          <tr><td><b>qualitativo</b></td><td>Exceção ou justificativa, se vinculada</td><td>Não estruturado com dono</td></tr>
+          <tr><td><b>política</b></td><td>Precedência, validade, o que bloquear</td><td>Contrato do caso</td></tr>
+          <tr><td><b>auditoria</b></td><td>context_id, versões, retrieved_at</td><td>Montador</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Camada de Contexto — arquitetura de solução</span><span>A carga some; fica a auditoria</span></div>
+</section>
+
+<!-- 6 Canais e fechamento -->
+<section class="page">
+  <div class="stripe"></div>
+  <div class="top">
+    <div class="brand">
+      <span class="pill on">04 Runtime e entrega</span>
+      <span class="pill">Canais · decisões fechadas</span>
+    </div>
+    <span class="pg">06 / 06</span>
+  </div>
+  <h1>Canais e o que está fechado</h1>
+  <p class="lede wide">MCP é o canal preferencial. O mesmo núcleo na API. L3 só escreve telemetria e curadoria de vínculos.</p>
+
+  <div class="body" style="margin-top:4mm;">
+    <div>
+      <h2>Canais</h2>
+      <table>
+        <thead><tr><th style="width:20%">Canal</th><th>Papel</th><th style="width:28%">Não use para</th></tr></thead>
+        <tbody>
+          <tr><td><b>MCP</b></td><td>Canal preferencial: descobrir e obter a carga, no padrão dos agentes.</td><td>Guardar definição de negócio.</td></tr>
+          <tr><td><b>API (mesmo núcleo)</b></td><td>O mesmo contrato, para quem ainda não fala MCP.</td><td>Um segundo montador.</td></tr>
+          <tr><td><b>BigQuery</b></td><td>Evidência L2, inclusive para BI.</td><td>SoT da fórmula.</td></tr>
+          <tr><td><b>Documento</b></td><td>Playbook humano do rito.</td><td>Fonte operacional da carga.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:3.5mm;">L3 só escreve telemetria e curadoria de vínculos. Definição de termo, fórmula e domínio continua nas Fontes de Verdade.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Decisões fechadas</h3>
+        <ul>
+          <li>Looker executa na L2; a ficha fica no Gestor de Indicadores.</li>
+          <li>Mapeamento de 5 etapas na proposta.</li>
+          <li>Contrato contextual no caso — precedência não é lei única da empresa.</li>
+          <li>MCP preferencial, com o mesmo núcleo na API.</li>
+          <li>Piloto fora deste momento.</li>
+        </ul>
+      </div>
+      <div class="card neg">
+        <h3>Depois da arquitetura</h3>
+        <ul>
+          <li>Alinhar esta arquitetura com o time.</li>
+          <li>Escolher o primeiro caso e nomear donos.</li>
+          <li>Discutir piloto só depois da arquitetura fechada.</li>
+          <li>Material da apresentação original não foi alterado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="close-quote">
+      <h2>A camada é o montador,<br>o contrato e os donos.</h2>
+      <p>Não é um produto novo de dados. A infra GCP já existe.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Camada de Contexto — arquitetura de solução · Proposta 3</span><span>Grupo Boticário · GB Tech</span></div>
+</section>
+
+</body>
+</html>
